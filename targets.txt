@@ -15,21 +15,21 @@ ERICA 수시 공지|https://goerica.hanyang.ac.kr/admission/html/rolling/notice.
 한밭대|https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/list.do?mno=sub05_02|notice
 공주대 수시|https://ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f|notice
 공주대 정시|https://ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d|notice
-ERICA 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html|ratio|kr
+# [수시 끝남 12-19] ERICA 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html|ratio|kr
 한서대 입학 공지|https://helper.hanseo.ac.kr/_prog/_board/?code=notice&site_dvs_cd=kr&menu_dvs_cd=0602|notice
 한서대 정시·추가모집|https://helper.hanseo.ac.kr/_prog/_board/?code=notice&site_dvs_cd=kr&menu_dvs_cd=0202&gubun01=jungsi|notice
 한서대 조기취업형 계약학과|https://early.hanseo.ac.kr/bbs/board.php?bo_table=notice|notice|kr
-한서대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600881.html|ratio|kr
-전남대여수 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOlcvSmYlJjomSjdmVGY=|ratio
-선문대 계약학과 경쟁률|https://ratio.uwayapply.com/Sl5KV2FhTVc6JkpmJSY6Jko3ZlRm|ratio
-순천향대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KfEwmSmYlJjomSjdmVGY=|ratio
-호서대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KYWAmYXxKZiUmOiZKN2ZUZg==|ratio
-청운대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KV2FhTnJXOnxMSmYlJjomSjdmVGY=|ratio
-상명대천안 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KZjpNJkpmJSY6Jko3ZlRm|ratio
-동의대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOmBWSmYlJjomSjdmVGY=|ratio
-나사렛대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOld9YTlKZiUmOiZKN2ZUZg==|ratio
-한국공학대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio30170742.html|ratio|kr
-가천대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10190712.html|ratio|kr
+# [수시 끝남 12-19] 한서대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600881.html|ratio|kr
+# [수시 끝남 12-19] 전남대여수 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOlcvSmYlJjomSjdmVGY=|ratio
+# [수시 끝남 12-19] 선문대 계약학과 경쟁률|https://ratio.uwayapply.com/Sl5KV2FhTVc6JkpmJSY6Jko3ZlRm|ratio
+# [수시 끝남 12-19] 순천향대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KfEwmSmYlJjomSjdmVGY=|ratio
+# [수시 끝남 12-19] 호서대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KYWAmYXxKZiUmOiZKN2ZUZg==|ratio
+# [수시 끝남 12-19] 청운대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KV2FhTnJXOnxMSmYlJjomSjdmVGY=|ratio
+# [수시 끝남 12-19] 상명대천안 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KZjpNJkpmJSY6Jko3ZlRm|ratio
+# [수시 끝남 12-19] 동의대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOmBWSmYlJjomSjdmVGY=|ratio
+# [수시 끝남 12-19] 나사렛대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOld9YTlKZiUmOiZKN2ZUZg==|ratio
+# [수시 끝남 12-19] 한국공학대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio30170742.html|ratio|kr
+# [수시 끝남 12-19] 가천대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10190712.html|ratio|kr
 전남대여수 조기취업형 공지|https://smartplant.jnu.ac.kr/bbs/smartplant/735/artclList.do|notice|kr
 전남대 입학처 공지|https://admission.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=393|notice|kr
 호서대 조기취업형 공지|https://anchorearly.hoseo.ac.kr/community/notice.php|notice|kr|모집,정시,수시,추가,충원,이월,전형,원서,접수,면접,합격,등록,경쟁률,입학,설명회
