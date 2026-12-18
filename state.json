@@ -266,6 +266,72 @@
    "count": 11,
    "rows": null,
    "err": ""
+  },
+  "한서대 입학 공지": {
+   "seen": [
+    "2027학년도 외국인 특별전형(신/편입) 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37204&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 편입학 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37137&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 수시 재외국민 모집 합격자 조회 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=36907&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 신입학 수시모집 합격자 조회|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=36906&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 수시 면접실기고사 응시확인서|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=36901&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 신입학 정시 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=35275&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 신입학 재외국민특별전형 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34425&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 신입학 수시 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34424&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2028학년도 대학입학전형시행계획|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34312&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 수시모집 충원합격 발표 일정 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37209&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 정시 미술실기 예상문항 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37177&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 정시 체육실기 종목 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37176&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval="
+   ],
+   "fails": 0,
+   "warned": "",
+   "count": 12,
+   "rows": null,
+   "err": ""
+  },
+  "한서대 정시·추가모집": {
+   "seen": [
+    "2027학년도 신입학 정시 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=35275&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 정시 미술실기 예상문항 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=37177&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 정시 체육실기 종목 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=37176&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 4차 추가모집 신입생 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=34138&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 3차 추가모집 신입생 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=34111&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 2차 추가모집 신입생 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=34094&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 신입학 추가모집 합격자 조회 및 등록|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=34088&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 추가모집 신입생 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=34002&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 입학식 및 신입생 대학생활 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=33983&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 정시모집 등록 포기(환불) 신청 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=33840&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 정시모집 합격자 조회 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=33777&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2026학년도 1학기 한국장학재단 학자금대출 신청 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=jungsi&menu_dvs_cd=0202&mode=V&no=33674&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval="
+   ],
+   "fails": 0,
+   "warned": "",
+   "count": 12,
+   "rows": null,
+   "err": ""
+  },
+  "한서대 조기취업형 계약학과": {
+   "seen": [
+    "충남RISE융합학부 계약학과 하반기 글로벌 역량강화 교육 프로그램 참가신청서 및 여권 제출 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=25",
+    "2027학년도 수시모집 면접고사 예상문항 공개|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=23",
+    "충남RISE융합학부 2학기 장학금 관련 안내 및 개인정보동의서 양식|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=24",
+    "충남RISE융합학부 계약학과 개인정보 수집 이용 정보 동의서 양식 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=22",
+    "충남RISE융합학부 계약학과 글로벌 역량강화 프로그램 동의서 및 여권 제출 양식|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=21",
+    "충남RISE융합학부 계약학과 개인정보 수집 이용 정보 동의서 양식 안내(대학원, 성인학습자)|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=20",
+    "한서대학교 조기취업형 계약학과 기숙사 비용 납부 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=19",
+    "한서대학교 조기취업형 계약학과 추가모집 일정 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=18",
+    "[조기취업형 계약학과 기숙사 신청 안내]|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=17",
+    "2026학년도 수시모집 면접고사 예상문항 공개|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=15",
+    "2026학년도 대학 수시면접 실기고사 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=14",
+    "한서대학교 계약학과 대학원생모집 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=13",
+    "2026학년도 조기취업형 계약학과 정시모집 일정!|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=12",
+    "한서대학교 계약학과 질의응답 관련 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=11",
+    "2026학년도 한서대학교 조기취업형 계약학과 수시모집 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=10"
+   ],
+   "fails": 0,
+   "warned": "",
+   "count": 15,
+   "rows": null,
+   "err": ""
   }
  },
  "auto_ratio": [],
