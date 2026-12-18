@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 webhook.txt
 .env
+state_pc.json
+pc.log

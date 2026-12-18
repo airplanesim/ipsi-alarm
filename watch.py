@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """입시 공지·경쟁률 감시 (GitHub Actions에서 10분마다 실행).
 
-targets.txt 한 줄: 이름|주소|종류(notice 또는 ratio)
+targets.txt 한 줄: 이름|주소|종류(notice 또는 ratio)[|kr]
+  kr = 해외(GitHub) 접속이 막힌 곳 → 집 PC(RUNNER=pc)가 맡음. 진학어플라이 경쟁률도 PC.
 웹후크: 환경 변수 DISCORD_WEBHOOK (없으면 메시지를 화면에만 찍고 state.json을 저장하지 않음)
 MODE=test 이면 샘플 알림 1개만 보내고 끝.
 """
@@ -22,8 +23,13 @@ from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TARGETS = os.path.join(ROOT, "targets.txt")
-STATE = os.path.join(ROOT, "state.json")
+RUNNER = (os.environ.get("RUNNER") or "gh").strip().lower()   # gh = GitHub Actions, pc = 집 PC
+STATE = os.path.join(ROOT, "state_pc.json" if RUNNER == "pc" else "state.json")
+REMOTE_STATE = "https://raw.githubusercontent.com/airplanesim/ipsi-alarm/main/state.json"
 WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "").strip()
+if not WEBHOOK and os.path.exists(os.path.join(ROOT, "webhook.txt")):
+    with open(os.path.join(ROOT, "webhook.txt"), encoding="utf-8-sig") as _f:
+        WEBHOOK = _f.read().strip()
 MODE = (os.environ.get("MODE") or "normal").strip().lower()
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
@@ -137,6 +143,8 @@ _PW = {"ok": None}
 
 def render(url):
     """requests로 글을 못 찾으면 브라우저로 그려서 HTML을 받음(필요할 때만 크로미움 설치)."""
+    if RUNNER == "pc":
+        return ""
     if _PW["ok"] is None:
         try:
             subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"],
@@ -481,19 +489,18 @@ def ratio_rows(html):
             line = " | ".join(cells)
             if not (table_hit or any(k in line for k in RATIO_KEYS)):
                 continue
-            rate = None
-            if "r" in cols and cols["r"] < len(cells):
-                m = RATE.search(cells[cols["r"]])
-                rate = float(m.group(1)) if m else num(cells[cols["r"]])
-            if rate is None:
-                m = RATE.search(line)
-                if not m:
-                    continue
-                rate = float(m.group(1))
-            ints = [num(c) for c in cells if re.fullmatch(r"[\d,]+", c)]
-            ints = [x for x in ints if x is not None]
-            mo = num(cells[cols["m"]]) if "m" in cols and cols["m"] < len(cells) else (ints[-2] if len(ints) >= 2 else None)
-            ap = num(cells[cols["a"]]) if "a" in cols and cols["a"] < len(cells) else (ints[-1] if ints else None)
+            ri = None
+            for i in range(len(cells) - 1, -1, -1):
+                if RATE.search(cells[i]):
+                    ri = i
+                    break
+            if ri is None:
+                continue
+            rate = float(RATE.search(cells[ri]).group(1))
+            # 행 합치기(rowspan) 때문에 칸 위치가 어긋나므로 경쟁률 칸 바로 앞 숫자 칸 두 개 = 모집·지원
+            ints = [num(c) for c in cells[:ri] if re.fullmatch(r"[\d,]+", c)]
+            mo = ints[-2] if len(ints) >= 2 else None
+            ap = ints[-1] if ints else None
             label = " ".join(c for c in cells if c and not re.fullmatch(r"[\d,.\s:]+", c) and not RATE.search(c))
             label = cut(label, 70) or f"행{len(rows) + 1}"
             key = label
@@ -522,8 +529,24 @@ def read_targets():
                 continue
             p = [x.strip() for x in line.split("|")]
             if len(p) >= 2 and p[0] and p[1]:
-                out.append({"name": p[0], "url": p[1], "kind": (p[2] if len(p) > 2 and p[2] else "notice").lower()})
+                out.append({"name": p[0], "url": p[1], "kind": (p[2] if len(p) > 2 and p[2] else "notice").lower(),
+                            "kr": len(p) > 3 and p[3].lower() == "kr"})
     return out
+
+
+def is_kr(t):
+    return bool(t.get("kr")) or "jinhakapply.com" in t["url"]
+
+
+def remote_auto_ratio():
+    """PC: GitHub 쪽이 공지에서 찾아 둔 경쟁률 주소를 가져옴."""
+    try:
+        r = requests.get(REMOTE_STATE, timeout=20)
+        r.raise_for_status()
+        return r.json().get("auto_ratio", [])
+    except Exception as e:
+        log("GitHub state.json 못 받음:", e)
+        return []
 
 
 def load_state():
@@ -642,7 +665,13 @@ def main():
         return
     s = load_state()
     first = not s["init"]
-    targets = read_targets() + s["auto_ratio"]
+    all_t = read_targets()
+    auto = remote_auto_ratio() if RUNNER == "pc" else s["auto_ratio"]
+    for a in auto:
+        if a["url"] not in [t["url"] for t in all_t]:
+            all_t.append(a)
+    targets = [t for t in all_t if is_kr(t) == (RUNNER == "pc")]
+    others = [t for t in all_t if is_kr(t) != (RUNNER == "pc")]
     report = []
     for tg in targets:
         st = tstate(s, tg["name"])
@@ -670,14 +699,17 @@ def main():
     s["targets"] = {k: v for k, v in s["targets"].items() if k in names}
 
     if first:
-        send("📋 감시 목록\n" + "\n".join(report))
+        where = "PC" if RUNNER == "pc" else "GitHub"
+        other = "GitHub" if RUNNER == "pc" else "집 PC(켜져 있을 때)"
+        send(f"📋 감시 목록 ({where} 담당)\n" + "\n".join(report) +
+             ("\n" + "\n".join(f"🖥️ {t['name']}: {other} 담당" for t in others) if others else ""))
         s["init"] = True
         s["daily"] = TODAY if NOW.hour >= 9 else ""
     elif NOW.hour >= 9 and s["daily"] != TODAY:
         s["daily"] = TODAY
         fails = sum(1 for t in targets if s["targets"][t["name"]]["fails"] > 0 or s["targets"][t["name"]]["count"] == 0)
         k = sum(1 for e in s["events"] if e > (NOW - dt.timedelta(hours=24)).isoformat())
-        send(f"💚 정상 작동 — 대상 {len(targets)}개, 실패 {fails}개, 새 글 {k}개(24시간)")
+        send(f"💚 {'PC 감시 ' if RUNNER == 'pc' else ''}정상 작동 — 대상 {len(targets)}개, 실패 {fails}개, 새 글 {k}개(24시간)")
     save_state(s)
 
 
