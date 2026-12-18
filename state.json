@@ -328,11 +328,11 @@
     "한서대학교 계약학과 질의응답 관련 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=11",
     "2026학년도 한서대학교 조기취업형 계약학과 수시모집 안내|early.hanseo.ac.kr/bbs/board.php?bo_table=notice&wr_id=10"
    ],
-   "fails": 1,
+   "fails": 0,
    "warned": "",
-   "count": 0,
+   "count": 15,
    "rows": null,
-   "err": "공지 글을 하나도 못 찾음"
+   "err": ""
   },
   "전남대여수 조기취업형 경쟁률": {
    "seen": [],
