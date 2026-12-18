@@ -30,12 +30,9 @@ ERICA 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Rat
 나사렛대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOld9YTlKZiUmOiZKN2ZUZg==|ratio
 한국공학대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio30170742.html|ratio|kr
 가천대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10190712.html|ratio|kr
-전남대여수 조기취업형 공지|https://smartplant.jnu.ac.kr/bbs/smartplant/735/artclList.do|notice
-전남대 입학처 공지|https://admission.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=393|notice
-순천향대 입학 공지|https://ipsi.sch.ac.kr/submenu.do?menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d|notice
-호서대 조기취업형 공지|https://anchorearly.hoseo.ac.kr/community/notice.php|notice
-동의대 입학 공지|https://ipsi.deu.ac.kr/submenu.do?menuUrl=JETkhzlXXhAnzp6D4CXG7g%3d%3d&|notice
-한국공학대 조기취업형 공지|https://early.tukorea.ac.kr/post/notice|notice
-가천대 조기취업형 공지|https://www.gachon.ac.kr/earlyuniv/8529/subview.do|notice
-경일대 입학 공지|https://ibsi.kiu.ac.kr/admission/sub.htm?nav_code=ips1556273346|notice
+전남대여수 조기취업형 공지|https://smartplant.jnu.ac.kr/bbs/smartplant/735/artclList.do|notice|kr
+전남대 입학처 공지|https://admission.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=393|notice|kr
+호서대 조기취업형 공지|https://anchorearly.hoseo.ac.kr/community/notice.php|notice|kr
+가천대 조기취업형 공지|https://www.gachon.ac.kr/earlyuniv/8529/subview.do|notice|kr
+경일대 입학 공지|https://ibsi.kiu.ac.kr/admission/sub.htm?nav_code=ips1556273346|notice|kr
 목포대 수시 공지|https://ipsi.mokpo.ac.kr/ipsi/787/subview.do|notice

@@ -125,6 +125,38 @@ def decode(r):
         return raw.decode("cp949", "replace")
 
 
+_LEG = {}
+
+
+def legacy_session():
+    """옛 암호 방식만 되는 학교 서버용(가천대 등): 보안 수준을 낮춘 연결."""
+    if "s" not in _LEG:
+        import ssl
+        import urllib3
+        from requests.adapters import HTTPAdapter
+        urllib3.disable_warnings()
+
+        class A(HTTPAdapter):
+            def init_poolmanager(self, *a, **k):
+                ctx = ssl.create_default_context()
+                ctx.check_hostname = False
+                ctx.verify_mode = ssl.CERT_NONE
+                ctx.set_ciphers("DEFAULT:@SECLEVEL=0")
+                ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+                try:
+                    ctx.minimum_version = ssl.TLSVersion.TLSv1
+                except Exception:
+                    pass
+                k["ssl_context"] = ctx
+                return super().init_poolmanager(*a, **k)
+
+        ss = requests.Session()
+        ss.headers.update(S.headers)
+        ss.mount("https://", A())
+        _LEG["s"] = ss
+    return _LEG["s"]
+
+
 def fetch(url, timeout=40):
     last = None
     for attempt in range(2):
@@ -132,6 +164,14 @@ def fetch(url, timeout=40):
             r = S.get(url, timeout=(12, timeout), allow_redirects=True)
             r.raise_for_status()
             return r
+        except requests.exceptions.SSLError as e:
+            last = e  # 인증서 설정이 잘못된 학교 사이트(가천대·전남대 등): 검증 없이 다시
+            try:
+                r = legacy_session().get(url, timeout=(12, timeout), allow_redirects=True, verify=False)
+                r.raise_for_status()
+                return r
+            except requests.RequestException as e2:
+                last = e2
         except requests.RequestException as e:
             last = e
             time.sleep(3)
