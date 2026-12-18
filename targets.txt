@@ -18,7 +18,7 @@ ERICA 수시 공지|https://goerica.hanyang.ac.kr/admission/html/rolling/notice.
 ERICA 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html|ratio|kr
 한서대 입학 공지|https://helper.hanseo.ac.kr/_prog/_board/?code=notice&site_dvs_cd=kr&menu_dvs_cd=0602|notice
 한서대 정시·추가모집|https://helper.hanseo.ac.kr/_prog/_board/?code=notice&site_dvs_cd=kr&menu_dvs_cd=0202&gubun01=jungsi|notice
-한서대 조기취업형 계약학과|https://early.hanseo.ac.kr/bbs/board.php?bo_table=notice|notice
+한서대 조기취업형 계약학과|https://early.hanseo.ac.kr/bbs/board.php?bo_table=notice|notice|kr
 한서대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600881.html|ratio|kr
 전남대여수 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOlcvSmYlJjomSjdmVGY=|ratio
 선문대 계약학과 경쟁률|https://ratio.uwayapply.com/Sl5KV2FhTVc6JkpmJSY6Jko3ZlRm|ratio
