@@ -11,6 +11,13 @@ try:
                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 except Exception as e:
     print("git pull 실패:", e)
+# GitHub의 자동 실행(schedule)이 돌지 않아서 PC가 10분마다 GitHub 감시도 실행시킴(이 PC의 gh 로그인 사용)
+try:
+    r = subprocess.run([r"C:\Program Files\GitHub CLI\gh.exe", "workflow", "run", "watch.yml", "-R", "airplanesim/ipsi-alarm", "-f", "mode=normal"],
+                       cwd=ROOT, capture_output=True, timeout=60, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    print("GitHub 감시 실행:", "됨" if r.returncode == 0 else r.stderr.decode("utf-8", "replace")[:200], flush=True)
+except Exception as e:
+    print("GitHub 감시 실행 실패:", e, flush=True)
 try:
     runpy.run_path(os.path.join(ROOT, "watch.py"), run_name="__main__")
 except SystemExit:

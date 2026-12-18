@@ -50,11 +50,12 @@ TIER1 = ("ERICA", "가천대", "한국공학대")          # 정시 지원할 �
 WAITLIST = ("경기과기대", "대전과기대")             # 예비번호 받은 곳: 충원 소식 바로
 TIER2 = ("한서대", "전남대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
 NOT_MINE = re.compile(r"편입|대학원|전공\s?심화|교직원|입찰|위탁교육|시간제|유학생|고교\s?교사|교사\s?대상"
-                      r"|복학|휴학|수강|기말|중간고사|재학생|자격증|셔틀|생활기록부|입학식|선행학습|입시비리")
+                      r"|복학|휴학|수강|기말|중간고사|재학생|자격증|셔틀|생활기록부|동의서|여권|역량강화|입학식|선행학습|입시비리")
 FOREIGN = re.compile(r"재외국민|외국인")           # 신입학 일정과 같이 적힌 글(수시/재외국민 충원 일정)은 살림
 KEYNEWS = re.compile(r"충원|추가\s?합격|추가\s?모집|자율\s?모집|미등록|이월|정시")
 PROMO = re.compile(r"업무\s?협약|협약\s?체결|맞손|장관상|수상|성료|기자|언론|보도|캠프|체험|축제|박람회|견학|공모전|인터뷰|도전기|서포터즈|홍보대사|이벤트")
-EXAM = re.compile(r"정시|수시|모집|추가|충원|이월|전형|원서|접수|면접|합격|등록|경쟁률|예비|실기|장학|기숙|설명회|상담")
+NEED = re.compile(r"기회\s?균[형등]|고른\s?기회|기초생활|차상위|사회\s?통합|사회\s?배려")   # 지원 가능한 전형
+EXAM = re.compile(r"정시|추가\s?모집|자율\s?모집|이월|충원|추가\s?합격|미등록|예비\s?(번호|순위)|입시\s?결과|경쟁률|조기\s?취업|계약학과|참여\s?기업")
 URGENT1 = re.compile(r"정시|추가\s?모집|자율\s?모집|이월|충원|추가\s?합격|미등록|모집\s?인원|선발\s?인원|참여\s?기업|기업\s?리스트")
 URGENT_WL = re.compile(r"충원|추가\s?합격|예비|미등록|추가\s?모집|자율\s?모집|합격자\s?발표|정시")
 URGENT2 = re.compile(r"추가\s?모집|자율\s?모집|이월|정시.*(모집|원서|접수|경쟁률|요강)|(조기\s?취업|계약학과).*(정시|추가|모집|충원)")
@@ -646,9 +647,26 @@ def grade_of(name, title):
     t = tier(name)
     rx = {1: URGENT1, "wl": URGENT_WL, 2: URGENT2}.get(t)
     old = re.search(r"20(?:1\d|2[0-6])\s?학년도|20(?:1\d|2[0-5])-\d", title) and "2027" not in title
-    if rx and rx.search(title) and not old and not re.search(r"생활기록부|특기자|체육특기", title):
+    if rx and (rx.search(title) or (t in (1, 2) and NEED.search(title) and "수시" not in title)) and not old and not re.search(r"생활기록부|특기자|체육특기", title):
         return "now"
-    return "day" if EXAM.search(title) or (rx and rx.search(title)) else "no"
+    if t == 1 and re.search(r"조기\s?취업|계약학과", title) and "수시" not in title and not old:
+        return "now"  # 1순위 대학 조기취업형: 면접·서류 안내도 바로
+    if old or re.search(r"2028\s?학년도", title):
+        return "no"
+    # 수시는 끝났으므로 충원·예비번호·경쟁률 소식만 남김(면접·실기·문서등록·장학·기숙사는 안 보냄)
+    if re.search(r"면접|실기|논술|장학|기숙|박람회|설명회|예비대학|수험표|응시", title) and not KEYNEWS.search(title):
+        return "no"
+    return "day" if EXAM.search(title) or NEED.search(title) or (rx and rx.search(title)) else "no"
+
+
+def judge(cut_grade):
+    """내 내신(me.json, 이 PC에만 있음)과 작년 합격 내신 비교. 파일이 없으면(GitHub) 빈칸."""
+    try:
+        with open(os.path.join(ROOT, "me.json"), encoding="utf-8") as f:
+            d = float(json.load(f)["naesin"]) - float(cut_grade)
+    except (FileNotFoundError, json.JSONDecodeError, KeyError, TypeError, ValueError):
+        return ""
+    return " → " + ("🟢 여유" if d <= -.3 else "🟡 적정" if d <= .3 else "🟠 도전" if d <= 1 else "🔴 어려움")
 
 
 def past_lines(name, text=""):
@@ -659,7 +677,7 @@ def past_lines(name, text=""):
     except (FileNotFoundError, json.JSONDecodeError, KeyError):
         return []
     hit = [g for g in rows if g["dept"] in text]
-    return [f"- {g['dept']}: {g['text']}" for g in (hit or rows)[:6]]
+    return [f"- {g['dept']}: {g['text']}{judge(g.get('grade'))}" for g in (hit or rows)[:6]]
 
 
 def apply_gap():
