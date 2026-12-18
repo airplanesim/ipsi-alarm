@@ -47,8 +47,8 @@ RATIO_LINK = re.compile(r"https?://[^\s\"'<>]*(?:jinhakapply\.com/RatioV1|uwayap
 VIEW_HINT = re.compile(r"view|read|detail|show|seq|idx|nttid|articleno|bbsno|boardno|[?&](no|num|uid|id)=", re.I)
 # ---- 알림 등급(2026-12-18 개편): 바로 알림 / 하루 요약(저녁 8시) / 안 보냄
 TIER1 = ("ERICA", "가천대", "한국공학대")          # 정시 지원할 곳: 자세히, 바로
-WAITLIST = ("경기과기대", "대전과기대")             # 예비번호 받은 곳: 충원 소식 바로
-TIER2 = ("한서대", "전남대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
+WAITLIST = ("한밭대", "공주대", "우송대", "경기과기대", "대전과기대")             # 충원 소식도 바로
+TIER2 = ("대전대", "배재대", "목원대", "한남대", "건양대", "한국교통대", "우송정보대", "폴리텍", "한서대", "전남대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
 NOT_MINE = re.compile(r"편입|대학원|전공\s?심화|교직원|입찰|위탁교육|시간제|유학생|고교\s?교사|교사\s?대상"
                       r"|복학|휴학|수강|기말|중간고사|재학생|자격증|셔틀|생활기록부|동의서|여권|역량강화|입학식|선행학습|입시비리")
 FOREIGN = re.compile(r"재외국민|외국인")           # 신입학 일정과 같이 적힌 글(수시/재외국민 충원 일정)은 살림
@@ -647,7 +647,7 @@ def grade_of(name, title):
         return "no"
     t = tier(name)
     if t != "wl" and not re.search(r"정시|이월|추가\s?모집|자율\s?모집", title):
-        # 수시는 이제 지원 못 함: 예비번호 받은 곳만 남김. 1월 말 전 '충원'은 수시 충원
+        # 수시는 끝남: WAITLIST 학교만 남김. 1월 말 전 '충원'은 수시 충원
         if "수시" in title or (TODAY < SUSI_UNTIL and re.search(r"충원\s?합격|추가\s?합격|미등록\s?충원|예비\s?(번호|순위)", title)):
             return "no"
     rx = {1: URGENT1, "wl": URGENT_WL, 2: URGENT2}.get(t)
