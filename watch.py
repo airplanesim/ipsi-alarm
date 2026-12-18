@@ -123,7 +123,7 @@ def fetch(url, timeout=40):
     last = None
     for attempt in range(2):
         try:
-            r = S.get(url, timeout=timeout, allow_redirects=True)
+            r = S.get(url, timeout=(12, timeout), allow_redirects=True)
             r.raise_for_status()
             return r
         except requests.RequestException as e:
