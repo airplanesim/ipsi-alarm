@@ -34,7 +34,7 @@ ERICA 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Rat
 전남대 입학처 공지|https://admission.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=393|notice|kr
 호서대 조기취업형 공지|https://anchorearly.hoseo.ac.kr/community/notice.php|notice|kr
 가천대 조기취업형 공지|https://www.gachon.ac.kr/earlyuniv/8529/subview.do|notice|kr
-경일대 입학 공지|https://ibsi.kiu.ac.kr/admission/sub.htm?nav_code=ips1556273346|notice|kr
+경일대 입학 공지|https://ibsi.kiu.ac.kr/admission/index.htm|notice|kr
 목포대 수시 공지|https://ipsi.mokpo.ac.kr/ipsi/787/subview.do|notice
 # 2027 정시 경쟁률: 주소를 미리 짐작해 둠(wait) — 열리면 📢 알림
 ERICA 2027 정시 경쟁률 후보 11650771|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650771.html|wait|kr

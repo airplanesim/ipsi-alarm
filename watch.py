@@ -799,7 +799,7 @@ def main():
         ok = st["fails"] == 0 and (st["count"] or 0) > 0
         report.append(f"{'✅' if ok else '⚠️'} {tg['name']}: " +
                       (f"{st['count']}{'행' if tg['kind'] == 'ratio' else '개'}" if ok else f"0개 ({st['err'] or '못 읽음'})"))
-        bad = st["fails"] >= 3 or (tg["kind"] == "notice" and st["count"] == 0)
+        bad = st["fails"] >= 6 or (tg["kind"] == "notice" and st["count"] == 0)
         if bad and not first and st["warned"] != TODAY:
             st["warned"] = TODAY
             send(f"⚠️ [{tg['name']}] 못 읽는 중 (연속 실패 {st['fails']}회{' · ' + st['err'] if st['err'] else ''})\n{tg['url']}")
