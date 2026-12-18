@@ -772,6 +772,9 @@ def main():
                 if r.status_code == 404:
                     st["count"] = 0
                     log("  아직 안 열림")
+                elif "정시" not in decode(r)[:3000]:
+                    st["count"] = 0  # 열려 있지만 정시 페이지가 아님(편입학 등) → 무시
+                    log("  정시 페이지 아님 → 무시")
                 else:
                     r.raise_for_status()
                     if not st.get("open"):
