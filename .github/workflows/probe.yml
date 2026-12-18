@@ -5,6 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in https://www.dst.ac.kr https://dst.ac.kr https://www.mokwon.ac.kr https://mokwon.ac.kr https://www.konyang.ac.kr https://konyang.ac.kr https://ut.ac.kr https://www.ut.ac.kr/ipsi/index.do https://m.ut.ac.kr https://enter.mokwon.ac.kr https://ipsi.dst.ac.kr https://ipsi.konyang.ac.kr https://www.adiga.kr https://www.jinhakapply.com https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html https://ratio.uwayapply.com; do
-            echo -n "$u -> "; curl -s -o /dev/null -w "%{http_code} %{size_download}\n" -m 15 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124" "$u" || echo fail
-          done
+          U=https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html
+          curl -s -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -H "Accept: text/html,application/xhtml+xml" -H "Accept-Language: ko-KR,ko;q=0.9" "$U" | iconv -f cp949 -t utf-8 2>/dev/null | sed 's/<[^>]*>//g' | grep -v '^\s*$' | head -15
+          pip -q install playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(); pg=b.new_page(locale="ko-KR")
+              r=pg.goto("https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html",timeout=60000)
+              print("PW status",r.status); print(pg.inner_text("body")[:400])
+          PY
