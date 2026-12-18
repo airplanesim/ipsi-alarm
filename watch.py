@@ -676,8 +676,9 @@ def past_lines(name, text=""):
             rows = [g for g in json.load(f) if name.startswith(g["univ"])]
     except (FileNotFoundError, json.JSONDecodeError, KeyError):
         return []
-    hit = [g for g in rows if g["dept"] in text]
-    return [f"- {g['dept']}: {g['text']}{judge(g.get('grade'))}" for g in (hit or rows)[:6]]
+    flat = re.sub(r"[·\s]|학과|전공", "", text)
+    hit = [g for g in rows if re.sub(r"[·\s]|학과|전공", "", g["dept"]) in flat]
+    return [f"- {g['dept']}: {g['text']}{' → 🟢 작년 정시 미달' if g.get('low') else judge(g.get('grade'))}" for g in (hit or rows)[:8]]
 
 
 def apply_gap():
@@ -822,7 +823,7 @@ def check_notice(tg, st, s, first):
                     msg += f"\n- {cut(l, 60)}"
             past = past_lines(tg["name"], p["title"] + " " + info["body"])
             if past:
-                msg += "\n📎 작년 결과\n" + "\n".join(past)
+                msg += "\n📎 참고(내신·경쟁률)\n" + "\n".join(past)
             files = [(n, d) for n, d, k in info["files"] if len(d) <= DISCORD_FILE_MAX][:5]
             send(msg + f"\n{link}", files)
         for ru in info["ratio"]:
@@ -856,7 +857,7 @@ def check_ratio(tg, st, s, first):
         return
     past = past_lines(tg["name"])
     send(f"📊 [{tg['name']}] 경쟁률 {NOW:%H:%M}\n" + ratio_msg(tg["name"], rows, changed) +
-         ("\n📎 작년 결과\n" + "\n".join(past) if past else "") + f"\n{tg['url']}")
+         ("\n📎 참고(내신·경쟁률)\n" + "\n".join(past) if past else "") + f"\n{tg['url']}")
     st["sent"], st["sent_at"] = rows, NOW.isoformat()
 
 
