@@ -702,7 +702,7 @@ def main():
         where = "PC" if RUNNER == "pc" else "GitHub"
         other = "GitHub" if RUNNER == "pc" else "집 PC(켜져 있을 때)"
         send(f"📋 감시 목록 ({where} 담당)\n" + "\n".join(report) +
-             ("\n" + "\n".join(f"🖥️ {t['name']}: {other} 담당" for t in others) if others else ""))
+             ("\n" + "\n".join(f"{'☁️' if RUNNER == 'pc' else '🖥️'} {t['name']}: {other} 담당" for t in others) if others else ""))
         s["init"] = True
         s["daily"] = TODAY if NOW.hour >= 9 else ""
     elif NOW.hour >= 9 and s["daily"] != TODAY:
