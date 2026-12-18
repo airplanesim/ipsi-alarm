@@ -13,5 +13,5 @@ jobs:
           with sync_playwright() as p:
               b=p.chromium.launch(); pg=b.new_page(locale="ko-KR")
               r=pg.goto("https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html",timeout=60000)
-              print("PW status",r.status); print(pg.inner_text("body")[:400])
+              print("PW status",r.status); pg.wait_for_timeout(15000); print("URL",pg.url); t=pg.inner_text("body"); print(t[:300]); print("HAS", "스마트" in t)
           PY
