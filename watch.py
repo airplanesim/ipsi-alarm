@@ -227,6 +227,8 @@ def norm_link(link):
 
 # 글 번호가 onclick(자바스크립트)에 들어 있는 게시판: 목록 주소 → (번호 찾는 식, 상세 주소 틀, 제목 거르기)
 RULES = [
+    (r"admission\.gachon\.ac\.kr/admission/html/\w+/notice\.asp", r"viewData\('(\d+)'\)",
+     "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX={id}", None),
     (r"(https?://[\w.]+)/bbs/board\.php\?bo_table=(\w+)", r"bo_table=\w+&(?:amp;)?wr_id=(\d+)",
      "{g1}/bbs/board.php?bo_table={g2}&wr_id={id}", None),
     (r"goerica\.hanyang\.ac\.kr/admission/html/(\w+)/notice\.asp", r"viewData\('(\d+)'\)",
@@ -269,6 +271,32 @@ def rule_posts(html, base):
                 continue
             out.append({"title": title[:200], "link": tmpl.format(id=pid, **g)})
         return out, True
+    if "BBS_SEQ" in html and "SUBJECT" in html:  # 경기과기대: 목록 JSON
+        try:
+            d = json.loads(html)
+            lst = d.get("data", {}).get("list", [])
+            m = re.search(r"MENU_ID=(\d+).*?SITE_NO=(\d+).*?BOARD_SEQ=(\d+)", base)
+            root = re.match(r"https?://[^/]+", base).group(0)
+            out = []
+            for it in lst:
+                t = clean(str(it.get("SUBJECT", "")))
+                if it.get("LINK_URL_YN") == "Y" and it.get("LINK_URL"):
+                    link = it["LINK_URL"]
+                else:
+                    link = (f"{root}/ipsi/cms/FrBoardCon/BoardView.do?MENU_ID={m.group(1)}&SITE_NO={m.group(2)}"
+                            f"&BOARD_SEQ={m.group(3)}&BBS_SEQ={it.get('BBS_SEQ')}")
+                if len(t) >= 4:
+                    out.append({"title": t[:200], "link": link})
+            if out:
+                return out, True
+        except Exception:
+            pass
+    if "__NEXT_DATA__" in html:  # 한국공학대 조기취업형(Next.js): 글 목록이 JSON으로 들어 있음
+        root = base.split("?")[0].rstrip("/")
+        out = [{"title": clean(t)[:200], "link": f"{root}/{i}"}
+               for i, t in re.findall(r'"id":(\d+),"category":"\w+","title":"((?:[^"\\]|\\.)+)"', html)]
+        if out:
+            return out, True
     if "jf_viewArtcl" in html:  # K2Web 게시판(전남대·가천대·목포대 등)
         root = re.match(r"https?://[^/]+", base).group(0)
         soup = BeautifulSoup(html, "lxml")
