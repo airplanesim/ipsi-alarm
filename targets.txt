@@ -1,0 +1,17 @@
+# 이름|주소|종류(notice 또는 ratio)
+ERICA 정시 공지|https://goerica.hanyang.ac.kr/admission/html/regular/notice.asp|notice
+ERICA 수시 공지|https://goerica.hanyang.ac.kr/admission/html/rolling/notice.asp|notice
+폴리텍 대전 학위과정|https://www.kopo.ac.kr/daejeon/board.do?menu=5427|notice
+우송정보대|https://ent.wsi.ac.kr/board/index.jsp?code=ent0501|notice
+대전과기대|https://ipsi.dst.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN028|notice
+대전대|https://ipsi.dju.ac.kr/enter/html/counsel/notice.asp|notice
+배재대 수시|https://www.pcu.ac.kr/enter/article/ATCL13b663a5b|notice
+배재대 정시|https://www.pcu.ac.kr/enter/article/ATCL92e9c09d0|notice
+목원대|https://enter.mokwon.ac.kr/enter/html/sub06/0601.html|notice
+우송대|https://ent.wsu.ac.kr/board/index.jsp?code=einfo0101|notice
+한남대|https://ibsi.hannam.ac.kr/adms5/intoschool/5_1.asp|notice
+건양대|https://ipsi.konyang.ac.kr/cop/bbs/BBSMSTR_000000000615/selectBoardList.do|notice
+한국교통대|https://www.ut.ac.kr/cop/bbs/BBSMSTR_000000000661/selectBoardList.do|notice
+한밭대|https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/list.do?mno=sub05_02|notice
+공주대 수시|https://ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f|notice
+공주대 정시|https://ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d|notice

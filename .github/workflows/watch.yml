@@ -1,0 +1,69 @@
+name: ipsi-alarm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal = 평소 감시 / test = 샘플 알림 1개"
+        type: choice
+        options: [normal, test]
+        default: normal
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipsi-alarm
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 감시 실행
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+        run: python watch.py
+
+      - name: state.json 저장
+        if: ${{ github.event.inputs.mode != 'test' }}
+        run: |
+          git config user.name "ipsi-alarm-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "state 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: 실패 알림
+        if: failure()
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then echo "웹후크 없음"; exit 0; fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          body = json.dumps({"content": "⚠️ 감시 실행 실패\n" + os.environ["RUN_URL"]}, ensure_ascii=False).encode("utf-8")
+          req = urllib.request.Request(os.environ["DISCORD_WEBHOOK"], data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "ipsi-alarm"})
+          urllib.request.urlopen(req, timeout=30)
+          PY
