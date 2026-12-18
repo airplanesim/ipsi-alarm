@@ -229,6 +229,22 @@ def rule_posts(html, base):
                 continue
             out.append({"title": title[:200], "link": tmpl.format(id=pid, **g)})
         return out, True
+    if "jf_viewArtcl" in html:  # K2Web 게시판(전남대·가천대·목포대 등)
+        root = re.match(r"https?://[^/]+", base).group(0)
+        soup = BeautifulSoup(html, "lxml")
+        found = {}
+        for el in soup.find_all(True):
+            js = (el.get("onclick") or "") + " " + (el.get("href") or "")
+            mm = re.search(r"jf_viewArtcl\(\s*'(\w+)'\s*,\s*'(\d+)'\s*,\s*'(\d+)'", js)
+            if not mm:
+                continue
+            t = re.sub(r"\s*(새글|NEW|new)$", "", clean(el.get_text(" ")) or clean(el.get("title")))
+            k = f"{root}/bbs/{mm.group(1)}/{mm.group(2)}/{mm.group(3)}/artclView.do"
+            if len(t) > len(found.get(k, "")):
+                found[k] = t
+        out = [{"title": t[:200], "link": k} for k, t in found.items() if len(t) >= 4]
+        if out:
+            return out, True
     m = re.search(r"(https?://www\.ut\.ac\.kr/cop/bbs/BBSMSTR_\d+)/selectBoardList\.do", base)
     if m:  # 한국교통대: 보통 글은 <form>의 nttId + 제출 버튼 글자
         soup = BeautifulSoup(html, "lxml")
@@ -638,6 +654,8 @@ def check_notice(tg, st, s, first):
 
 
 def check_ratio(tg, st, s, first):
+    if "jinhakapply" in tg["url"]:
+        time.sleep(5)  # 진학어플라이는 연속 요청하면 429로 막음
     rows = ratio_rows(decode(fetch(tg["url"])))
     st["count"] = len(rows)
     log(f"  {tg['name']}: 대상 행 {len(rows)}개")
