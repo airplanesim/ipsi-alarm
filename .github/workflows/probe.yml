@@ -1,0 +1,16 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://ipsi.dst.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN028" "https://enter.mokwon.ac.kr/enter/html/sub06/0601.html" "https://ipsi.konyang.ac.kr/cop/bbs/BBSMSTR_000000000615/selectBoardList.do" "https://www.ut.ac.kr/cop/bbs/BBSMSTR_000000000661/selectBoardList.do"; do
+            echo "=== $u"
+            h=${u#https://}
+            echo -n "https direct: "; curl -s -o /dev/null -w "%{http_code} %{size_download}\n" -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124" "$u" || echo fail
+            echo -n "http direct: "; curl -s -o /dev/null -w "%{http_code} %{size_download}\n" -m 20 -A "Mozilla/5.0" "http://$h" || echo fail
+            echo -n "jina: "; curl -s -m 60 "https://r.jina.ai/$u" | grep -c "202[67]" || echo fail
+            echo -n "allorigins: "; curl -s -m 40 "https://api.allorigins.win/raw?url=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=''))" "$u")" | grep -c "202[67]" || echo fail
+            echo -n "codetabs: "; curl -s -m 40 "https://api.codetabs.com/v1/proxy/?quest=$u" | grep -c "202[67]" || echo fail
+          done
