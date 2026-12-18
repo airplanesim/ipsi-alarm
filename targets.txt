@@ -36,3 +36,13 @@ ERICA 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Rat
 가천대 조기취업형 공지|https://www.gachon.ac.kr/earlyuniv/8529/subview.do|notice|kr
 경일대 입학 공지|https://ibsi.kiu.ac.kr/admission/sub.htm?nav_code=ips1556273346|notice|kr
 목포대 수시 공지|https://ipsi.mokpo.ac.kr/ipsi/787/subview.do|notice
+# 2027 정시 경쟁률: 주소를 미리 짐작해 둠(wait) — 열리면 📢 알림
+ERICA 2027 정시 경쟁률 후보 11650771|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650771.html|wait|kr
+ERICA 2027 정시 경쟁률 후보 11650772|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650772.html|wait|kr
+가천대 2027 정시 경쟁률 후보 10190752|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10190752.html|wait|kr
+가천대 2027 정시 경쟁률 후보 10190761|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10190761.html|wait|kr
+가천대 2027 정시 경쟁률 후보 10190762|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10190762.html|wait|kr
+한국공학대 2027 정시 경쟁률 후보 30170841|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio30170841.html|wait|kr
+한국공학대 2027 정시 경쟁률 후보 30170842|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio30170842.html|wait|kr
+한서대 2027 정시 경쟁률 후보 11600891|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600891.html|wait|kr
+한서대 2027 정시 경쟁률 후보 11600892|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600892.html|wait|kr

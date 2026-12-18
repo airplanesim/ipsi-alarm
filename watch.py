@@ -738,7 +738,21 @@ def main():
         fresh_target = (st["count"] is None)
         log("확인:", tg["name"], tg["url"])
         try:
-            if tg["kind"] == "ratio":
+            if tg["kind"] == "wait":
+                # 아직 안 열린 경쟁률 페이지(주소를 미리 짐작해 둠): 404면 조용히, 열리면 한 번 알림
+                r = S.get(tg["url"], timeout=(12, 40))
+                if r.status_code == 404:
+                    st["count"] = 0
+                    log("  아직 안 열림")
+                else:
+                    r.raise_for_status()
+                    if not st.get("open"):
+                        st["open"] = True
+                        send(f"📢 [{tg['name']}] 경쟁률 페이지가 열렸습니다\n{tg['url']}")
+                    check_ratio(tg, st, s, False)
+                if "jinhakapply" in tg["url"]:
+                    time.sleep(5)
+            elif tg["kind"] == "ratio":
                 check_ratio(tg, st, s, first or fresh_target)
             else:
                 check_notice(tg, st, s, first or fresh_target)
@@ -748,6 +762,9 @@ def main():
             st["fails"] += 1
             st["err"] = cut(str(e), 120)
             log("  실패:", tg["name"], st["err"])
+        if tg["kind"] == "wait" and st["fails"] == 0:
+            report.append(f"⏳ {tg['name']}: " + ("열림" if st.get("open") else "아직 안 열림(열리면 알림)"))
+            continue
         ok = st["fails"] == 0 and (st["count"] or 0) > 0
         report.append(f"{'✅' if ok else '⚠️'} {tg['name']}: " +
                       (f"{st['count']}{'행' if tg['kind'] == 'ratio' else '개'}" if ok else f"0개 ({st['err'] or '못 읽음'})"))
