@@ -187,6 +187,8 @@ def norm_link(link):
 
 # 글 번호가 onclick(자바스크립트)에 들어 있는 게시판: 목록 주소 → (번호 찾는 식, 상세 주소 틀, 제목 거르기)
 RULES = [
+    (r"(https?://[\w.]+)/bbs/board\.php\?bo_table=(\w+)", r"bo_table=\w+&(?:amp;)?wr_id=(\d+)",
+     "{g1}/bbs/board.php?bo_table={g2}&wr_id={id}", None),
     (r"goerica\.hanyang\.ac\.kr/admission/html/(\w+)/notice\.asp", r"viewData\('(\d+)'\)",
      "https://goerica.hanyang.ac.kr/admission/html/{g1}/notice_view.asp?idx={id}", None),
     (r"kopo\.ac\.kr/(\w+)/board\.do\?menu=(\d+)", r"fn_board_detail\('(\d+)'\)",
