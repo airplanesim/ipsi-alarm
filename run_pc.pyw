@@ -11,11 +11,23 @@ try:
                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 except Exception as e:
     print("git pull 실패:", e)
-# GitHub의 자동 실행(schedule)이 돌지 않아서 PC가 10분마다 GitHub 감시도 실행시킴(이 PC의 gh 로그인 사용)
+# GitHub의 자동 실행(schedule)이 돌지 않아서 PC도 GitHub 감시를 실행시킴(이 PC의 gh 로그인 사용).
+# cron-job.org 등이 이미 최근에 실행했으면 건너뜀 → PC가 꺼져도, 둘 다 켜져도 한 번씩만 돎
+GH = r"C:\Program Files\GitHub CLI\gh.exe"
+REPO = "airplanesim/ipsi-alarm"
+def gh(*a):
+    return subprocess.run([GH, *a], cwd=ROOT, capture_output=True, timeout=60, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 try:
-    r = subprocess.run([r"C:\Program Files\GitHub CLI\gh.exe", "workflow", "run", "watch.yml", "-R", "airplanesim/ipsi-alarm", "-f", "mode=normal"],
-                       cwd=ROOT, capture_output=True, timeout=60, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    print("GitHub 감시 실행:", "됨" if r.returncode == 0 else r.stderr.decode("utf-8", "replace")[:200], flush=True)
+    age = 999
+    r = gh("api", f"repos/{REPO}/actions/workflows/watch.yml/runs?per_page=1", "--jq", ".workflow_runs[0].created_at")
+    if r.returncode == 0 and r.stdout.strip():
+        last = datetime.datetime.fromisoformat(r.stdout.decode().strip().replace("Z", "+00:00"))
+        age = (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() / 60
+    if age < 9:
+        print(f"GitHub 감시 실행: 건너뜀({age:.0f}분 전에 이미 돎)", flush=True)
+    else:
+        r = gh("workflow", "run", "watch.yml", "-R", REPO, "-f", "mode=normal")
+        print("GitHub 감시 실행:", "됨" if r.returncode == 0 else r.stderr.decode("utf-8", "replace")[:200], flush=True)
 except Exception as e:
     print("GitHub 감시 실행 실패:", e, flush=True)
 try:

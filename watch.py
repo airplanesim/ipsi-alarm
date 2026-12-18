@@ -61,6 +61,7 @@ URGENT_WL = re.compile(r"충원|추가\s?합격|예비|미등록|추가\s?모집
 URGENT2 = re.compile(r"추가\s?모집|자율\s?모집|이월|정시.*(모집|원서|접수|경쟁률|요강)|(조기\s?취업|계약학과).*(정시|추가|모집|충원)")
 DIGEST_HOUR = 20
 APPLY_FROM, APPLY_LAST = "2027-01-04", "2027-01-07"   # 정시 원서 기간: 경쟁률을 자주 보냄
+SUSI_UNTIL = "2027-01-29"                          # 이날 전의 충원 소식은 수시 것
 MAX_SEEN = 600
 MAX_NEW_DETAIL = 8
 DISCORD_FILE_MAX = 10 * 1024 * 1024
@@ -645,6 +646,10 @@ def grade_of(name, title):
     if (FOREIGN.search(title) and not KEYNEWS.search(title)) or (PROMO.search(title) and not re.search(r"모집\s?(요강|인원)|추가\s?모집|정시|합격", title)):
         return "no"
     t = tier(name)
+    if t != "wl" and not re.search(r"정시|이월|추가\s?모집|자율\s?모집", title):
+        # 수시는 이제 지원 못 함: 예비번호 받은 곳만 남김. 1월 말 전 '충원'은 수시 충원
+        if "수시" in title or (TODAY < SUSI_UNTIL and re.search(r"충원\s?합격|추가\s?합격|미등록\s?충원|예비\s?(번호|순위)", title)):
+            return "no"
     rx = {1: URGENT1, "wl": URGENT_WL, 2: URGENT2}.get(t)
     old = re.search(r"20(?:1\d|2[0-6])\s?학년도|20(?:1\d|2[0-5])-\d", title) and "2027" not in title
     if rx and (rx.search(title) or (t in (1, 2) and NEED.search(title) and "수시" not in title)) and not old and not re.search(r"생활기록부|특기자|체육특기", title):
@@ -850,7 +855,9 @@ def check_ratio(tg, st, s, first):
     if not rows:
         return
     changed = [k for k, v in rows.items() if st["sent"].get(k) != v]
-    gap = apply_gap() if tier(tg["name"]) == 1 else None
+    gap = apply_gap()
+    if tier(tg["name"]) != 1:  # 다른 학교는 기회균형(저소득) 전형이 미달에 가까울 때만
+        changed = [k for k in changed if NEED.search(k) and rows[k][2] < 1.5]
     if not changed or not gap:
         return  # 평소엔 저녁 요약에서 한 번에
     if (NOW - dt.datetime.fromisoformat(st["sent_at"])).total_seconds() < gap * 3600 - 300:
