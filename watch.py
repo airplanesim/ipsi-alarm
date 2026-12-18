@@ -40,12 +40,26 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
 
-HOT = ["모집인원", "이월", "충원", "추가모집", "기회균형", "기초", "차상위", "조기취업형", "정시"]
 PICK = ["기회균형", "기초생활", "차상위", "조기취업형", "스마트건축", "건축IT"]
 RATIO_KEYS = ["기회균형", "기초", "차상위", "조기취업형"]
 FILE_EXT = ("pdf", "xlsx", "xls", "hwp", "hwpx")
 RATIO_LINK = re.compile(r"https?://[^\s\"'<>]*(?:jinhakapply\.com/RatioV1|uwayapply\.com)[^\s\"'<>]*", re.I)
 VIEW_HINT = re.compile(r"view|read|detail|show|seq|idx|nttid|articleno|bbsno|boardno|[?&](no|num|uid|id)=", re.I)
+# ---- 알림 등급(2026-12-18 개편): 바로 알림 / 하루 요약(저녁 8시) / 안 보냄
+TIER1 = ("ERICA", "가천대", "한국공학대")          # 정시 지원할 곳: 자세히, 바로
+WAITLIST = ("경기과기대", "대전과기대")             # 예비번호 받은 곳: 충원 소식 바로
+TIER2 = ("한서대", "전남대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
+NOT_MINE = re.compile(r"편입|대학원|전공\s?심화|교직원|입찰|위탁교육|시간제|유학생|고교\s?교사|교사\s?대상"
+                      r"|복학|휴학|수강|기말|중간고사|재학생|자격증|셔틀|생활기록부|입학식|선행학습|입시비리")
+FOREIGN = re.compile(r"재외국민|외국인")           # 신입학 일정과 같이 적힌 글(수시/재외국민 충원 일정)은 살림
+KEYNEWS = re.compile(r"충원|추가\s?합격|추가\s?모집|자율\s?모집|미등록|이월|정시")
+PROMO = re.compile(r"업무\s?협약|협약\s?체결|맞손|장관상|수상|성료|기자|언론|보도|캠프|체험|축제|박람회|견학|공모전|인터뷰|도전기|서포터즈|홍보대사|이벤트")
+EXAM = re.compile(r"정시|수시|모집|추가|충원|이월|전형|원서|접수|면접|합격|등록|경쟁률|예비|실기|장학|기숙|설명회|상담")
+URGENT1 = re.compile(r"정시|추가\s?모집|자율\s?모집|이월|충원|추가\s?합격|미등록|모집\s?인원|선발\s?인원|참여\s?기업|기업\s?리스트")
+URGENT_WL = re.compile(r"충원|추가\s?합격|예비|미등록|추가\s?모집|자율\s?모집|합격자\s?발표|정시")
+URGENT2 = re.compile(r"추가\s?모집|자율\s?모집|이월|정시.*(모집|원서|접수|경쟁률|요강)|(조기\s?취업|계약학과).*(정시|추가|모집|충원)")
+DIGEST_HOUR = 20
+APPLY_FROM, APPLY_LAST = "2027-01-04", "2027-01-07"   # 정시 원서 기간: 경쟁률을 자주 보냄
 MAX_SEEN = 600
 MAX_NEW_DETAIL = 8
 DISCORD_FILE_MAX = 10 * 1024 * 1024
@@ -227,6 +241,8 @@ def norm_link(link):
 
 # 글 번호가 onclick(자바스크립트)에 들어 있는 게시판: 목록 주소 → (번호 찾는 식, 상세 주소 틀, 제목 거르기)
 RULES = [
+    (r"ipsi\.dst\.ac\.kr/ipsi/CMS/Board/Board\.do\?mCode=(\w+)", r"mode=view&(?:amp;)?mgr_seq=\d+&(?:amp;)?board_seq=(\d+)",
+     "https://ipsi.dst.ac.kr/ipsi/CMS/Board/Board.do?mCode={g1}&mode=view&mgr_seq=7&board_seq={id}", None),
     (r"admission\.gachon\.ac\.kr/admission/html/\w+/notice\.asp", r"viewData\('(\d+)'\)",
      "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX={id}", None),
     (r"(https?://[\w.]+)/bbs/board\.php\?bo_table=(\w+)", r"bo_table=\w+&(?:amp;)?wr_id=(\d+)",
@@ -325,14 +341,29 @@ def rule_posts(html, base):
         for a in soup.find_all("a", href=re.compile(r"nttId=\d+")):
             pid = re.search(r"nttId=(\d+)", a["href"]).group(1)
             t = clean(a.get_text(" "))
-            if len(t) > len(found.get(pid, "")):
+            if "첨부물의 확장자" not in t and len(t) > len(found.get(pid, "")):
                 found[pid] = t
         return [{"title": t[:200], "link": f"{m.group(1)}/selectBoardArticle.do?nttId={pid}"}
                 for pid, t in found.items() if len(t) >= 4], True
     return [], False
 
 
+def strip_views(t):
+    """제목에 섞인 조회수를 뺌(볼 때마다 바뀌어 새 글로 착각함). 'Views 12 | 날짜 본문…'은 뒤를 통째로 자름."""
+    m = re.search(r"\s+Views?\s*:?\s*[\d,]+(?=\s|$)", t)
+    if m:
+        return re.sub(r"^\d+\.\s+", "", t[:m.start()]).strip() or t
+    return re.sub(r"\s*(?:조회수|조회|Hits?)\s*:?\s*[\d,]+(?=\s|$)", "", t).strip() or t
+
+
 def extract_posts(html, base):
+    posts = extract_posts0(html, base)
+    for p in posts:
+        p["title"] = strip_views(p["title"])
+    return posts
+
+
+def extract_posts0(html, base):
     posts, ruled = rule_posts(html, base)
     if ruled:
         return posts
@@ -598,6 +629,57 @@ def ratio_rows(html):
     return rows
 
 
+def tier(name):
+    if name.startswith(TIER1):
+        return 1
+    if name.startswith(WAITLIST):
+        return "wl"
+    return 2 if name.startswith(TIER2) else 3
+
+
+def grade_of(name, title):
+    """now = 바로 알림, day = 하루 요약, no = 안 보냄."""
+    if "정시" not in title and re.search(r"신[·,/\s]*편입", title) is None and NOT_MINE.search(title):
+        return "no"
+    if (FOREIGN.search(title) and not KEYNEWS.search(title)) or (PROMO.search(title) and not re.search(r"모집\s?(요강|인원)|추가\s?모집|정시|합격", title)):
+        return "no"
+    t = tier(name)
+    rx = {1: URGENT1, "wl": URGENT_WL, 2: URGENT2}.get(t)
+    old = re.search(r"20(?:1\d|2[0-6])\s?학년도|20(?:1\d|2[0-5])-\d", title) and "2027" not in title
+    if rx and rx.search(title) and not old and not re.search(r"생활기록부|특기자|체육특기", title):
+        return "now"
+    return "day" if EXAM.search(title) or (rx and rx.search(title)) else "no"
+
+
+def past_lines(name, text=""):
+    """작년 입시 결과(grades.json: 공개 자료). 글에 학과 이름이 있으면 그 학과만."""
+    try:
+        with open(os.path.join(ROOT, "grades.json"), encoding="utf-8") as f:
+            rows = [g for g in json.load(f) if name.startswith(g["univ"])]
+    except (FileNotFoundError, json.JSONDecodeError, KeyError):
+        return []
+    hit = [g for g in rows if g["dept"] in text]
+    return [f"- {g['dept']}: {g['text']}" for g in (hit or rows)[:6]]
+
+
+def apply_gap():
+    """원서 기간이면 경쟁률을 보낼 간격(시간), 아니면 None."""
+    if APPLY_FROM <= TODAY < APPLY_LAST:
+        return 3
+    return 1 if TODAY == APPLY_LAST else None
+
+
+def ratio_msg(name, rows, keys, n=12):
+    keys = sorted(keys, key=lambda k: rows[k][2])
+    out = [fmt_ratio(k, rows[k]) for k in keys[:n]]
+    return "\n".join(out + ([f"- 그 밖에 {len(keys) - n}개"] if len(keys) > n else []))
+
+
+def add_digest(s, name, title, link):
+    if not any(d["n"].split()[0] == name.split()[0] and d["t"] == title for d in s["digest"]):
+        s["digest"].append({"n": name, "t": title, "l": link})
+
+
 def fmt_ratio(label, v):
     mo, ap, rate = v
     mark = "🔥미달 " if rate < 1.0 else ("⚡근접 " if rate <= 1.5 else "")
@@ -616,7 +698,8 @@ def read_targets():
             p = [x.strip() for x in line.split("|")]
             if len(p) >= 2 and p[0] and p[1]:
                 out.append({"name": p[0], "url": p[1], "kind": (p[2] if len(p) > 2 and p[2] else "notice").lower(),
-                            "kr": len(p) > 3 and p[3].lower() == "kr"})
+                            "kr": len(p) > 3 and p[3].lower() == "kr",
+                            "only": [w.strip() for w in p[4].split(",") if w.strip()] if len(p) > 4 else []})
     return out
 
 
@@ -643,7 +726,8 @@ def load_state():
         s = {}
     s.setdefault("targets", {})
     s.setdefault("auto_ratio", [])
-    s.setdefault("events", [])
+    s.setdefault("digest", [])
+    s.pop("events", None)
     s.setdefault("daily", "")
     s.setdefault("init", False)
     return s
@@ -653,7 +737,6 @@ def save_state(s):
     if not WEBHOOK:
         log("웹후크가 없어 state.json은 저장하지 않습니다(시험 실행).")
         return
-    s["events"] = [e for e in s["events"] if e > (NOW - dt.timedelta(days=2)).isoformat()]
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(s, f, ensure_ascii=False, indent=1)
 
@@ -689,36 +772,50 @@ def check_notice(tg, st, s, first):
     seen = set(st["seen"])
     new = [p for p, k in zip(posts, keys) if k not in seen]
     st["seen"] = (keys + [k for k in st["seen"] if k not in set(keys)])[:MAX_SEEN]
+    if tg.get("only"):  # 홍보 기사가 섞인 게시판: 제목에 입시 단어가 있는 글만 알림
+        for p in new:
+            if not any(w in p["title"] for w in tg["only"]):
+                log("  알림 안 함(입시 단어 없음):", cut(p["title"], 60))
+        new = [p for p in new if any(w in p["title"] for w in tg["only"])]
     if not new:
         return
-    if len(new) > MAX_NEW_DETAIL:
-        msg = f"🚨 [{tg['name']}] 새 글 {len(new)}개 (목록이 크게 바뀜)\n" + "\n".join(
-            f"- {cut(p['title'], 60)}" for p in new[:15]) + f"\n{tg['url']}"
-        send(msg)
-        s["events"] += [NOW.isoformat()] * len(new)
-        return
+    burst = []
     for p in new:
-        s["events"].append(NOW.isoformat())
+        g = grade_of(tg["name"], p["title"])
+        link = p["link"] if p["link"].startswith("http") else tg["url"]
+        log("  새 글:", {"now": "바로", "day": "요약", "no": "안 보냄"}[g], cut(p["title"], 60))
+        if g == "no":
+            continue
+        if g == "day":
+            add_digest(s, tg["name"], cut(p["title"], 70), link)
+        if len(new) > MAX_NEW_DETAIL:  # 목록이 크게 바뀜: 하나씩 열지 않고 한 번에
+            if g == "now":
+                burst.append(f"- {cut(p['title'], 70)}\n  <{link}>")
+            continue
         info = {"body": "", "files": [], "ratio": [], "lines": []}
         try:
             info = open_post(p, tg["url"])
         except Exception as e:
             log("  본문 열기 실패:", p["link"], e)
-        hot = any(k in p["title"] or k in info["body"] for k in HOT)
-        msg = f"{'🔥' if hot else '🚨'} [{tg['name']}] {cut(p['title'], 120)}"
-        for l in info["lines"][:5]:
-            msg += f"\n- {cut(l, 60)}"
-        link = p["link"] if p["link"].startswith("http") else tg["url"]
-        msg += f"\n{link}"
-        files = [(n, d) for n, d, k in info["files"] if len(d) <= DISCORD_FILE_MAX][:5]
-        send(msg, files)
+        if g == "now":
+            msg = f"🔴 [{tg['name']}] {cut(p['title'], 120)}"
+            for l in info["lines"][:5]:
+                if cut(l, 60) not in msg:
+                    msg += f"\n- {cut(l, 60)}"
+            past = past_lines(tg["name"], p["title"] + " " + info["body"])
+            if past:
+                msg += "\n📎 작년 결과\n" + "\n".join(past)
+            files = [(n, d) for n, d, k in info["files"] if len(d) <= DISCORD_FILE_MAX][:5]
+            send(msg + f"\n{link}", files)
         for ru in info["ratio"]:
             if ru not in [x["url"] for x in s["auto_ratio"]] and ru not in [t["url"] for t in read_targets()]:
                 nm = f"{tg['name']} 경쟁률"
                 if nm in [x["name"] for x in s["auto_ratio"]]:
                     nm = f"{nm} {len(s['auto_ratio']) + 1}"
                 s["auto_ratio"].append({"name": nm, "url": ru, "kind": "ratio"})
-                send(f"📊 [{tg['name']}] 경쟁률 페이지 발견 → 감시에 추가\n{ru}")
+                send(f"📢 [{tg['name']}] 경쟁률 페이지 발견 → 감시에 추가\n{ru}")
+    if burst:
+        send(f"🔴 [{tg['name']}] 새 글 {len(burst)}개\n" + "\n".join(burst[:12]))
 
 
 def check_ratio(tg, st, s, first):
@@ -727,18 +824,46 @@ def check_ratio(tg, st, s, first):
     rows = ratio_rows(decode(fetch(tg["url"])))
     st["count"] = len(rows)
     log(f"  {tg['name']}: 대상 행 {len(rows)}개")
-    old = st["rows"]
     st["rows"] = rows
-    if old is None or first:
+    if st.get("sent") is None or first:
+        st["sent"], st["sent_at"] = rows, NOW.isoformat()
         return
-    changed = [k for k, v in rows.items() if old.get(k) != v]
-    if not changed:
+    if not rows:
         return
-    hot = any(rows[k][2] <= 1.5 for k in changed)
-    msg = f"{'🔥' if hot else '🚨'} [{tg['name']}] 경쟁률 바뀜"
-    for k in changed[:8]:
-        msg += "\n" + fmt_ratio(k, rows[k])
-    send(msg + f"\n{tg['url']}")
+    changed = [k for k, v in rows.items() if st["sent"].get(k) != v]
+    gap = apply_gap() if tier(tg["name"]) == 1 else None
+    if not changed or not gap:
+        return  # 평소엔 저녁 요약에서 한 번에
+    if (NOW - dt.datetime.fromisoformat(st["sent_at"])).total_seconds() < gap * 3600 - 300:
+        return
+    past = past_lines(tg["name"])
+    send(f"📊 [{tg['name']}] 경쟁률 {NOW:%H:%M}\n" + ratio_msg(tg["name"], rows, changed) +
+         ("\n📎 작년 결과\n" + "\n".join(past) if past else "") + f"\n{tg['url']}")
+    st["sent"], st["sent_at"] = rows, NOW.isoformat()
+
+
+def send_digest(s, targets):
+    where = "PC 담당" if RUNNER == "pc" else "GitHub 담당"
+    out = [f"📋 **오늘의 입시 요약** ({NOW.month}/{NOW.day}, {where})"]
+    order = {1: 0, "wl": 1, 2: 2, 3: 3}
+    for d in sorted(s["digest"], key=lambda d: order[tier(d["n"])])[:25]:
+        out.append(f"- [{d['n']}] {d['t']}\n  <{d['l']}>")
+    for t in targets:
+        st = s["targets"].get(t["name"], {})
+        rows, sent = st.get("rows") or {}, st.get("sent")
+        if sent is None or not rows:
+            continue
+        ch = [k for k, v in rows.items() if sent.get(k) != v]
+        if ch:
+            out.append(f"📊 {t['name']} 바뀜\n" + ratio_msg(t["name"], rows, ch, 6))
+            st["sent"], st["sent_at"] = rows, NOW.isoformat()
+    if len(out) == 1:
+        out.append("새 소식 없음")
+    bad = [t["name"] for t in targets if s["targets"].get(t["name"], {}).get("fails", 0) >= 6]
+    out.append(f"⚠️ 못 읽는 곳: {', '.join(bad)}" if bad else f"✅ {len(targets)}곳 모두 정상 확인")
+    send("\n".join(out))
+    s["digest"] = []
+    s["digest_day"] = TODAY
 
 
 def sample():
@@ -779,7 +904,9 @@ def main():
                     r.raise_for_status()
                     if not st.get("open"):
                         st["open"] = True
-                        send(f"📢 [{tg['name']}] 경쟁률 페이지가 열렸습니다\n{tg['url']}")
+                        rows = ratio_rows(decode(r))
+                        send(f"📢 [{tg['name'].split(' 후보')[0]}] 페이지가 열렸습니다\n" +
+                             (ratio_msg(tg["name"], rows, rows) + "\n" if rows else "") + tg["url"])
                     check_ratio(tg, st, s, False)
                 if "jinhakapply" in tg["url"]:
                     time.sleep(5)
@@ -800,7 +927,7 @@ def main():
         report.append(f"{'✅' if ok else '⚠️'} {tg['name']}: " +
                       (f"{st['count']}{'행' if tg['kind'] == 'ratio' else '개'}" if ok else f"0개 ({st['err'] or '못 읽음'})"))
         bad = st["fails"] >= 6 or (tg["kind"] == "notice" and st["count"] == 0)
-        if bad and not first and st["warned"] != TODAY:
+        if bad and not first and st["warned"] != TODAY and tier(tg["name"]) in (1, "wl"):  # 나머지는 저녁 요약에 표시
             st["warned"] = TODAY
             send(f"⚠️ [{tg['name']}] 못 읽는 중 (연속 실패 {st['fails']}회{' · ' + st['err'] if st['err'] else ''})\n{tg['url']}")
     names = {t["name"] for t in targets}
@@ -812,12 +939,9 @@ def main():
         send(f"📋 감시 목록 ({where} 담당)\n" + "\n".join(report) +
              ("\n" + "\n".join(f"{'☁️' if RUNNER == 'pc' else '🖥️'} {t['name']}: {other} 담당" for t in others) if others else ""))
         s["init"] = True
-        s["daily"] = TODAY if NOW.hour >= 9 else ""
-    elif NOW.hour >= 9 and s["daily"] != TODAY:
-        s["daily"] = TODAY
-        fails = sum(1 for t in targets if s["targets"][t["name"]]["fails"] > 0 or s["targets"][t["name"]]["count"] == 0)
-        k = sum(1 for e in s["events"] if e > (NOW - dt.timedelta(hours=24)).isoformat())
-        send(f"💚 {'PC 감시 ' if RUNNER == 'pc' else ''}정상 작동 — 대상 {len(targets)}개, 실패 {fails}개, 새 글 {k}개(24시간)")
+        s["digest_day"] = TODAY if NOW.hour >= DIGEST_HOUR else ""
+    elif NOW.hour >= DIGEST_HOUR and s.get("digest_day") != TODAY:
+        send_digest(s, targets)
     save_state(s)
 
 
