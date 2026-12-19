@@ -310,25 +310,6 @@
    "rows": null,
    "err": ""
   },
-  "목포대 수시 공지": {
-   "seen": [
-    "2027학년도 신입생 수시모집 충원합격자 발표 및 등록 일정 안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/176412/artclView.do?",
-    "2027학년도 국립목포대학교 신입생 수시모집 성인학습자전형 면접고사 일정안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/175443/artclView.do?",
-    "2027학년도 국립목포대학교 신입생 수시모집 특기자전형 면접일정 안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/175208/artclView.do?",
-    "2027학년도 수시모집 학생부종합전형 면접평가 공통(예시) 문항 안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/175077/artclView.do?",
-    "2027학년도 국립목포대학교 신입생 수시모집요강 및 전형 일정 안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/173702/artclView.do?",
-    "2027학년도 신입생 수시모집 자기소개서 서식(특성화고졸재직자전형, 만학도전형)|ipsi.mokpo.ac.kr/bbs/ipsi/218/173580/artclView.do?",
-    "2026학년도 신입생 수시모집 충원합격자 발표 및 등록 일정 안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/168776/artclView.do?",
-    "2026학년도 수시모집 미래라이프대학 평생교육전형 면접고사 안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/167745/artclView.do?",
-    "2026학년도 수시모집 실기/실적위주 자체고사 안내(음악,예술,체육)|ipsi.mokpo.ac.kr/bbs/ipsi/218/167599/artclView.do?",
-    "2026학년도 수시모집 학생부종합전형 면접평가 공통(예시) 문항 안내|ipsi.mokpo.ac.kr/bbs/ipsi/218/167314/artclView.do?"
-   ],
-   "fails": 0,
-   "warned": "",
-   "count": 10,
-   "rows": null,
-   "err": ""
-  },
   "순천향대 입학 공지": {
    "seen": [
     "수시 2026.12.16 2027학년도 신입학 수시모집 충원합격자 발표(통보) 및 등록 일정 안내 2027학년도 신입학 수시모집 충원합격자 발표(통보) 및 등록 일정 안내 구분|ipsi.sch.ac.kr/detail.do?board_seq=13720&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
@@ -378,7 +359,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 1,
+   "fails": 2,
    "warned": "",
    "count": null,
    "rows": null,
