@@ -243,8 +243,6 @@ def norm_link(link):
 
 # 글 번호가 onclick(자바스크립트)에 들어 있는 게시판: 목록 주소 → (번호 찾는 식, 상세 주소 틀, 제목 거르기)
 RULES = [
-    (r"ipsi\.deu\.ac\.kr/submenu\.do", r"pop_pass_open\('(\d+)'",
-     "https://ipsi.deu.ac.kr/submenu.do?menuord=7&#{id}", None),  # 동의대: 글은 팝업이라 목록 주소 + 글 번호
     (r"ipsi\.dst\.ac\.kr/ipsi/CMS/Board/Board\.do\?mCode=(\w+)", r"mode=view&(?:amp;)?mgr_seq=\d+&(?:amp;)?board_seq=(\d+)",
      "https://ipsi.dst.ac.kr/ipsi/CMS/Board/Board.do?mCode={g1}&mode=view&mgr_seq=7&board_seq={id}", None),
     (r"admission\.gachon\.ac\.kr/admission/html/\w+/notice\.asp", r"viewData\('(\d+)'\)",
