@@ -73,9 +73,7 @@
   },
   "대전대": {
    "seen": [
-    "한의논술전형 모의 논술고사(비대면) 응시자 유의사항 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18514",
     "2027학년도 재외국민과 외국인 특별전형 합격자조회 및 문서등록 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18507",
-    "[모의논술] 2026학년도 한의논술전형 모의 논술고사 답안지 양식 게시|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18502",
     "[수시] 2027학년도 대전대학교 수시 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17881",
     "[재외국민] 2027학년도 대전대학교 재외국민과 외국인 특별전형 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17880",
     "2027학년도 편입학전형 주요 변경사항(한의학과/공연예술영상콘텐츠학과)|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17878",
@@ -97,11 +95,13 @@
     "[재외국민] 2027 재외국민과외국인 특별전형 시행계획|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=16910",
     "[모집요강] 2025학년도 정시 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=15932",
     "[수시 모집요강] 대전대학교 2025학년도 수시 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=15770",
+    "한의논술전형 모의 논술고사(비대면) 응시자 유의사항 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18514",
+    "[모의논술] 2026학년도 한의논술전형 모의 논술고사 답안지 양식 게시|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18502",
     "한의논술전형 모의 논술고사(대면) 응시자 유의사항 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18509"
    ],
    "fails": 0,
    "warned": "",
-   "count": 24,
+   "count": 22,
    "rows": null,
    "err": ""
   },
@@ -359,7 +359,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 158,
+   "fails": 159,
    "warned": "",
    "count": null,
    "rows": null,
