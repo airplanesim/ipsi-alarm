@@ -118,11 +118,11 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
    "count": 10,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL13b663a5b (Cause…"
   },
   "배재대 정시": {
    "seen": [
@@ -137,11 +137,11 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
    "count": 10,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL92e9c09d0 (Cause…"
   },
   "우송대": {
    "seen": [
@@ -361,7 +361,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 237,
+   "fails": 238,
    "warned": "",
    "count": null,
    "rows": null,
