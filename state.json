@@ -226,6 +226,7 @@
   },
   "공주대 수시": {
    "seen": [
+    "최근 3년 수시모집 추가합격 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
     "2026학년도 수시모집 합격자 발표 및 문서등록 일정 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17158?",
     "2027학년도 최초합격자 발표 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17157?",
     "2027학년도 수시모집 최종등록자 대상 지원자격 사후 검증을 위한 서류 제출 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17117?",
@@ -245,7 +246,7 @@
    ],
    "fails": 0,
    "warned": "",
-   "count": 15,
+   "count": 16,
    "rows": null,
    "err": ""
   },
@@ -361,7 +362,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 252,
+   "fails": 253,
    "warned": "",
    "count": null,
    "rows": null,
