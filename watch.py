@@ -665,11 +665,14 @@ def grade_of(name, title):
 
 
 def judge(cut_grade):
-    """내 내신(me.json, 이 PC에만 있음)과 작년 합격 내신 비교. 파일이 없으면(GitHub) 빈칸."""
+    """내 내신과 작년 합격 내신 비교(낮을수록 좋은 등급). 내 정보가 없으면 빈칸."""
+    return _verdict(me_data().get("naesin"), cut_grade)
+
+
+def _verdict(mine, cut_grade):
     try:
-        with open(os.path.join(ROOT, "me.json"), encoding="utf-8") as f:
-            d = float(json.load(f)["naesin"]) - float(cut_grade)
-    except (FileNotFoundError, json.JSONDecodeError, KeyError, TypeError, ValueError):
+        d = float(mine) - float(cut_grade)
+    except (TypeError, ValueError):
         return ""
     return " → " + ("🟢 여유" if d <= -.3 else "🟡 적정" if d <= .3 else "🟠 도전" if d <= 1 else "🔴 어려움")
 
@@ -683,21 +686,35 @@ def past_lines(name, text=""):
         return []
     flat = re.sub(r"[·\s]|학과|전공", "", text)
     hit = [g for g in rows if re.sub(r"[·\s]|학과|전공", "", g["dept"]) in flat]
-    return [f"- {g['dept']}: {g['text']}{' → 🟢 작년 정시 미달' if g.get('low') else judge(g.get('grade'))}" for g in (hit or rows)[:8]]
+    def v(g):
+        if g.get("low"):
+            return " → 🟢 작년 정시 미달"
+        me = me_data()
+        if g.get("sat") is not None:   # 정시 수능 등급 컷(대개 상위 2개 영역)과 내 상위 2개 영역 평균 등급
+            return _verdict(me.get("sat2", me.get("suneung")), g["sat"])
+        if g.get("pct") is not None and me.get("pct2") is not None:   # 백분위 컷과 내 추정 백분위(높을수록 좋음)
+            d = float(g["pct"]) - float(me["pct2"])
+            return " → " + ("🟢 여유" if d <= -5 else "🟡 적정" if d <= 3 else "🟠 도전" if d <= 10 else "🔴 어려움")
+        return judge(g.get("grade"))
+    return [f"- {g['dept']}: {g['text']}{v(g)}" for g in (hit or rows)[:8]]
+
+
+def me_data():
+    """내 정보(내신·수능·예비번호): GitHub는 비밀값 MINE_JSON, PC는 me.json. 코드·state·공개 로그엔 안 남김."""
+    raw = os.environ.get("MINE_JSON", "").strip()
+    try:
+        if raw:
+            d = json.loads(raw)
+        else:
+            with open(os.path.join(ROOT, "me.json"), encoding="utf-8") as f:
+                d = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+    return {"mine": d} if isinstance(d, list) else d
 
 
 def my_waits():
-    """내 예비번호 목록: GitHub는 비밀값 MINE_JSON, PC는 me.json(이 PC에만 있음). 코드·state에는 안 남김."""
-    if os.environ.get("MINE_JSON", "").strip():
-        try:
-            return json.loads(os.environ["MINE_JSON"])
-        except json.JSONDecodeError:
-            return []
-    try:
-        with open(os.path.join(ROOT, "me.json"), encoding="utf-8") as f:
-            return json.load(f).get("mine", [])
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
+    return me_data().get("mine", [])
 
 
 def _flat(x):
@@ -760,6 +777,34 @@ def check_mine(tg, s, first):
         log("  내 학과:", "보냄" if msg else "없음", cut(p["title"], 50))
         if msg:
             send(msg)
+
+
+# 학교가 발표한 공개 일정(12-21 기준). 내 예비번호는 me_data()에서 붙임
+DDAY = [("2026-12-24", "한밭대 1차 충원 발표 10시(홈페이지) → 합격이면 오늘 16시까지 등록"),
+        ("2026-12-26", "한밭대 2차 충원 발표 10시(홈페이지) → 합격이면 오늘 16시까지 등록"),
+        ("2026-12-27", "한밭대·우송대 3차부터는 전화 합격(정확한 날짜는 학교 공지) → 모르는 번호도 꼭 받기"),
+        ("2026-12-29", "수시 충원 마지막 날(전화 합격) → 모르는 번호도 꼭 받기"),
+        ("2027-01-04", "정시 원서 접수 시작(1/7까지)"),
+        ("2027-01-07", "정시 원서 접수 마지막 날")]
+
+
+def dday_msg():
+    """아침 한 번: 오늘 할 일 + 다음 일정까지 D-n. 12-22 ~ 1-7만."""
+    if not ("2026-12-22" <= TODAY <= "2027-01-07"):
+        return None
+    d0 = dt.date.fromisoformat(TODAY)
+    today = [t for d, t in DDAY if d == TODAY]
+    if "2026-12-27" < TODAY < "2026-12-29":
+        today.append("전화 합격 기간일 수 있음 → 모르는 번호도 꼭 받기")
+    nxt = [(d, t) for d, t in DDAY if d > TODAY][:2]
+    out = [f"🗓️ 입시 할 일 {d0.month}/{d0.day}"]
+    out += [f"📌 오늘: {t}" for t in today] or ["📌 오늘은 발표 일정 없음"]
+    out += [f"⏳ D-{(dt.date.fromisoformat(d) - d0).days} {int(d[5:7])}/{int(d[8:])}: {t}" for d, t in nxt]
+    w = my_waits()
+    if w and TODAY <= "2026-12-29":
+        out.append("🎫 내 예비: " + " · ".join(f"{m['univ']} {m['dept']} {(m.get('type', '') + ' ' + m.get('track', '')).strip()} {m['no']}번" for m in w))
+        out.append("⚠️ 충원 합격하면 등록 안 해도 정시·추가모집 못 넣음")
+    return "\n".join(out)
 
 
 def gh_does_mine():
@@ -1049,6 +1094,11 @@ def main():
                 check_mine(tg, s, first)
             except Exception as e:
                 log("  내 학과 확인 실패:", tg["name"], e)
+    if WEBHOOK and MODE != "test" and NOW.hour >= 8 and s.get("dday") != TODAY and (RUNNER != "pc" or not gh_does_mine()):
+        msg = dday_msg()
+        if msg:
+            send(msg)
+        s["dday"] = TODAY
     names = {t["name"] for t in targets}
     s["targets"] = {k: v for k, v in s["targets"].items() if k in names}
 
