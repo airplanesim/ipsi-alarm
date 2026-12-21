@@ -175,7 +175,6 @@
     "[공통] 2027학년도 전공안내서|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=21955",
     "[Intl] 2027학년도 전기 외국인 편입학 모집요강(한국어, 영어)|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22198",
     "[Intl] 2027학년도 전기 외국인 신입학 모집요강(한국어, 영어)|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22197",
-    "[공통] 이의신청서 서식[수시]|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22367",
     "[수시모집] 2027학년도 수시모집 체육 실기고사 수험생 유의사항|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22222",
     "[수시모집] 2027학년도 수시 미술실기고사 수험생 유의사항|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22211",
     "[수시모집] 2027학년도 어학인재전형 면접고사 예상문제|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22202",
@@ -195,8 +194,9 @@
     "[공통] 2026학년도 1차 추가모집 모집요강 안내 (2.23. 15:30 기준)|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=21849",
     "[공통] [시간제] 2026학년도 전기 시간제 등록생 합격자 발표|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=21835",
     "[공통] 2026학년도 한남대학교 공식 블로그 홍보대사 모집안내|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=21831",
-    "[공통] 2027학년도 전기 1차 외국인 특별전형 합격자 발표|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22280",
-    "[편입학] 2026학년도 전기 편입학 합격자 유의사항 안내|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=21812"
+    "[편입학] 2026학년도 전기 편입학 합격자 유의사항 안내|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=21812",
+    "[공통] 이의신청서 서식[수시]|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22367",
+    "[공통] 2027학년도 전기 1차 외국인 특별전형 합격자 발표|ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx=22280"
    ],
    "fails": 0,
    "warned": "",
@@ -359,7 +359,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 214,
+   "fails": 215,
    "warned": "",
    "count": null,
    "rows": null,
