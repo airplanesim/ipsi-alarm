@@ -270,18 +270,19 @@
   },
   "한서대 입학 공지": {
    "seen": [
+    "2027학년도 수시모집 충원합격 발표 일정 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37209&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 외국인 특별전형(신/편입) 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37204&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 편입학 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37137&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 수시 재외국민 모집 합격자 조회 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=36907&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 신입학 수시모집 합격자 조회|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=36906&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
-    "2027학년도 수시 면접실기고사 응시확인서|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=36901&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 신입학 정시 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=35275&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 신입학 재외국민특별전형 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34425&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 신입학 수시 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34424&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2028학년도 대학입학전형시행계획|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34312&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
-    "2027학년도 수시모집 충원합격 발표 일정 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37209&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 정시 미술실기 예상문항 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37177&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
-    "2027학년도 정시 체육실기 종목 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37176&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval="
+    "2027학년도 정시 체육실기 종목 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37176&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 편입학 특성화고교출신자 특별전형 기준학과|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37138&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 수시 면접실기고사 응시확인서|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=36901&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval="
    ],
    "fails": 0,
    "warned": "",
@@ -359,7 +360,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 218,
+   "fails": 219,
    "warned": "",
    "count": null,
    "rows": null,
