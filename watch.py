@@ -46,9 +46,9 @@ FILE_EXT = ("pdf", "xlsx", "xls", "hwp", "hwpx")
 RATIO_LINK = re.compile(r"https?://[^\s\"'<>]*(?:jinhakapply\.com/RatioV1|uwayapply\.com)[^\s\"'<>]*", re.I)
 VIEW_HINT = re.compile(r"view|read|detail|show|seq|idx|nttid|articleno|bbsno|boardno|[?&](no|num|uid|id)=", re.I)
 # ---- 알림 등급(2026-12-18 개편): 바로 알림 / 하루 요약(저녁 8시) / 안 보냄
-TIER1 = ("ERICA", "가천대", "한국공학대")          # 정시 지원할 곳: 자세히, 바로
+TIER1 = ("ERICA", "전남대", "대전대", "배재대", "목원대", "한남대", "건양대")   # 정시 지원할 곳(12-21: 가 대전권·나 전남대·다 ERICA): 자세히, 바로
 WAITLIST = ("한밭대", "공주대", "우송대", "경기과기대", "대전과기대")             # 충원 소식도 바로
-TIER2 = ("대전대", "배재대", "목원대", "한남대", "건양대", "한국교통대", "우송정보대", "폴리텍", "한서대", "전남대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
+TIER2 = ("가천대", "한국공학대", "한국교통대", "우송정보대", "폴리텍", "한서대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
 NOT_MINE = re.compile(r"편입|대학원|전공\s?심화|교직원|입찰|위탁교육|시간제|유학생|고교\s?교사|교사\s?대상"
                       r"|복학|휴학|수강|기말|중간고사|재학생|자격증|셔틀|생활기록부|동의서|여권|역량강화|입학식|선행학습|입시비리")
 FOREIGN = re.compile(r"재외국민|외국인")           # 신입학 일정과 같이 적힌 글(수시/재외국민 충원 일정)은 살림
@@ -687,7 +687,12 @@ def past_lines(name, text=""):
 
 
 def my_waits():
-    """me.json(이 PC에만 있음)의 내 예비번호 목록. GitHub에는 없음."""
+    """내 예비번호 목록: GitHub는 비밀값 MINE_JSON, PC는 me.json(이 PC에만 있음). 코드·state에는 안 남김."""
+    if os.environ.get("MINE_JSON", "").strip():
+        try:
+            return json.loads(os.environ["MINE_JSON"])
+        except json.JSONDecodeError:
+            return []
     try:
         with open(os.path.join(ROOT, "me.json"), encoding="utf-8") as f:
             return json.load(f).get("mine", [])
@@ -755,6 +760,15 @@ def check_mine(tg, s, first):
         log("  내 학과:", "보냄" if msg else "없음", cut(p["title"], 50))
         if msg:
             send(msg)
+
+
+def gh_does_mine():
+    """PC: GitHub 쪽 state에 'mine'이 있으면 GitHub가 내 학과 알림을 맡는 중 → PC는 kr 학교만(중복 방지)."""
+    try:
+        r = requests.get(REMOTE_STATE, timeout=20)
+        return "mine" in r.json()
+    except Exception:
+        return False
 
 
 def apply_gap():
@@ -1027,8 +1041,8 @@ def main():
         if bad and not first and st["warned"] != TODAY and tier(tg["name"]) in (1, "wl"):  # 나머지는 저녁 요약에 표시
             st["warned"] = TODAY
             send(f"⚠️ [{tg['name']}] 못 읽는 중 (연속 실패 {st['fails']}회{' · ' + st['err'] if st['err'] else ''})\n{tg['url']}")
-    if RUNNER == "pc" and my_waits() and MODE != "test":
-        for tg in [t for t in others if t["kind"] == "notice" and tier(t["name"]) == "wl"
+    if WEBHOOK and my_waits() and MODE != "test":   # 웹후크 없으면 메시지가 로그(공개)에 찍히므로 안 함
+        for tg in [t for t in (all_t if RUNNER == "pc" and not gh_does_mine() else targets) if t["kind"] == "notice" and tier(t["name"]) == "wl"
                    and any(t["name"].startswith(m["univ"]) for m in my_waits())]:
             try:
                 log("내 학과 확인:", tg["name"])

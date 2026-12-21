@@ -36,6 +36,7 @@ jobs:
       - name: 감시 실행
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          MINE_JSON: ${{ secrets.MINE_JSON }}
           MODE: ${{ github.event.inputs.mode || 'normal' }}
         run: python watch.py
 
