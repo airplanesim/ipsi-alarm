@@ -686,6 +686,77 @@ def past_lines(name, text=""):
     return [f"- {g['dept']}: {g['text']}{' → 🟢 작년 정시 미달' if g.get('low') else judge(g.get('grade'))}" for g in (hit or rows)[:8]]
 
 
+def my_waits():
+    """me.json(이 PC에만 있음)의 내 예비번호 목록. GitHub에는 없음."""
+    try:
+        with open(os.path.join(ROOT, "me.json"), encoding="utf-8") as f:
+            return json.load(f).get("mine", [])
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def _flat(x):
+    return re.sub(r"[·\s]|학과|학부|전공", "", x or "")
+
+
+YROW = re.compile(r"(20[12]\d)\D{0,6}?(\d{1,3})\D{1,6}?(\d{1,3})\s*$")
+
+
+def mine_msg(univ, title, link, lines):
+    """첨부·본문 줄 가운데 내 학과 줄만 골라 읽기 쉽게. 없으면 None."""
+    out = []
+    for m in [m for m in my_waits() if univ.startswith(m["univ"])]:
+        hit = [l for l in lines if _flat(m["dept"]) in _flat(l) and (not m.get("type") or m["type"] in l)]
+        if not hit:
+            continue
+        yrs = {}
+        for l in hit:
+            y = YROW.search(l.replace("|", " "))
+            if y and (not m.get("track") or m["track"] in l):
+                yrs[y.group(1)] = (int(y.group(2)), int(y.group(3)))
+        head = f"📌 {m['dept']} {m.get('type', '')} {m.get('track', '')} · 내 예비 {m['no']}번".replace("  ", " ")
+        if yrs:
+            body = [f"- {k}학년도: 모집 {a}명 · 예비 {b}번까지 합격" for k, (a, b) in sorted(yrs.items())]
+            mx, mn = max(b for a, b in yrs.values()), min(b for a, b in yrs.values())
+            v = ("🟢 지난해들 기준이면 붙는 번호" if m["no"] <= mn else "🟡 해마다 다름(붙은 해도 있음)" if m["no"] <= mx
+                 else f"🔴 지난 {len(yrs)}년 중 가장 많이 돈 해도 {mx}번 → 어려움")
+            out.append(head + "\n" + "\n".join(body) + "\n" + v)
+        else:
+            out.append(head + "\n" + "\n".join(f"- {cut(l, 90)}" for l in hit[:6]))
+    if not out:
+        return None
+    return f"🎯 [{univ}] 내 학과 소식 — {cut(title, 80)}\n" + "\n\n".join(out) + f"\n{link}"
+
+
+def check_mine(tg, s, first):
+    """PC: 예비번호가 있는 학교 게시판의 새 글에서 내 학과 줄을 찾아 따로 알림."""
+    st = s.setdefault("mine", {}).setdefault(tg["name"], {"seen": []})
+    html = decode(fetch(tg["url"]))
+    posts = extract_posts(html, tg["url"])
+    keys = [post_key(p) for p in posts]
+    if not st["seen"] or first:
+        st["seen"] = keys[:MAX_SEEN]
+        return
+    seen = set(st["seen"])
+    new = [p for p, k in zip(posts, keys) if k not in seen][:MAX_NEW_DETAIL]
+    st["seen"] = (keys + [k for k in st["seen"] if k not in set(keys)])[:MAX_SEEN]
+    for p in new:
+        if not p["link"].startswith("http"):
+            continue
+        try:
+            info = open_post(p, tg["url"])
+        except Exception as e:
+            log("  내 학과: 본문 열기 실패", e)
+            continue
+        lines = [clean(l) for l in info["body"].split("\n") if clean(l)]
+        for n, d, k in info["files"]:
+            lines += file_lines(k, d)
+        msg = mine_msg(tg["name"], p["title"], p["link"], lines)
+        log("  내 학과:", "보냄" if msg else "없음", cut(p["title"], 50))
+        if msg:
+            send(msg)
+
+
 def apply_gap():
     """원서 기간이면 경쟁률을 보낼 간격(시간), 아니면 None."""
     if APPLY_FROM <= TODAY < APPLY_LAST:
@@ -823,7 +894,7 @@ def check_notice(tg, st, s, first):
             log("  본문 열기 실패:", p["link"], e)
         if g == "now":
             msg = f"🔴 [{tg['name']}] {cut(p['title'], 120)}"
-            for l in info["lines"][:5]:
+            for l in [x for x in info["lines"] if " | " not in x][:5]:
                 if cut(l, 60) not in msg:
                     msg += f"\n- {cut(l, 60)}"
             past = past_lines(tg["name"], p["title"] + " " + info["body"])
@@ -956,6 +1027,14 @@ def main():
         if bad and not first and st["warned"] != TODAY and tier(tg["name"]) in (1, "wl"):  # 나머지는 저녁 요약에 표시
             st["warned"] = TODAY
             send(f"⚠️ [{tg['name']}] 못 읽는 중 (연속 실패 {st['fails']}회{' · ' + st['err'] if st['err'] else ''})\n{tg['url']}")
+    if RUNNER == "pc" and my_waits() and MODE != "test":
+        for tg in [t for t in others if t["kind"] == "notice" and tier(t["name"]) == "wl"
+                   and any(t["name"].startswith(m["univ"]) for m in my_waits())]:
+            try:
+                log("내 학과 확인:", tg["name"])
+                check_mine(tg, s, first)
+            except Exception as e:
+                log("  내 학과 확인 실패:", tg["name"], e)
     names = {t["name"] for t in targets}
     s["targets"] = {k: v for k, v in s["targets"].items() if k in names}
 
