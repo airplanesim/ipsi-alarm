@@ -226,6 +226,7 @@
   },
   "공주대 수시": {
    "seen": [
+    "2027학년도 수시모집 등록포기 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17196?",
     "최근 3년 수시모집 추가합격 예비후보 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
     "2027학년도 수시모집 합격자 발표 및 문서등록 일정 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17158?",
     "2027학년도 최초합격자 발표 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17157?",
@@ -248,7 +249,7 @@
    ],
    "fails": 0,
    "warned": "",
-   "count": 16,
+   "count": 17,
    "rows": null,
    "err": ""
   },
@@ -364,7 +365,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 361,
+   "fails": 362,
    "warned": "",
    "count": null,
    "rows": null,
@@ -407,6 +408,7 @@
   },
   "공주대 수시": {
    "seen": [
+    "2027학년도 수시모집 등록포기 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17196?",
     "최근 3년 수시모집 추가합격 예비후보 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
     "2027학년도 수시모집 합격자 발표 및 문서등록 일정 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17158?",
     "2027학년도 최초합격자 발표 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17157?",
