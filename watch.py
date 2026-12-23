@@ -59,8 +59,15 @@ EXAM = re.compile(r"정시|추가\s?모집|자율\s?모집|이월|충원|추가\
 URGENT1 = re.compile(r"정시|추가\s?모집|자율\s?모집|이월|충원|추가\s?합격|미등록|모집\s?인원|선발\s?인원|참여\s?기업|기업\s?리스트")
 URGENT_WL = re.compile(r"충원|추가\s?합격|예비|미등록|추가\s?모집|자율\s?모집|합격자\s?발표|정시")
 URGENT2 = re.compile(r"추가\s?모집|자율\s?모집|이월|정시.*(모집|원서|접수|경쟁률|요강)|(조기\s?취업|계약학과).*(정시|추가|모집|충원)")
+# 이 두 학교는 전형 진행 소식(면접·합격·서류·등록)도 바로 알림. 수시·편입·대학원·외국인 글은 뺌
+STEP_UNIV = ("ERICA", "전남대")
+STEP_NEWS = re.compile(r"면접|1\s?단계|합격자\s?발표|(최종|추가|충원)\s?합격|서류\s?제출|등록\s?안내")
+STEP_SKIP = re.compile(r"수시|편입|대학원|외국인|재외국민")
+# 경쟁률 표에서 이 전공만 회사별로 보여 줌
+RATIO_DEPT = {"ERICA": "스마트건축구조시공융합전공", "전남대": "스마트전기제어공학과"}
 DIGEST_HOUR = 20
 APPLY_FROM, APPLY_LAST = "2027-01-04", "2027-01-07"   # 정시 원서 기간: 경쟁률을 자주 보냄
+APPLY_FINAL = "2027-01-08"                         # 마감 다음 날까지는 최종 숫자가 바뀌면 바로 보냄
 SUSI_UNTIL = "2027-01-29"                          # 이날 전의 충원 소식은 수시 것
 MAX_SEEN = 600
 MAX_NEW_DETAIL = 8
@@ -580,11 +587,46 @@ def num(s):
         return None
 
 
-def ratio_rows(html):
-    soup = BeautifulSoup(html, "lxml")
+def ratio_dept(name):
+    """이 학교 경쟁률에서 볼 전공의 정규식(띄어쓰기 달라도 찾음). 없으면 None."""
+    for univ, dept in RATIO_DEPT.items():
+        if name.startswith(univ):
+            return re.compile(r"\s*".join(map(re.escape, dept)))
+    return None
+
+
+def span_cells(tr, spans):
+    """세로로 합친 칸(rowspan)의 글자를 아래 줄에도 채움: 전공 이름이 첫 회사 줄에만 있는 표용."""
+    out, col = [], 0
+    def fill():
+        nonlocal col
+        while spans.get(col, (0, ""))[0] > 0:
+            n, t = spans[col]
+            spans[col] = (n - 1, t)
+            out.append(t)
+            col += 1
+    for c in tr.find_all(["td", "th"]):
+        fill()
+        t = clean(c.get_text(" "))
+        n = lambda k: int(c.get(k)) if str(c.get(k) or "").strip().isdigit() else 1
+        out.append(t)
+        for i in range(max(1, n("colspan"))):
+            spans[col] = (n("rowspan") - 1, t if i == 0 else "")
+            col += 1
+    fill()
+    return out
+
+
+def ratio_rows(html, name=""):
+    dept = ratio_dept(name)
+    # 전남대(유웨이) 표는 lxml이 뒤쪽 표를 놓쳐서 html.parser로 읽음
+    soup = BeautifulSoup(html, "html.parser" if dept else "lxml")
     rows = {}
     page_ctx = clean(soup.title.get_text()) if soup.title else ""
     for tb in soup.find_all("table"):
+        if dept and tb.find("table"):
+            continue  # 표 안에 표: 안쪽 표만 읽음(같은 줄이 두 번 나오지 않게)
+        spans = {}
         ctx = page_ctx + " " + (clean(tb.caption.get_text()) if tb.caption else "")
         for prev in tb.find_all_previous(string=True, limit=40):
             t = clean(prev)
@@ -593,7 +635,7 @@ def ratio_rows(html):
         table_hit = any(k in ctx for k in RATIO_KEYS)
         cols = {}
         for tr in tb.find_all("tr"):
-            cells = [clean(c.get_text(" ")) for c in tr.find_all(["td", "th"])]
+            cells = span_cells(tr, spans) if dept else [clean(c.get_text(" ")) for c in tr.find_all(["td", "th"])]
             if not cells:
                 continue
             if any("경쟁률" in c for c in cells) and not RATE.search(" ".join(cells)):
@@ -606,7 +648,7 @@ def ratio_rows(html):
                         cols["r"] = i
                 continue
             line = " | ".join(cells)
-            if not (table_hit or any(k in line for k in RATIO_KEYS)):
+            if not (table_hit or any(k in line for k in RATIO_KEYS) or (dept and dept.search(line))):
                 continue
             ri = None
             for i in range(len(cells) - 1, -1, -1):
@@ -621,7 +663,7 @@ def ratio_rows(html):
             mo = ints[-2] if len(ints) >= 2 else None
             ap = ints[-1] if ints else None
             label = " ".join(c for c in cells if c and not re.fullmatch(r"[\d,.\s:]+", c) and not RATE.search(c))
-            label = cut(label, 70) or f"행{len(rows) + 1}"
+            label = cut(label, 140 if dept else 70) or f"행{len(rows) + 1}"
             key = label
             k = 2
             while key in rows:
@@ -639,8 +681,27 @@ def tier(name):
     return 2 if name.startswith(TIER2) else 3
 
 
+def is_old(title):
+    """지난 학년도 글인지."""
+    return bool(re.search(r"20(?:1\d|2[0-6])\s?학년도|20(?:1\d|2[0-5])-\d", title)) and "2027" not in title
+
+
+def is_step_news(name, title):
+    """ERICA·전남대의 면접·합격자 발표·서류제출·등록 안내 글인지."""
+    if not name.startswith(STEP_UNIV) or not STEP_NEWS.search(title):
+        return False
+    if is_old(title) or re.search(r"2028\s?학년도", title):
+        return False
+    if "정시" not in title and STEP_SKIP.search(re.sub(r"신[·,/\s]*편입", "", title)):
+        return False
+    # 생활기록부·동의서는 합격자 서류제출 안내에도 나오는 말이라 거르지 않음
+    return "정시" in title or not NOT_MINE.search(re.sub(r"생활기록부|동의서|신[·,/\s]*편입", "", title))
+
+
 def grade_of(name, title):
     """now = 바로 알림, day = 하루 요약, no = 안 보냄."""
+    if is_step_news(name, title) and not (PROMO.search(title) and "합격" not in title):
+        return "now"
     if "정시" not in title and re.search(r"신[·,/\s]*편입", title) is None and NOT_MINE.search(title):
         return "no"
     if (FOREIGN.search(title) and not KEYNEWS.search(title)) or (PROMO.search(title) and not re.search(r"모집\s?(요강|인원)|추가\s?모집|정시|합격", title)):
@@ -651,7 +712,7 @@ def grade_of(name, title):
         if "수시" in title or (TODAY < SUSI_UNTIL and re.search(r"충원\s?합격|추가\s?합격|미등록\s?충원|예비\s?(번호|순위)", title)):
             return "no"
     rx = {1: URGENT1, "wl": URGENT_WL, 2: URGENT2}.get(t)
-    old = re.search(r"20(?:1\d|2[0-6])\s?학년도|20(?:1\d|2[0-5])-\d", title) and "2027" not in title
+    old = is_old(title)
     if rx and (rx.search(title) or (t in (1, 2) and NEED.search(title) and "수시" not in title)) and not old and not re.search(r"생활기록부|특기자|체육특기", title):
         return "now"
     if t == 1 and re.search(r"조기\s?취업|계약학과", title) and "수시" not in title and not old:
@@ -786,18 +847,31 @@ DDAY = [("2026-12-24", "한밭대 1차 충원 발표 10시(홈페이지) → 합
         ("2026-12-29", "수시 충원 마지막 날(전화 합격) → 모르는 번호도 꼭 받기"),
         ("2027-01-03", "기초·차상위 정시(정원외) 이월 인원 공지 확인: 목원·배재(교과 100%, 수능 안 봄)·한밭·한남·건양·우송·충남대"),
         ("2027-01-04", "정시 원서 접수 시작(1/7까지)"),
-        ("2027-01-07", "정시 원서 접수 마지막 날")]
+        ("2027-01-04", "ERICA 원서 접수 시작 10시"),
+        ("2027-01-04", "전남대 원서 접수 시작 9시"),
+        ("2027-01-07", "정시 원서 접수 마지막 날"),
+        ("2027-01-07", "ERICA·전남대 원서 접수 18시 마감 → 결제하면 취소 불가"),
+        ("2027-01-08", "ERICA·전남대 서류 제출 마감 18시(해당자만)"),
+        ("2027-01-15", "전남대 면접 시간·장소 안내 15시"),
+        ("2027-01-20", "전남대 면접(여수캠퍼스)"),
+        ("2027-01-22", "ERICA 1단계 합격자 발표 18시"),
+        ("2027-01-28", "전남대 합격자 발표 15시"),
+        ("2027-01-28", "ERICA 면접(1/28~29)", "2027-01-29"),
+        ("2027-02-04", "ERICA 최종 합격자 발표 18시"),
+        ("2027-02-10", "전남대 합격자 등록(2/10~12)", "2027-02-12"),
+        ("2027-02-19", "추가모집(2/19~26)", "2027-02-26")]   # (시작일, 내용[, 끝나는 날])
 
 
 def dday_msg():
-    """아침 한 번: 오늘 할 일 + 다음 일정까지 D-n. 12-22 ~ 1-7만."""
-    if not ("2026-12-22" <= TODAY <= "2027-01-07"):
+    """아침 한 번: 오늘 할 일 + 다음 일정까지 D-n. 12-22 ~ 2-26만."""
+    if not ("2026-12-22" <= TODAY <= "2027-02-26"):
         return None
     d0 = dt.date.fromisoformat(TODAY)
-    today = [t for d, t in DDAY if d == TODAY]
+    today = [t for d, t, *end in DDAY if d <= TODAY <= (end[0] if end else d)]
     if "2026-12-27" < TODAY < "2026-12-29":
         today.append("전화 합격 기간일 수 있음 → 모르는 번호도 꼭 받기")
-    nxt = [(d, t) for d, t in DDAY if d > TODAY][:2]
+    days = sorted({x[0] for x in DDAY if x[0] > TODAY})[:2]      # 다음 이틀치(같은 날 일정이 둘이면 둘 다)
+    nxt = [x[:2] for x in DDAY if x[0] in days]
     out = [f"🗓️ 입시 할 일 {d0.month}/{d0.day}"]
     out += [f"📌 오늘: {t}" for t in today] or ["📌 오늘은 발표 일정 없음"]
     out += [f"⏳ D-{(dt.date.fromisoformat(d) - d0).days} {int(d[5:7])}/{int(d[8:])}: {t}" for d, t in nxt]
@@ -818,13 +892,41 @@ def gh_does_mine():
 
 
 def apply_gap():
-    """원서 기간이면 경쟁률을 보낼 간격(시간), 아니면 None."""
+    """원서 기간이면 경쟁률을 보낼 간격(분), 아니면 None. 0 = 바뀌면 바로."""
     if APPLY_FROM <= TODAY < APPLY_LAST:
-        return 3
-    return 1 if TODAY == APPLY_LAST else None
+        return 180
+    if TODAY == APPLY_LAST:
+        return 60 if NOW.hour < 13 else 10 if NOW.hour < 18 else 0
+    return 0 if TODAY == APPLY_FINAL else None
+
+
+def gap_passed(sent_at, gap):
+    """보낸 지 gap분이 지났는지. 10분마다 도는 시각이 조금 흔들려도 한 번 건너뛰지 않게 여유를 둠(최대 5분, 짧은 간격은 20%)."""
+    return (NOW - dt.datetime.fromisoformat(sent_at)).total_seconds() >= gap * 60 - min(300, gap * 60 * .2)
+
+
+def dept_rows(name, rows):
+    """ERICA·전남대: 정해 둔 전공의 회사 줄만(소계 빼고). 다른 학교이거나 못 찾으면 빈 목록."""
+    rx = ratio_dept(name)
+    return [k for k in rows if rx.search(k) and not re.search(r"소계|합계|총계", k)] if rx else []
+
+
+def fmt_company(name, label, v):
+    mo, ap, rate = v
+    m = ratio_dept(name).search(label)
+    co = re.sub(r"^\S*\s*", "", label[m.end():]) or label      # 전공 칸 뒤 = 회사 이름
+    f = lambda x: "?" if x is None else str(int(x))
+    mark = ""
+    if name.startswith("ERICA") and mo and ap is not None:
+        mark = " ✅ 4배수 안" if ap <= mo * 4 else " ⚠️ 4배수 초과"
+    return f"- {cut(co, 40)}: 모집 {f(mo)}명 · 지원 {f(ap)}명 · {rate:.2f}:1{mark}"
 
 
 def ratio_msg(name, rows, keys, n=12):
+    mine = dept_rows(name, rows)
+    if mine:   # 바뀐 회사만이 아니라 전부
+        return "\n".join([f"🏢 {next(d for u, d in RATIO_DEPT.items() if name.startswith(u))} {len(mine)}곳"] +
+                         [fmt_company(name, k, rows[k]) for k in sorted(mine, key=lambda k: rows[k][2])])
     keys = sorted(keys, key=lambda k: rows[k][2])
     out = [fmt_ratio(k, rows[k]) for k in keys[:n]]
     return "\n".join(out + ([f"- 그 밖에 {len(keys) - n}개"] if len(keys) > n else []))
@@ -871,6 +973,24 @@ def remote_auto_ratio():
     except Exception as e:
         log("GitHub state.json 못 받음:", e)
         return []
+
+
+def merge_auto(remote, own):
+    """PC: GitHub이 찾은 경쟁률 주소 + PC가 찾은 주소(주소가 같으면 하나만). PC가 찾은 것은 PC가 감시(kr)."""
+    for a in own:
+        a["kr"] = True      # 예전에 kr 없이 저장된 것도 같이 고침
+    out, urls = [], set()
+    for a in remote + own:
+        u = re.sub(r"^https?://", "", a["url"]).rstrip("/")
+        if u in urls:
+            continue
+        urls.add(u)
+        nm, k = a["name"], 2
+        while nm in [x["name"] for x in out]:   # 상태를 이름으로 저장하므로 이름이 겹치면 안 됨
+            nm = f"{a['name']} ({k})"
+            k += 1
+        out.append(dict(a, name=nm))
+    return out
 
 
 def load_state():
@@ -967,7 +1087,7 @@ def check_notice(tg, st, s, first):
                 nm = f"{tg['name']} 경쟁률"
                 if nm in [x["name"] for x in s["auto_ratio"]]:
                     nm = f"{nm} {len(s['auto_ratio']) + 1}"
-                s["auto_ratio"].append({"name": nm, "url": ru, "kind": "ratio"})
+                s["auto_ratio"].append({"name": nm, "url": ru, "kind": "ratio", **({"kr": True} if RUNNER == "pc" else {})})
                 send(f"📢 [{tg['name']}] 경쟁률 페이지 발견 → 감시에 추가\n{ru}")
     if burst:
         send(f"🔴 [{tg['name']}] 새 글 {len(burst)}개\n" + "\n".join(burst[:12]))
@@ -976,7 +1096,7 @@ def check_notice(tg, st, s, first):
 def check_ratio(tg, st, s, first):
     if "jinhakapply" in tg["url"]:
         time.sleep(5)  # 진학어플라이는 연속 요청하면 429로 막음
-    rows = ratio_rows(decode(fetch(tg["url"])))
+    rows = ratio_rows(decode(fetch(tg["url"])), tg["name"])
     st["count"] = len(rows)
     log(f"  {tg['name']}: 대상 행 {len(rows)}개")
     st["rows"] = rows
@@ -985,16 +1105,17 @@ def check_ratio(tg, st, s, first):
         return
     if not rows:
         return
-    changed = [k for k, v in rows.items() if st["sent"].get(k) != v]
+    mine = dept_rows(tg["name"], rows)
+    changed = [k for k in (mine or rows) if st["sent"].get(k) != rows[k]]
     gap = apply_gap()
     if tier(tg["name"]) != 1:  # 다른 학교는 기회균형(저소득) 전형이 미달에 가까울 때만
         changed = [k for k in changed if NEED.search(k) and rows[k][2] < 1.5]
-    if not changed or not gap:
+    if not changed or gap is None:
         return  # 평소엔 저녁 요약에서 한 번에
-    if (NOW - dt.datetime.fromisoformat(st["sent_at"])).total_seconds() < gap * 3600 - 300:
+    if not gap_passed(st["sent_at"], gap):
         return
     past = past_lines(tg["name"])
-    send(f"📊 [{tg['name']}] 경쟁률 {NOW:%H:%M}\n" + ratio_msg(tg["name"], rows, changed) +
+    send(f"📊 [{tg['name']}] 경쟁률 {NOW:%H:%M}\n" + ratio_msg(tg["name"], rows, *((rows, len(rows)) if ratio_dept(tg["name"]) else (changed,))) +
          ("\n📎 참고(내신·경쟁률)\n" + "\n".join(past) if past else "") + f"\n{tg['url']}")
     st["sent"], st["sent_at"] = rows, NOW.isoformat()
 
@@ -1010,7 +1131,7 @@ def send_digest(s, targets):
         rows, sent = st.get("rows") or {}, st.get("sent")
         if sent is None or not rows:
             continue
-        ch = [k for k, v in rows.items() if sent.get(k) != v]
+        ch = [k for k in (dept_rows(t["name"], rows) or rows) if sent.get(k) != rows[k]]
         if ch:
             out.append(f"📊 {t['name']} 바뀜\n" + ratio_msg(t["name"], rows, ch, 6))
             st["sent"], st["sent_at"] = rows, NOW.isoformat()
@@ -1036,7 +1157,7 @@ def main():
     s = load_state()
     first = not s["init"]
     all_t = read_targets()
-    auto = remote_auto_ratio() if RUNNER == "pc" else s["auto_ratio"]
+    auto = merge_auto(remote_auto_ratio(), s["auto_ratio"]) if RUNNER == "pc" else s["auto_ratio"]
     for a in auto:
         if a["url"] not in [t["url"] for t in all_t]:
             all_t.append(a)
@@ -1061,7 +1182,7 @@ def main():
                     r.raise_for_status()
                     if not st.get("open"):
                         st["open"] = True
-                        rows = ratio_rows(decode(r))
+                        rows = ratio_rows(decode(r), tg["name"])
                         send(f"📢 [{tg['name'].split(' 후보')[0]}] 페이지가 열렸습니다\n" +
                              (ratio_msg(tg["name"], rows, rows) + "\n" if rows else "") + tg["url"])
                     check_ratio(tg, st, s, False)

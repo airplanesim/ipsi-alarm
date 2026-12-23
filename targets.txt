@@ -46,4 +46,3 @@ ERICA 2027 정시 경쟁률 후보 11650772|https://addon.jinhakapply.com/RatioV
 한국공학대 조기취업형 공지|https://early.tukorea.ac.kr/post/notice|notice|kr
 가천대 입학 공지|https://admission.gachon.ac.kr/admission/html/counsel/notice.asp|notice|kr
 순천향대 입학 공지|https://ipsi.sch.ac.kr/main.do|notice
-한국기술교육대 공지(입학만)|https://www.koreatech.ac.kr/kor/|notice||입학,모집,정시,수시,추가,충원,계약학과,조기취업,면접,합격,등록
