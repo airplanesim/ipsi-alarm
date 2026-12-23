@@ -83,6 +83,7 @@
     "[학과상담] 수험생 상담용 학과 테이블(전화, 위치, 카카오톡)|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=8986",
     "[입시안내] 입시설명회 및 면접영상 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=6078",
     "대전대학교 신입학전형 평가기준 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=6373",
+    "2027년 1학기 국가장학금 1차 신청 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18549",
     "[모집요강] 2027학년도 대전대학교 편입학 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18484",
     "2026학년도 대학별고사 선행학습 영향평가 결과 공개|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17874",
     "[모집요강] 2026학년도 대전대학교 편입학 추가모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17825",
@@ -101,7 +102,7 @@
    ],
    "fails": 0,
    "warned": "",
-   "count": 22,
+   "count": 23,
    "rows": null,
    "err": ""
   },
@@ -368,7 +369,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 508,
+   "fails": 509,
    "warned": "",
    "count": null,
    "rows": null,
