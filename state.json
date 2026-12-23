@@ -73,6 +73,7 @@
   },
   "대전대": {
    "seen": [
+    "[충원발표] 2027학년도 신입학 수시모집 충원합격자 발표일정 공지|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18557",
     "2027학년도 재외국민과 외국인 특별전형 합격자조회 및 문서등록 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18507",
     "[수시] 2027학년도 대전대학교 수시 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17881",
     "[재외국민] 2027학년도 대전대학교 재외국민과 외국인 특별전형 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17880",
@@ -102,7 +103,7 @@
    ],
    "fails": 0,
    "warned": "",
-   "count": 23,
+   "count": 24,
    "rows": null,
    "err": ""
   },
@@ -368,14 +369,6 @@
    "count": 40,
    "rows": null,
    "err": ""
-  },
-  "한국기술교육대 공지(입학만)": {
-   "seen": [],
-   "fails": 561,
-   "warned": "",
-   "count": null,
-   "rows": null,
-   "err": "HTTPSConnectionPool(host='tsso.koreatech.ac.kr', port=443): Max retries exceeded with url: /svc/tk/Auth.do?ac=N&RelaySt…"
   }
  },
  "auto_ratio": [],
