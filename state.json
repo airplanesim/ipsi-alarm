@@ -368,11 +368,11 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 504,
+   "fails": 505,
    "warned": "",
    "count": null,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='tsso.koreatech.ac.kr', port=443): Max retries exceeded with url: /svc/tk/Auth.do?ac=N&RelaySt…"
+   "err": "HTTPSConnectionPool(host='www.koreatech.ac.kr', port=443): Read timed out. (read timeout=12)"
   }
  },
  "auto_ratio": [],
