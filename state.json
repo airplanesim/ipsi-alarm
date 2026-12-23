@@ -287,6 +287,7 @@
     "2027학년도 신입학 재외국민특별전형 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34425&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 신입학 수시 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34424&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2028학년도 대학입학전형시행계획|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=34312&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
+    "2027학년도 수시 신입학 등록안내문|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37327&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 정시 미술실기 예상문항 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37177&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 정시 체육실기 종목 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37176&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 편입학 특성화고교출신자 특별전형 기준학과|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37138&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
@@ -370,7 +371,7 @@
   },
   "한국기술교육대 공지(입학만)": {
    "seen": [],
-   "fails": 545,
+   "fails": 546,
    "warned": "",
    "count": null,
    "rows": null,
