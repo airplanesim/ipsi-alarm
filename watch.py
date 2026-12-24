@@ -1050,7 +1050,7 @@ def read_targets():
 
 
 def is_kr(t):
-    return bool(t.get("kr")) or (t["kind"] != "pass" and "jinhakapply.com" in t["url"])
+    return bool(t.get("kr")) or "jinhakapply.com" in t["url"]
 
 
 def remote_auto_ratio():
