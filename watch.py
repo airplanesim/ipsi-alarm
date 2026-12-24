@@ -47,8 +47,8 @@ RATIO_LINK = re.compile(r"https?://[^\s\"'<>]*(?:jinhakapply\.com/RatioV1|uwayap
 VIEW_HINT = re.compile(r"view|read|detail|show|seq|idx|nttid|articleno|bbsno|boardno|[?&](no|num|uid|id)=", re.I)
 # ---- 알림 등급(2026-12-18 개편): 바로 알림 / 하루 요약(저녁 8시) / 안 보냄
 TIER1 = ("ERICA", "전남대", "대전대", "배재대", "목원대", "한남대", "건양대")   # 정시 지원할 곳(12-21: 가 대전권·나 전남대·다 ERICA): 자세히, 바로
-WAITLIST = ("한밭대", "공주대", "우송대", "경기과기대", "대전과기대")             # 충원 소식도 바로
-TIER2 = ("가천대", "한국공학대", "한국교통대", "우송정보대", "폴리텍", "한서대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
+WAITLIST = ("한밭대", "공주대", "우송대")             # 내 예비번호가 있는 곳: 충원 소식도 바로
+TIER2 = ("경기과기대", "대전과기대", "가천대", "한국공학대", "한국교통대", "우송정보대", "폴리텍", "한서대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
 NOT_MINE = re.compile(r"편입|대학원|전공\s?심화|교직원|입찰|위탁교육|시간제|유학생|고교\s?교사|교사\s?대상"
                       r"|복학|휴학|수강|기말|중간고사|재학생|자격증|셔틀|생활기록부|동의서|여권|역량강화|입학식|선행학습|입시비리")
 FOREIGN = re.compile(r"재외국민|외국인")           # 신입학 일정과 같이 적힌 글(수시/재외국민 충원 일정)은 살림
@@ -58,13 +58,27 @@ NEED = re.compile(r"기회\s?균[형등]|고른\s?기회|기초생활|차상위|
 EXAM = re.compile(r"정시|추가\s?모집|자율\s?모집|이월|충원|추가\s?합격|미등록|예비\s?(번호|순위)|입시\s?결과|경쟁률|조기\s?취업|계약학과|참여\s?기업")
 URGENT1 = re.compile(r"정시|추가\s?모집|자율\s?모집|이월|충원|추가\s?합격|미등록|모집\s?인원|선발\s?인원|참여\s?기업|기업\s?리스트")
 URGENT_WL = re.compile(r"충원|추가\s?합격|예비|미등록|추가\s?모집|자율\s?모집|합격자\s?발표|정시")
-URGENT2 = re.compile(r"추가\s?모집|자율\s?모집|이월|정시.*(모집|원서|접수|경쟁률|요강)|(조기\s?취업|계약학과).*(정시|추가|모집|충원)")
+URGENT2 = re.compile(r"추가\s?모집|자율\s?모집|이월")   # 12-24: 알림이 너무 많음 → 나머지 정시 글은 저녁 요약으로
 # 이 두 학교는 전형 진행 소식(면접·합격·서류·등록)도 바로 알림. 수시·편입·대학원·외국인 글은 뺌
 STEP_UNIV = ("ERICA", "전남대")
 STEP_NEWS = re.compile(r"면접|1\s?단계|합격자\s?발표|(최종|추가|충원)\s?합격|서류\s?제출|등록\s?안내")
 STEP_SKIP = re.compile(r"수시|편입|대학원|외국인|재외국민")
-# 경쟁률 표에서 이 전공만 회사별로 보여 줌
-RATIO_DEPT = {"ERICA": "스마트건축구조시공융합전공", "전남대": "스마트전기제어공학과"}
+# 경쟁률 표에서 이 전공만 회사별로 보여 줌(적은 순서대로)
+RATIO_DEPT = {"ERICA": ("건축IT융합전공", "스마트건축구조시공융합전공"), "전남대": ("스마트전기제어공학과",)}
+# 수시 충원 합격자 조회(학교 공지 12-24 기준). 공주대·우송대는 게시판에 글을 안 올리고 조회 페이지만 바뀜 → 페이지의 'N차'를 봄
+PASS_NEWS = re.compile(r"충원.*합격자?\s?발표|추가\s?합격자?\s?발표")
+PASS_ROUND = re.compile(r"(\d+)\s*차\s*(?:충원|추가)|(?:충원|추가)\s*(?:합격자?)?\s*(\d+)\s*차|현재\s*차수\s*:?\s*(\d+)")
+PASS_UNTIL = "2026-12-30"
+PASS_INFO = {
+    "공주대": {"see": "https://pims.jinhakapply.com/Pass/PassList.aspx?Code=A2C1C40ECB",
+             "num": ("진학어플라이", "https://apply.jinhakapply.com/Common/ApplySuhum/1028108"),
+             "due": {2: "12/27(일) 15:00", 3: "12/28(월) 20:00", 4: "12/29(화) 13:00", 5: "12/30(수) 16:00"}},
+    "우송대": {"see": "https://trs02.uwayapply.com/038YK6BK4DVJVVVVVUKC54/login",
+             "num": ("유웨이어플라이", "https://ipsi3.uwayapply.com/2027/susi2/woosong/1/service/applyer_print.htm"),
+             "due": {2: "12/25(금) 13:00", 3: "12/26(토) 11:00", 4: "12/27(일) 11:00", 5: "12/28(월) 10:00", 6: "12/28(월) 16:00"}},
+    "한밭대": {"see": "https://pims.jinhakapply.com/Pass/PassList.aspx?Code=219FD4D6EB",
+             "num": ("진학어플라이", "https://apply.jinhakapply.com/Common/ApplySuhum/3004097"),
+             "due": {2: "12/26(토) 16:00"}}}
 DIGEST_HOUR = 20
 APPLY_FROM, APPLY_LAST = "2027-01-04", "2027-01-07"   # 정시 원서 기간: 경쟁률을 자주 보냄
 APPLY_FINAL = "2027-01-08"                         # 마감 다음 날까지는 최종 숫자가 바뀌면 바로 보냄
@@ -539,6 +553,9 @@ def open_post(p, base):
     for a in soup.find_all("a"):
         href = (a.get("href") or "").strip()
         txt = clean(a.get_text(" ")) or clean(a.get("title"))
+        js = re.search(r"fn_egov_downFile\('(\w+)','(\d+)'\)", str(a))   # 한밭대 첨부
+        if js:
+            href = f"/cmm/fms/FileDown.do?atchFileId={js[1]}&fileSn={js[2]}"
         if not href or href.lower().startswith(("javascript", "#", "mailto")):
             continue
         hint = txt + " " + unquote(href)
@@ -589,10 +606,14 @@ def num(s):
 
 def ratio_dept(name):
     """이 학교 경쟁률에서 볼 전공의 정규식(띄어쓰기 달라도 찾음). 없으면 None."""
-    for univ, dept in RATIO_DEPT.items():
+    for univ, depts in RATIO_DEPT.items():
         if name.startswith(univ):
-            return re.compile(r"\s*".join(map(re.escape, dept)))
+            return re.compile("|".join(map(dept_rx, depts)), re.I)
     return None
+
+
+def dept_rx(dept):
+    return r"\s*".join(map(re.escape, dept))
 
 
 def span_cells(tr, spans):
@@ -779,17 +800,39 @@ def my_waits():
 
 
 def _flat(x):
-    return re.sub(r"[·\s]|학과|학부|전공", "", x or "")
+    return re.sub(r"[·\s]", "", x or "")
+
+
+def is_my_dept(m, line):
+    """'도시공학'이 '도시공학과'·'도시공학전공' 줄에서도 찾아지게 끝말을 떼고 비교."""
+    return re.sub(r"(학과|학부|전공|학|과)$", "", _flat(m["dept"])) in _flat(line)
 
 
 YROW = re.compile(r"(20[12]\d)\D{0,6}?(\d{1,3})\D{1,6}?(\d{1,3})\s*$")
+
+
+def my_head(m):
+    """내 학과 한 줄. 번호가 줄었으면 처음 번호와 빠진 인원도."""
+    f, n = m.get("first", m["no"]), m["no"]
+    kind = " ".join(x for x in (m.get("type"), m.get("track")) if x)
+    return f"📌 {m['dept']} {kind} · 내 예비 {n}번" + (f" (처음 {f}번 → {f - n}명 빠짐)" if f > n else "")
+
+
+def hist_lines(m, yrs):
+    """yrs: {연도: (모집, 예비 몇 번까지 합격)}. 학교 자료는 처음 받은 번호 기준이라 처음 번호와 비교."""
+    f = m.get("first", m["no"])
+    mx, mn = max(b for a, b in yrs.values()), min(b for a, b in yrs.values())
+    n = len(yrs)
+    v = (f"🟢 지난 {n}년 모두 {f}번까지 붙음" if f <= mn else f"🟡 해마다 다름(많이 돈 해는 {mx}번까지)" if f <= mx
+         else (f"🔴 지난 {n}년 중 가장 많이 돈 해도 {mx}번" if n > 1 else f"🔴 작년엔 {mx}번까지") + " → 어려움")
+    return "\n".join([f"- {k}학년도: 모집 {a}명 · 예비 {b}번까지 합격" for k, (a, b) in sorted(yrs.items())] + [v])
 
 
 def mine_msg(univ, title, link, lines):
     """첨부·본문 줄 가운데 내 학과 줄만 골라 읽기 쉽게. 없으면 None."""
     out = []
     for m in [m for m in my_waits() if univ.startswith(m["univ"])]:
-        hit = [l for l in lines if _flat(m["dept"]) in _flat(l) and (not m.get("type") or m["type"] in l)]
+        hit = [l for l in lines if is_my_dept(m, l) and (not m.get("type") or m["type"] in l)]
         if not hit:
             continue
         yrs = {}
@@ -797,18 +840,51 @@ def mine_msg(univ, title, link, lines):
             y = YROW.search(l.replace("|", " "))
             if y and (not m.get("track") or m["track"] in l):
                 yrs[y.group(1)] = (int(y.group(2)), int(y.group(3)))
-        head = f"📌 {m['dept']} {m.get('type', '')} {m.get('track', '')} · 내 예비 {m['no']}번".replace("  ", " ")
-        if yrs:
-            body = [f"- {k}학년도: 모집 {a}명 · 예비 {b}번까지 합격" for k, (a, b) in sorted(yrs.items())]
-            mx, mn = max(b for a, b in yrs.values()), min(b for a, b in yrs.values())
-            v = ("🟢 지난해들 기준이면 붙는 번호" if m["no"] <= mn else "🟡 해마다 다름(붙은 해도 있음)" if m["no"] <= mx
-                 else f"🔴 지난 {len(yrs)}년 중 가장 많이 돈 해도 {mx}번 → 어려움")
-            out.append(head + "\n" + "\n".join(body) + "\n" + v)
-        else:
-            out.append(head + "\n" + "\n".join(f"- {cut(l, 90)}" for l in hit[:6]))
+        out.append(my_head(m) + "\n" + (hist_lines(m, yrs) if yrs else "\n".join(f"- {cut(l, 90)}" for l in hit[:6])))
     if not out:
         return None
     return f"🎯 [{univ}] 내 학과 소식 — {cut(title, 80)}\n" + "\n\n".join(out) + f"\n{link}"
+
+
+def pass_info(name):
+    return next((v for u, v in PASS_INFO.items() if name.startswith(u)), None)
+
+
+def pass_msg(univ, rnd):
+    """N차 충원 합격자 발표 알림: 조회·수험번호 링크 + 내 학과별 지난해 순위."""
+    i = PASS_INFO[univ]
+    out = [f"🔔 [{univ}] {rnd}차 충원 합격자 발표됨! 지금 확인", f"✅ 합격 조회: {i['see']}",
+           f"🔎 수험번호 찾기({i['num'][0]}): <{i['num'][1]}>"]
+    if rnd in i["due"]:
+        out.append(f"⏰ 합격이면 {i['due'][rnd]}까지 등록")
+    for m in [m for m in my_waits() if univ.startswith(m["univ"])]:
+        out.append("\n" + my_head(m) + ("\n" + hist_lines(m, m["hist"]) if m.get("hist") else ""))
+    return "\n".join(out)
+
+
+def page_round(html):
+    """조회 페이지에 적힌 가장 큰 충원 차수. 최초 합격만 있으면 0."""
+    t = clean(BeautifulSoup(html, "lxml").get_text(" "))
+    if "합격자" not in t:
+        raise RuntimeError("합격자 조회 페이지가 아님")
+    return max([int(next(g for g in m.groups() if g)) for m in PASS_ROUND.finditer(t)] or [0])
+
+
+def check_pass(tg, st, first):
+    """차수가 올라가면 한 번 알림. 처음 볼 때는 기억만 함."""
+    rnd = page_round(decode(fetch(tg["url"])))
+    st["count"] = 1
+    log(f"  {tg['name']}: {rnd}차")
+    old = st.get("round")
+    if old is not None and not first and rnd > old:
+        send(pass_msg(next(u for u in PASS_INFO if tg["name"].startswith(u)), rnd))
+    st["round"] = max(rnd, old or 0)
+
+
+def pass_covers(s, name, title):
+    """'N차 충원 합격자 발표' 글은 조회 페이지 알림이 맡음(같은 소식 두 번 방지). 조회 페이지를 못 읽는 중이면 글로 알림."""
+    st = s["targets"].get(f"{name.split()[0]} 충원 조회", {})
+    return bool(PASS_NEWS.search(title)) and TODAY <= PASS_UNTIL and st.get("round") is not None and not st.get("fails")
 
 
 def check_mine(tg, s, first):
@@ -824,26 +900,35 @@ def check_mine(tg, s, first):
     new = [p for p, k in zip(posts, keys) if k not in seen][:MAX_NEW_DETAIL]
     st["seen"] = (keys + [k for k in st["seen"] if k not in set(keys)])[:MAX_SEEN]
     for p in new:
-        if not p["link"].startswith("http"):
+        g = grade_of(tg["name"], p["title"])
+        if g == "no" or pass_covers(s, tg["name"], p["title"]):
             continue
+        link = p["link"] if p["link"].startswith("http") else tg["url"]
+        info = {"body": "", "files": []}
         try:
             info = open_post(p, tg["url"])
         except Exception as e:
             log("  내 학과: 본문 열기 실패", e)
-            continue
         lines = [clean(l) for l in info["body"].split("\n") if clean(l)]
         for n, d, k in info["files"]:
             lines += file_lines(k, d)
-        msg = mine_msg(tg["name"], p["title"], p["link"], lines)
+        msg = mine_msg(tg["name"], p["title"], link, lines)
+        if not msg and g == "now":   # 내 학과 줄이 없으면 제목만 짧게
+            i = pass_info(tg["name"]) if re.search(r"충원|추가\s?합격|합격자", p["title"]) else None
+            msg = f"🔴 [{tg['name']}] {cut(p['title'], 120)}\n{link}" + (f"\n✅ 합격 조회: <{i['see']}>\n🔎 수험번호 찾기({i['num'][0]}): <{i['num'][1]}>" if i else "")
         log("  내 학과:", "보냄" if msg else "없음", cut(p["title"], 50))
         if msg:
             send(msg)
 
 
 # 학교가 발표한 공개 일정(12-21 기준). 내 예비번호는 me_data()에서 붙임
-DDAY = [("2026-12-24", "한밭대 1차 충원 발표 10시(홈페이지) → 합격이면 오늘 16시까지 등록"),
-        ("2026-12-26", "한밭대 2차 충원 발표 10시(홈페이지) → 합격이면 오늘 16시까지 등록"),
-        ("2026-12-27", "한밭대·우송대 3차부터는 전화 합격(정확한 날짜는 학교 공지) → 모르는 번호도 꼭 받기"),
+DDAY = [("2026-12-24", "우송대 2차 충원 18시 → 합격이면 12/25 13시까지 등록"),
+        ("2026-12-24", "공주대 2차 충원 21시 → 합격이면 12/27 15시까지 등록"),
+        ("2026-12-25", "우송대 3차 충원 15시 → 합격이면 12/26 11시까지 등록"),
+        ("2026-12-26", "한밭대 2차 충원 10시 → 합격이면 오늘 16시까지 등록"),
+        ("2026-12-26", "우송대 4차 충원 18시(전화 또는 홈페이지) → 12/27 11시까지 등록"),
+        ("2026-12-27", "한밭대 3차부터 전화 합격 · 우송대 5차 18시(전화) → 모르는 번호도 꼭 받기"),
+        ("2026-12-28", "공주대 3차 10~19시 · 우송대 6차 13시, 7차 20시(전화) → 모르는 번호도 꼭 받기"),
         ("2026-12-29", "수시 충원 마지막 날(전화 합격) → 모르는 번호도 꼭 받기"),
         ("2027-01-03", "기초·차상위 정시(정원외) 이월 인원 공지 확인: 목원·배재(교과 100%, 수능 안 봄)·한밭·한남·건양·우송·충남대"),
         ("2027-01-04", "정시 원서 접수 시작(1/7까지)"),
@@ -868,10 +953,10 @@ def dday_msg():
         return None
     d0 = dt.date.fromisoformat(TODAY)
     today = [t for d, t, *end in DDAY if d <= TODAY <= (end[0] if end else d)]
-    if "2026-12-27" < TODAY < "2026-12-29":
-        today.append("전화 합격 기간일 수 있음 → 모르는 번호도 꼭 받기")
     days = sorted({x[0] for x in DDAY if x[0] > TODAY})[:2]      # 다음 이틀치(같은 날 일정이 둘이면 둘 다)
     nxt = [x[:2] for x in DDAY if x[0] in days]
+    if not today and (not days or (dt.date.fromisoformat(days[0]) - d0).days > 1):
+        return None   # 오늘·내일 일정이 없으면 안 보냄
     out = [f"🗓️ 입시 할 일 {d0.month}/{d0.day}"]
     out += [f"📌 오늘: {t}" for t in today] or ["📌 오늘은 발표 일정 없음"]
     out += [f"⏳ D-{(dt.date.fromisoformat(d) - d0).days} {int(d[5:7])}/{int(d[8:])}: {t}" for d, t in nxt]
@@ -925,8 +1010,12 @@ def fmt_company(name, label, v):
 def ratio_msg(name, rows, keys, n=12):
     mine = dept_rows(name, rows)
     if mine:   # 바뀐 회사만이 아니라 전부
-        return "\n".join([f"🏢 {next(d for u, d in RATIO_DEPT.items() if name.startswith(u))} {len(mine)}곳"] +
-                         [fmt_company(name, k, rows[k]) for k in sorted(mine, key=lambda k: rows[k][2])])
+        out = []
+        for d in next(d for u, d in RATIO_DEPT.items() if name.startswith(u)):
+            ks = sorted([k for k in mine if re.search(dept_rx(d), k, re.I)], key=lambda k: rows[k][2])
+            if ks:
+                out += [f"🏢 {d} {len(ks)}곳"] + [fmt_company(name, k, rows[k]) for k in ks]
+        return "\n".join(out)
     keys = sorted(keys, key=lambda k: rows[k][2])
     out = [fmt_ratio(k, rows[k]) for k in keys[:n]]
     return "\n".join(out + ([f"- 그 밖에 {len(keys) - n}개"] if len(keys) > n else []))
@@ -961,7 +1050,7 @@ def read_targets():
 
 
 def is_kr(t):
-    return bool(t.get("kr")) or "jinhakapply.com" in t["url"]
+    return bool(t.get("kr")) or (t["kind"] != "pass" and "jinhakapply.com" in t["url"])
 
 
 def remote_auto_ratio():
@@ -1063,6 +1152,8 @@ def check_notice(tg, st, s, first):
             continue
         if g == "day":
             add_digest(s, tg["name"], cut(p["title"], 70), link)
+        if g == "now" and WEBHOOK and any(tg["name"].startswith(m["univ"]) for m in my_waits()):
+            g = "mine"   # 내 예비 학교는 check_mine이 한 번만 보냄
         if len(new) > MAX_NEW_DETAIL:  # 목록이 크게 바뀜: 하나씩 열지 않고 한 번에
             if g == "now":
                 burst.append(f"- {cut(p['title'], 70)}\n  <{link}>")
@@ -1077,7 +1168,7 @@ def check_notice(tg, st, s, first):
             for l in [x for x in info["lines"] if " | " not in x][:5]:
                 if cut(l, 60) not in msg:
                     msg += f"\n- {cut(l, 60)}"
-            past = past_lines(tg["name"], p["title"] + " " + info["body"])
+            past = past_lines(tg["name"], p["title"] + " " + info["body"]) if tier(tg["name"]) == 1 and re.search(r"모집|경쟁률", p["title"]) else []
             if past:
                 msg += "\n📎 참고(내신·경쟁률)\n" + "\n".join(past)
             files = [(n, d) for n, d, k in info["files"] if len(d) <= DISCORD_FILE_MAX][:5]
@@ -1088,7 +1179,7 @@ def check_notice(tg, st, s, first):
                 if nm in [x["name"] for x in s["auto_ratio"]]:
                     nm = f"{nm} {len(s['auto_ratio']) + 1}"
                 s["auto_ratio"].append({"name": nm, "url": ru, "kind": "ratio", **({"kr": True} if RUNNER == "pc" else {})})
-                send(f"📢 [{tg['name']}] 경쟁률 페이지 발견 → 감시에 추가\n{ru}")
+                log("  경쟁률 페이지 발견 → 감시에 추가:", ru)
     if burst:
         send(f"🔴 [{tg['name']}] 새 글 {len(burst)}개\n" + "\n".join(burst[:12]))
 
@@ -1135,11 +1226,11 @@ def send_digest(s, targets):
         if ch:
             out.append(f"📊 {t['name']} 바뀜\n" + ratio_msg(t["name"], rows, ch, 6))
             st["sent"], st["sent_at"] = rows, NOW.isoformat()
-    if len(out) == 1:
-        out.append("새 소식 없음")
+    news = len(out) > 1
     bad = [t["name"] for t in targets if s["targets"].get(t["name"], {}).get("fails", 0) >= 6]
     out.append(f"⚠️ 못 읽는 곳: {', '.join(bad)}" if bad else f"✅ {len(targets)}곳 모두 정상 확인")
-    send("\n".join(out))
+    if news:   # 새 소식이 없는 날은 안 보냄(못 읽는 곳은 따로 알림이 감)
+        send("\n".join(out))
     s["digest"] = []
     s["digest_day"] = TODAY
 
@@ -1161,6 +1252,8 @@ def main():
     for a in auto:
         if a["url"] not in [t["url"] for t in all_t]:
             all_t.append(a)
+    if TODAY <= PASS_UNTIL:
+        all_t = [{"name": f"{u} 충원 조회", "url": i["see"], "kind": "pass"} for u, i in PASS_INFO.items()] + all_t
     targets = [t for t in all_t if is_kr(t) == (RUNNER == "pc")]
     others = [t for t in all_t if is_kr(t) != (RUNNER == "pc")]
     report = []
@@ -1188,6 +1281,8 @@ def main():
                     check_ratio(tg, st, s, False)
                 if "jinhakapply" in tg["url"]:
                     time.sleep(5)
+            elif tg["kind"] == "pass":
+                check_pass(tg, st, first)
             elif tg["kind"] == "ratio":
                 check_ratio(tg, st, s, first or fresh_target)
             else:
