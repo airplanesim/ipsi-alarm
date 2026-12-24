@@ -996,25 +996,46 @@ def dept_rows(name, rows):
     return [k for k in rows if rx.search(k) and not re.search(r"소계|합계|총계", k)] if rx else []
 
 
-def fmt_company(name, label, v):
-    mo, ap, rate = v
+def co_key(co):
+    """회사 이름 비교용: (주)·띄어쓰기 빼고 이엔씨/이앤씨 표기를 하나로."""
+    return re.sub(r"[(（][주유][)）]|㈜|주식회사|\s", "", co).replace("이엔씨", "이앤씨")
+
+
+def co_name(name, label):
     m = ratio_dept(name).search(label)
-    co = re.sub(r"^\S*\s*", "", label[m.end():]) or label      # 전공 칸 뒤 = 회사 이름
+    return re.sub(r"^\S*\s*", "", label[m.end():]) or label      # 전공 칸 뒤 = 회사 이름
+
+
+def is_pick(co):
+    return co_key(co) in map(co_key, me_data().get("picks", []))
+
+
+def companies():
+    """회사 이름 → [하는 일, 2027 수시 경쟁률]. 공개 자료만 담음."""
+    with open(os.path.join(ROOT, "companies.json"), encoding="utf-8") as f:
+        return {co_key(k): v for k, v in json.load(f).items()}
+
+
+def fmt_company(name, label, v, info):
+    mo, ap, rate = v
+    co = co_name(name, label)
     f = lambda x: "?" if x is None else str(int(x))
     mark = ""
     if name.startswith("ERICA") and mo and ap is not None:
         mark = " ✅ 4배수 안" if ap <= mo * 4 else " ⚠️ 4배수 초과"
-    return f"- {cut(co, 40)}: 모집 {f(mo)}명 · 지원 {f(ap)}명 · {rate:.2f}:1{mark}"
+    job, early = info.get(co_key(co), ["", None])
+    more = " · ".join(filter(None, [job, f"수시 {early:g}:1" if early is not None else ""]))
+    return f"{'⭐' if is_pick(co) else '-'} {cut(co, 40)}: 모집 {f(mo)}명 · 지원 {f(ap)}명 · {rate:.2f}:1{mark}" + (f"\n  └ {more}" if more else "")
 
 
 def ratio_msg(name, rows, keys, n=12):
     mine = dept_rows(name, rows)
-    if mine:   # 바뀐 회사만이 아니라 전부
-        out = []
+    if mine:   # 바뀐 회사만이 아니라 전부, 고른 회사 먼저
+        out, info = [], companies()
         for d in next(d for u, d in RATIO_DEPT.items() if name.startswith(u)):
-            ks = sorted([k for k in mine if re.search(dept_rx(d), k, re.I)], key=lambda k: rows[k][2])
+            ks = sorted([k for k in mine if re.search(dept_rx(d), k, re.I)], key=lambda k: (not is_pick(co_name(name, k)), rows[k][2]))
             if ks:
-                out += [f"🏢 {d} {len(ks)}곳"] + [fmt_company(name, k, rows[k]) for k in ks]
+                out += [f"🏢 {d} {len(ks)}곳"] + [fmt_company(name, k, rows[k], info) for k in ks]
         return "\n".join(out)
     keys = sorted(keys, key=lambda k: rows[k][2])
     out = [fmt_ratio(k, rows[k]) for k in keys[:n]]

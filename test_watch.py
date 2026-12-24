@@ -91,6 +91,16 @@ def ratio():
     assert "딴회사" not in m
     r = w.ratio_rows(h.replace("건축IT융합전공", "스마트전기제어공학과"), "전남대")
     assert "스마트전기제어공학과 2곳" in w.ratio_msg("전남대", r, r)
+    old = w.companies, w.me_data
+    w.companies = lambda: {w.co_key("가짜이앤씨"): ["가짜 설비 제조", 3.0]}
+    w.me_data = lambda: {"picks": ["가짜이앤씨"]}
+    r = w.ratio_rows("<table><tr><th>전형</th><th>전공</th><th>회사</th><th>모집인원</th><th>지원인원</th><th>경쟁률</th></tr>" +
+                     row("건축IT융합전공", "가짜설계", 2, 2) + row("건축IT융합전공", "(주)가짜이엔씨", 1, 9) + "</table>", "ERICA 정시")
+    m = w.ratio_msg("ERICA 정시", r, r)
+    print(m, "\n")
+    assert m.index("⭐ (주)가짜이엔씨") < m.index("└ 가짜 설비 제조 · 수시 3:1") < m.index("- 가짜설계")
+    w.companies, w.me_data = old
+    assert all(len(v) == 2 for v in w.companies().values())
 
 
 def digest():
