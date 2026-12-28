@@ -260,11 +260,11 @@
     "최근 3년 수시모집 추가합격 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
     "2027학년도 수시 신입생 모집요강 (재)공고_26.6.|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16004?"
    ],
-   "fails": 1,
+   "fails": 0,
    "warned": "",
    "count": 17,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='ipsi.kongju.ac.kr', port=443): Read timed out. (read timeout=12)"
+   "err": ""
   },
   "공주대 정시": {
    "seen": [
@@ -280,11 +280,11 @@
     "2026학년도 정시 신입생 모집 원서접수 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15494?",
     "2026학년도 정시 신입생 모집요강 변경 공고[수시 이월인원 반영]_25.12.31|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15476?"
    ],
-   "fails": 1,
+   "fails": 0,
    "warned": "",
    "count": 11,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='ipsi.kongju.ac.kr', port=443): Read timed out. (read timeout=12)"
+   "err": ""
   },
   "한서대 입학 공지": {
    "seen": [
