@@ -125,11 +125,11 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
    "count": 10,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL13b663a5b (Cause…"
   },
   "배재대 정시": {
    "seen": [
@@ -144,11 +144,11 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
    "count": 10,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL92e9c09d0 (Cause…"
   },
   "우송대": {
    "seen": [
@@ -333,13 +333,13 @@
   },
   "순천향대 입학 공지": {
    "seen": [
+    "수시 2026.12.21 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 >|ipsi.sch.ac.kr/detail.do?board_seq=13777&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "편입학 2026.12.21 2027학년도 편입학 원서접수 및 서류제출(업로드) 안내 1. 2027학년도 편입학 원서접수 및 서류제출(업로드) 안내 ◎ 원서접수 : 2026. 12. 22.(화) 10:00 ~ 2026. 12. 30.(수) 17:00 ◎ 서류제출 : 2027. 1. 15.(금) 17:00까지|ipsi.sch.ac.kr/detail.do?board_seq=13775&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "수시 2026.12.16 2027학년도 신입학 수시모집 충원합격자 발표(통보) 및 등록 일정 안내 2027학년도 신입학 수시모집 충원합격자 발표(통보) 및 등록 일정 안내 구분|ipsi.sch.ac.kr/detail.do?board_seq=13720&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "수시 2026.12.16 2027학년도 신입학 수시모집 합격자발표 > 합격자 발표 바로가기(클릭) ※ 복수지원자의 경우, 전형별 수험번호를 이용하여 각각 조회해 주시기 바랍니다.|ipsi.sch.ac.kr/detail.do?board_seq=13719&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "편입학 2026.12.08 2027학년도 편입학 모집요강 2027학년도 순천향대학교 편입학 모집요강 을 공지 합니다. ※ 본 모집요강의 내용 중 일부사항이 수정될 수 있으니 원서접수 전 입학처 홈페이지에 공지되는 모집요강을 반드시 확인하시기 바랍니다.|ipsi.sch.ac.kr/detail.do?board_seq=13666&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "정시 2026.09.01 2027학년도 신입학 정시모집 모집요강 2027학년도 신입학 정시모집 모집요강을 공지합니다. 본 모집요강의 내용 중 일부사항이 수정될 수 있으니 원서접수 전 반드시 이 게시글에 업로드된 파일을 확인하시기 바랍니다. 1. 2027학년도 정시모집 관련 추가 안내사항 및 변경사항이 있는 경우, 원서접수 전 공지사항에 관련 내용을 게시할|ipsi.sch.ac.kr/detail.do?board_seq=13122&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "수시 2026.05.28 2027학년도 신입학 수시모집 모집요강 2027학년도 신입학 수시모집 모집요강을 공지합니다. 본 모집요강의 내용 중 일부사항이 수정될 수 있으니 원서접수 전 반드시 이 게시글에 업로드된 파일을 확인하시기 바랍니다. 1. 2027학년도 수시모집 관련 추가 안내사항 및 변경사항이 있는 경우, 원서접수 전 공지사항에 관련 내용을 게시할|ipsi.sch.ac.kr/detail.do?board_seq=12679&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
-    "수시 2026.12.21 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 >|ipsi.sch.ac.kr/detail.do?board_seq=13777&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "정시 2026.12.11 2027학년도 정시모집 조기취업형계약학과전형 모집기업 및 모집인원 안내 2027학년도 정시모집 조기취업형계약학과전형 모집기업 및 모집인원을 안내드립니다. 기업 소개 자료는 아래 링크에 접속하시어 참고 부탁드립니다. [2027학년도 정시모집 조기취업형계약학과전형 기업 소개서] ​|ipsi.sch.ac.kr/detail.do?board_seq=13693&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "수시 2026.10.21 2027학년도 수시모집 1단계 합격자 발표 및 면접일정 조회 안내 >> 1단계 합격자 발표 및 면접일정 조회 바로가기 1. 면접고사일 : 2026. 10. 31.( 토|ipsi.sch.ac.kr/detail.do?board_seq=13533&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "수시 2026.09.24 2027학년도 수시모집 실기고사 일정 안내 ☞ 순천향대학교 2027학년도 신입학 수시모집 실기고사 일정 안내 ☜ >>|ipsi.sch.ac.kr/detail.do?board_seq=13498&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
@@ -356,10 +356,10 @@
     "기타 2026.04.30 2028학년도 대학입학전형 시행계획 이 시행계획은 순천향대학교의 2028 학년도 대학 ( 학부 ) 신입학 전형에 대한 개략적인 내용만을 수록하였으므로 , 입학 전형 관련 모든 세부사항은|ipsi.sch.ac.kr/detail.do?board_seq=12622&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "기타 2026.03.31 2026학년도 순천향대학교 선행학습 영향평가 자체평가보고서 1. 2026 학년도 순천향대학교 대학별고사 선행학습 영향평가 자체평가보고서를 공지합니다 . 2. 근거 : 「공교육 정상화 촉진 및 선행교육 규제에 관한 특별법」 제10조, 동법 시행령 제5조|ipsi.sch.ac.kr/detail.do?board_seq=12573&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
     "기타 2025.04.29 2027학년도 대학입학전형 시행계획(NEW) 본 시행계획은 2025년 4월 최초 발표 후 아래 변경사항을 반영한 2027 학년도 대학 ( 학부 ) 대입전형 시행계획입니다. - [지역의사의 양성 및 지원 등에 관한 법률 제 4조]에 따른 지역의사선발전형 신설 - [​글로컬대학30 사업] 선정에 따른 대학 교육단위 변경|ipsi.sch.ac.kr/detail.do?board_seq=10144&menuurl=9i3Q8ftvjoljsz2ty%2fiqfg%3d%3d",
+    "수시 2026.12.21 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 >|ipsi.sch.ac.kr/detail.do?board_seq=13777&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
     "수시 2026.12.16 2027학년도 신입학 수시모집 충원합격자 발표(통보) 및 등록 일정 안내 2027학년도 신입학 수시모집 충원합격자 발표(통보) 및 등록 일정 안내 구분|ipsi.sch.ac.kr/detail.do?board_seq=13720&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
     "수시 2026.12.16 2027학년도 신입학 수시모집 합격자발표 > 합격자 발표 바로가기(클릭) ※ 복수지원자의 경우, 전형별 수험번호를 이용하여 각각 조회해 주시기 바랍니다.|ipsi.sch.ac.kr/detail.do?board_seq=13719&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
     "수시 2026.05.28 2027학년도 신입학 수시모집 모집요강 2027학년도 신입학 수시모집 모집요강을 공지합니다. 본 모집요강의 내용 중 일부사항이 수정될 수 있으니 원서접수 전 반드시 이 게시글에 업로드된 파일을 확인하시기 바랍니다. 1. 2027학년도 수시모집 관련 추가 안내사항 및 변경사항이 있는 경우, 원서접수 전 공지사항에 관련 내용을 게시할|ipsi.sch.ac.kr/detail.do?board_seq=12679&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
-    "수시 2026.12.21 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 2027학년도 신입학 수시모집 문서등록 취소(환불) 신청 안내 >|ipsi.sch.ac.kr/detail.do?board_seq=13777&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
     "수시 2026.10.21 2027학년도 수시모집 1단계 합격자 발표 및 면접일정 조회 안내 >> 1단계 합격자 발표 및 면접일정 조회 바로가기 1. 면접고사일 : 2026. 10. 31.( 토|ipsi.sch.ac.kr/detail.do?board_seq=13533&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
     "수시 2026.09.24 2027학년도 수시모집 실기고사 일정 안내 ☞ 순천향대학교 2027학년도 신입학 수시모집 실기고사 일정 안내 ☜ >>|ipsi.sch.ac.kr/detail.do?board_seq=13498&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
     "수시 2026.09.07 2027학년도 수시모집 대입전형자료(학교생활기록부) 온라인 생성신청 안내 2027학년도 수시모집에 지원하는 고등학교 2005년 2월 졸업자 ~ 2023년 2월 졸업자 의 경우 원활한 원서접수를 위해, 대입지원용 학교생활기록부 신청( apply.neis.go.kr|ipsi.sch.ac.kr/detail.do?board_seq=13208&menuurl=qbbQ7Q9VDvDLfHUEghb13w%3d%3d",
@@ -389,7 +389,7 @@
    "count": 1,
    "rows": null,
    "err": "",
-   "round": 9
+   "round": 10
   }
  },
  "auto_ratio": [],
