@@ -136,6 +136,7 @@
   },
   "배재대 정시": {
    "seen": [
+    "2027학년도 정시 모집인원 및 원서접수 안내 [2026. 12. 30.(수) 17:00 기준]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/2070803327?",
     "2027학년도 정시 모집요강|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1747844207?",
     "2026학년도 추가모집(3차) 합격자(최초/충원) 발표 안내 [2. 27.(금) 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1052117483?",
     "2026학년도 추가모집(3차) 모집인원 및 원서접수 안내 [2026. 2. 27.(금) 11:30 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1050866585?",
@@ -396,7 +397,18 @@
    "round": 10
   }
  },
- "auto_ratio": [],
+ "auto_ratio": [
+  {
+   "name": "배재대 정시 경쟁률",
+   "url": "http://ratio.uwayapply.com/Sl5KOkxpSmYlJjomSnBmVGY=",
+   "kind": "ratio"
+  },
+  {
+   "name": "배재대 정시 경쟁률 2",
+   "url": "https://ipsi5.uwayapply.com/susi2/pcu/?CHA=1",
+   "kind": "ratio"
+  }
+ ],
  "daily": "2026-12-18",
  "init": true,
  "digest": [],
