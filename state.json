@@ -128,8 +128,8 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 10,
-   "warned": "2026-12-30",
+   "fails": 11,
+   "warned": "2026-12-31",
    "count": 10,
    "rows": null,
    "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL13b663a5b (Cause…"
@@ -148,8 +148,8 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 10,
-   "warned": "2026-12-30",
+   "fails": 11,
+   "warned": "2026-12-31",
    "count": 10,
    "rows": null,
    "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL92e9c09d0 (Cause…"
@@ -246,12 +246,12 @@
   "공주대 수시": {
    "seen": [
     "2027학년도 수시모집 등록포기 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17196?",
-    "최근 3년 수시모집 추가합격 예비후보 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
     "2027학년도 수시모집 합격자 발표 및 문서등록 일정 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17158?",
-    "2027학년도 최초합격자 발표 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17157?",
     "2027학년도 수시모집 최종등록자 대상 지원자격 사후 검증을 위한 서류 제출 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17117?",
     "2027학년도 국립공주대학교 수시모집 실기고사 응시 확인서 조회 및 출력 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16904?",
     "[수시모집 지원자 유의사항] 최종등록자 대상 지원자격 사후 검증 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16725?",
+    "최근 3년 수시모집 추가합격 예비후보 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
+    "2027학년도 최초합격자 발표 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17157?",
     "2027학년도 수시모집 학생부종합전형 면접고사 응시 확인서 조회 및 출력 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17029?",
     "2027학년도 수시 학생부종합전형 면접대상자 안내사항(필독)|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16998?",
     "2027학년도 수시 학생부종합전형 면접대상자 발표|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16975?",
@@ -268,7 +268,7 @@
    ],
    "fails": 0,
    "warned": "",
-   "count": 17,
+   "count": 15,
    "rows": null,
    "err": ""
   },
@@ -386,15 +386,6 @@
    "count": 42,
    "rows": null,
    "err": ""
-  },
-  "우송대 충원 조회": {
-   "seen": [],
-   "fails": 0,
-   "warned": "",
-   "count": 1,
-   "rows": null,
-   "err": "",
-   "round": 10
   },
   "배재대 정시 경쟁률": {
    "seen": [],
@@ -600,8 +591,8 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 38,
-   "warned": "2026-12-30",
+   "fails": 39,
+   "warned": "2026-12-31",
    "count": null,
    "rows": null,
    "err": "HTTPSConnectionPool(host='ipsi5.uwayapply.com', port=443): Max retries exceeded with url: /susi2/pcu/?CHA=1 (Caused by …"
@@ -663,12 +654,12 @@
   "공주대 수시": {
    "seen": [
     "2027학년도 수시모집 등록포기 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17196?",
-    "최근 3년 수시모집 추가합격 예비후보 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
     "2027학년도 수시모집 합격자 발표 및 문서등록 일정 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17158?",
-    "2027학년도 최초합격자 발표 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17157?",
     "2027학년도 수시모집 최종등록자 대상 지원자격 사후 검증을 위한 서류 제출 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17117?",
     "2027학년도 국립공주대학교 수시모집 실기고사 응시 확인서 조회 및 출력 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16904?",
     "[수시모집 지원자 유의사항] 최종등록자 대상 지원자격 사후 검증 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16725?",
+    "최근 3년 수시모집 추가합격 예비후보 순위|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17190?",
+    "2027학년도 최초합격자 발표 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17157?",
     "2027학년도 수시모집 학생부종합전형 면접고사 응시 확인서 조회 및 출력 안내|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/17029?",
     "2027학년도 수시 학생부종합전형 면접대상자 안내사항(필독)|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16998?",
     "2027학년도 수시 학생부종합전형 면접대상자 발표|ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f/16975?",
