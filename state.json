@@ -600,8 +600,8 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 5,
-   "warned": "",
+   "fails": 6,
+   "warned": "2026-12-30",
    "count": null,
    "rows": null,
    "err": "HTTPSConnectionPool(host='ipsi5.uwayapply.com', port=443): Max retries exceeded with url: /susi2/pcu/?CHA=1 (Caused by …"
