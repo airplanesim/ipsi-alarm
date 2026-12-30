@@ -49,11 +49,11 @@
     "[입시] 2027학년도 하이테크 및 일반계고 위탁과정 모집 1차 면접 안내|www.kopo.ac.kr/daejeon/board.do?menu=5427&mode=view&post=792618",
     "[입시] 2027학년도 2년제학위과정 수시2차 면접 안내|www.kopo.ac.kr/daejeon/board.do?menu=5427&mode=view&post=792240"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
-   "count": 2,
+   "count": 0,
    "rows": null,
-   "err": ""
+   "err": "공지 글을 하나도 못 찾음"
   },
   "우송정보대": {
    "seen": [
@@ -128,7 +128,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 48,
+   "fails": 49,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -148,7 +148,7 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 48,
+   "fails": 49,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -591,7 +591,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 76,
+   "fails": 77,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
