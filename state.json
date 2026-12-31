@@ -129,7 +129,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 101,
+   "fails": 102,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -149,7 +149,7 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 101,
+   "fails": 102,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -598,11 +598,51 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 129,
+   "fails": 130,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
    "err": "HTTPSConnectionPool(host='ipsi5.uwayapply.com', port=443): Max retries exceeded with url: /susi2/pcu/?CHA=1 (Caused by …"
+  },
+  "우송대 경쟁률": {
+   "seen": [],
+   "fails": 0,
+   "warned": "",
+   "count": 0,
+   "rows": {},
+   "err": "",
+   "sent": {},
+   "sent_at": "2026-12-31T14:50:35.873013+09:00"
+  },
+  "우송대 경쟁률 4": {
+   "seen": [],
+   "fails": 0,
+   "warned": "",
+   "count": 0,
+   "rows": {},
+   "err": "",
+   "sent": {},
+   "sent_at": "2026-12-31T14:50:35.873013+09:00"
+  },
+  "우송대 경쟁률 5": {
+   "seen": [],
+   "fails": 0,
+   "warned": "",
+   "count": 0,
+   "rows": {},
+   "err": "",
+   "sent": {},
+   "sent_at": "2026-12-31T14:50:35.873013+09:00"
+  },
+  "우송대 경쟁률 6": {
+   "seen": [],
+   "fails": 0,
+   "warned": "",
+   "count": 0,
+   "rows": {},
+   "err": "",
+   "sent": {},
+   "sent_at": "2026-12-31T14:50:35.873013+09:00"
   }
  },
  "auto_ratio": [
