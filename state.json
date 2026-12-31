@@ -129,7 +129,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 92,
+   "fails": 93,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -149,7 +149,7 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 92,
+   "fails": 93,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -157,8 +157,8 @@
   },
   "우송대": {
    "seen": [
-    "2027학년도 수시 충원모집 일정 및 등록 포기 신청 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270595",
     "2027학년도 1학기 국가장학금 및 국가근로장학금 1차 신청 일정 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270232",
+    "2027학년도 수시 충원모집 일정 및 등록 포기 신청 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270595",
     "2027학년도 편입학 모집 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270294",
     "2027학년도 수시 합격자 문서 등록 방법 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=269984",
     "2027학년도 정시 모집요강|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=268981",
@@ -593,7 +593,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 120,
+   "fails": 121,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
@@ -619,8 +619,8 @@
  "mine": {
   "우송대": {
    "seen": [
-    "2027학년도 수시 충원모집 일정 및 등록 포기 신청 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270595",
     "2027학년도 1학기 국가장학금 및 국가근로장학금 1차 신청 일정 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270232",
+    "2027학년도 수시 충원모집 일정 및 등록 포기 신청 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270595",
     "2027학년도 편입학 모집 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=270294",
     "2027학년도 수시 합격자 문서 등록 방법 안내|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=269984",
     "2027학년도 정시 모집요강|ent.wsu.ac.kr/board/read.jsp?code=einfo0101&id=268981",
