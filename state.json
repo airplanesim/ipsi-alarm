@@ -129,7 +129,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 96,
+   "fails": 97,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -149,7 +149,7 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 96,
+   "fails": 97,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -276,7 +276,7 @@
   },
   "공주대 정시": {
    "seen": [
-    "2027학년도 정시 신입생 모집요강 공고|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/16477?",
+    "2027학년도 정시 신입생 모집요강 최초 공고(26년 8월)|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/16477?",
     "2026학년도 추가모집 합격자 발표 및 등록금 납부 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15744?",
     "2026학년도 추가모집 신입생 원서접수 안내(2026. 2. 25. 11:30 모집인원 추가)|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15724?",
     "2026학년도 정시모집 지원자격 사후 검증을 위한 서류 제출 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15646?",
@@ -286,11 +286,12 @@
     "2026학년도 정시모집 실기고사 응시자 안내사항 공고|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15527?",
     "[정시모집 지원자 유의사항] 최종등록자 대상 지원자격 사후검증 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15518?",
     "2026학년도 정시 신입생 모집 원서접수 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15494?",
+    "2027학년도 정시 신입생 모집요강 공고|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/16477?",
     "2026학년도 정시 신입생 모집요강 변경 공고[수시 이월인원 반영]_25.12.31|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15476?"
    ],
    "fails": 0,
    "warned": "",
-   "count": 11,
+   "count": 10,
    "rows": null,
    "err": ""
   },
@@ -593,7 +594,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 124,
+   "fails": 125,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
@@ -677,7 +678,7 @@
   },
   "공주대 정시": {
    "seen": [
-    "2027학년도 정시 신입생 모집요강 공고|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/16477?",
+    "2027학년도 정시 신입생 모집요강 최초 공고(26년 8월)|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/16477?",
     "2026학년도 추가모집 합격자 발표 및 등록금 납부 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15744?",
     "2026학년도 추가모집 신입생 원서접수 안내(2026. 2. 25. 11:30 모집인원 추가)|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15724?",
     "2026학년도 정시모집 지원자격 사후 검증을 위한 서류 제출 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15646?",
@@ -687,6 +688,7 @@
     "2026학년도 정시모집 실기고사 응시자 안내사항 공고|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15527?",
     "[정시모집 지원자 유의사항] 최종등록자 대상 지원자격 사후검증 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15518?",
     "2026학년도 정시 신입생 모집 원서접수 안내|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15494?",
+    "2027학년도 정시 신입생 모집요강 공고|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/16477?",
     "2026학년도 정시 신입생 모집요강 변경 공고[수시 이월인원 반영]_25.12.31|ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d/15476?"
    ]
   }
