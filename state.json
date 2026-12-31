@@ -131,7 +131,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 26,
+   "fails": 27,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -152,7 +152,7 @@
     "2027학년도 정시 모집인원 및 원서접수 안내 [2026. 12. 30.(수) 17:00 기준]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/2070803327?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 26,
+   "fails": 27,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -605,7 +605,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 160,
+   "fails": 161,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
@@ -691,14 +691,8 @@
  ],
  "daily": "2026-12-18",
  "init": true,
- "digest": [
-  {
-   "n": "한서대 입학 공지",
-   "t": "2027학년도 신입학 정시 모집요강(12.31일 기준)",
-   "l": "https://helper.hanseo.ac.kr/_prog/_board/?mode=V&no=35275&code=notice&site_dvs_cd=kr&menu_dvs_cd=0602&skey=&sval=&site_dvs=&stype=&GotoPage=&gubun01="
-  }
- ],
- "digest_day": "2026-12-30",
+ "digest": [],
+ "digest_day": "2026-12-31",
  "mine": {
   "우송대": {
    "seen": [
