@@ -5,6 +5,7 @@
     "2027학년도 정시모집 조기취업형 계약학과 참여기업, 모집인원 및 면접일정 안내|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2976",
     "2027학년도 정시 모집요강|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2343",
     "2027학년도 정시모집 탐구영역 변환표준점수 및 수능 환산점수 계산기|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2849",
+    "2027학년도 농어촌학생 학교장 확인서|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2994",
     "2027학년도 수시 및 정시 디자인 실기고사 주제 변경 안내|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1994",
     "2028학년도 신입학 전형계획 주요사항(재외국민 포함)|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1889",
     "2027학년도 진로진학가이드북|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1872",
@@ -129,11 +130,11 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL13b663a5b (Cause…"
   },
   "배재대 정시": {
    "seen": [
@@ -150,11 +151,11 @@
     "2027학년도 정시 모집인원 및 원서접수 안내 [2026. 12. 30.(수) 17:00 기준]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/2070803327?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL92e9c09d0 (Cause…"
   },
   "우송대": {
    "seen": [
@@ -600,7 +601,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 134,
+   "fails": 135,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
