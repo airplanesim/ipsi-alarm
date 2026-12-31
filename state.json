@@ -129,7 +129,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 99,
+   "fails": 100,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -149,7 +149,7 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 99,
+   "fails": 100,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -297,6 +297,7 @@
   },
   "한서대 입학 공지": {
    "seen": [
+    "2027학년도 편입학 항공운항학과 비행적성검사 대상자 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37716&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 수시모집 충원합격 발표 일정 안내|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37209&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 외국인 특별전형(신/편입) 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37204&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
     "2027학년도 편입학 모집요강|helper.hanseo.ac.kr/_prog/_board/?GotoPage=&code=notice&gubun01=&menu_dvs_cd=0602&mode=V&no=37137&site_dvs=&site_dvs_cd=kr&skey=&stype=&sval=",
@@ -596,7 +597,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 127,
+   "fails": 128,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
