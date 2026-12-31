@@ -129,15 +129,15 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 105,
+   "fails": 0,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL13b663a5b (Cause…"
+   "err": ""
   },
   "배재대 정시": {
    "seen": [
-    "2027학년도 정시 모집인원 및 원서접수 안내 [2026. 12. 30.(수) 17:00 기준]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/2070803327?",
+    "2027학년도 정시 모집인원 및 원서접수 안내 [2026. 12. 31.(목) 14:00 기준]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/2070803327?",
     "2027학년도 정시 모집요강|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1747844207?",
     "2026학년도 추가모집(3차) 합격자(최초/충원) 발표 안내 [2. 27.(금) 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1052117483?",
     "2026학년도 추가모집(3차) 모집인원 및 원서접수 안내 [2026. 2. 27.(금) 11:30 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1050866585?",
@@ -147,13 +147,14 @@
     "2026학년도 추가모집 모집인원 및 원서접수 안내 [2026. 2. 19.(목) 11:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1033581449?",
     "2026학년도 신입생 입학식 및 수강신청 안내|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/1023346829?",
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
+    "2027학년도 정시 모집인원 및 원서접수 안내 [2026. 12. 30.(수) 17:00 기준]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/2070803327?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 105,
+   "fails": 0,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='www.pcu.ac.kr', port=443): Max retries exceeded with url: /enter/article/ATCL92e9c09d0 (Cause…"
+   "err": ""
   },
   "우송대": {
    "seen": [
@@ -226,6 +227,7 @@
     "2027학년도 신입생 수시모집 합격자 등록포기(문서등록 철회) 신청 안내|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173191Qb8lV6v",
     "2027학년도 신입생 수시모집 원서 기재사항 정정신청 안내(연락처 수정, 개명 등)|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000170049Cg8zK6c",
     "2027학년도 편입학 모집요강 공고|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000172724Bn7aM9t",
+    "2027학년도 신입생 정시모집 전형별 모집인원 변경 안내(2026.12.31.기준)|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173441Tq8aZ1i",
     "2027학년도 전기 외국인 특별전형 면접고사 대상자 및 사전 안내|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173410Ps5hR6v",
     "2027학년도 신입생 수시모집 1차 충원 합격자 발표|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173212Ek2fT1u",
     "2027학년도 신입생 수시모집 최초 합격자 문서등록 안내|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173033He5xV0o",
@@ -241,7 +243,7 @@
    ],
    "fails": 0,
    "warned": "",
-   "count": 10,
+   "count": 11,
    "rows": null,
    "err": ""
   },
@@ -598,7 +600,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 133,
+   "fails": 134,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
@@ -712,6 +714,7 @@
     "2027학년도 신입생 수시모집 합격자 등록포기(문서등록 철회) 신청 안내|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173191Qb8lV6v",
     "2027학년도 신입생 수시모집 원서 기재사항 정정신청 안내(연락처 수정, 개명 등)|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000170049Cg8zK6c",
     "2027학년도 편입학 모집요강 공고|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000172724Bn7aM9t",
+    "2027학년도 신입생 정시모집 전형별 모집인원 변경 안내(2026.12.31.기준)|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173441Tq8aZ1i",
     "2027학년도 전기 외국인 특별전형 면접고사 대상자 및 사전 안내|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173410Ps5hR6v",
     "2027학년도 신입생 수시모집 1차 충원 합격자 발표|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173212Ek2fT1u",
     "2027학년도 신입생 수시모집 최초 합격자 문서등록 안내|www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/view.do?nttId=B000000173033He5xV0o",
