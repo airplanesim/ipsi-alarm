@@ -80,6 +80,7 @@
   },
   "대전대": {
    "seen": [
+    "2027학년도 신입학 정시 모집인원 확인하기|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18653",
     "[충원발표] 2027학년도 신입학 수시모집 충원합격자 발표일정 공지|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18557",
     "2027학년도 재외국민과 외국인 특별전형 합격자조회 및 문서등록 안내|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=18507",
     "[수시] 2027학년도 대전대학교 수시 모집요강|ipsi.dju.ac.kr/enter/html/counsel/noticeView.asp?p_board_idx=17881",
@@ -110,7 +111,7 @@
    ],
    "fails": 0,
    "warned": "",
-   "count": 24,
+   "count": 25,
    "rows": null,
    "err": ""
   },
@@ -130,7 +131,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 3,
+   "fails": 4,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -151,7 +152,7 @@
     "2027학년도 정시 모집인원 및 원서접수 안내 [2026. 12. 30.(수) 17:00 기준]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/2070803327?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 3,
+   "fails": 4,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -602,7 +603,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 137,
+   "fails": 138,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
@@ -678,6 +679,11 @@
   {
    "name": "우송대 경쟁률 6",
    "url": "https://trs02.uwayapply.com/038AK6HB7PVJVVVVVVV7GD",
+   "kind": "ratio"
+  },
+  {
+   "name": "대전대 경쟁률",
+   "url": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10501201.html",
    "kind": "ratio"
   }
  ],
