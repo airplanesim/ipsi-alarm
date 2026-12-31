@@ -9,10 +9,10 @@
     "2028학년도 신입학 전형계획 주요사항(재외국민 포함)|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1889",
     "2027학년도 진로진학가이드북|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1872",
     "2026학년도 선행학습 영향평가 결과 자체보고서|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1852",
-    "2026학년도 정시모집 가군 일반전형(무용예술학과) 실기고사 음원 제출 안내|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1366",
     "2026학년도 정시 모집요강|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=743",
     "2025학년도 선행학습 영향평가 결과 자체보고서|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=310",
     "2025학년도 정시모집 추가합격자 발표|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=299",
+    "2026학년도 정시모집 가군 일반전형(무용예술학과) 실기고사 음원 제출 안내|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=1366",
     "2027학년도 한양대학교 ERICA 정시모집 1:1 전화상담 신청 안내|goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2878"
    ],
    "fails": 0,
@@ -128,7 +128,7 @@
     "2027학년도 수시모집 예술인재 전형(미술) 실기고사 문제은행 공개|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1500393839?",
     "2027학년도 수시모집 신입생 모집요강 안내|www.pcu.ac.kr/enter/article/ATCL13b663a5b/1379739041?"
    ],
-   "fails": 71,
+   "fails": 72,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -148,7 +148,7 @@
     "2026학년도 정시모집 예비후보 충원합격자 발표 안내 [2. 11.(수) 13:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/995144765?",
     "2026학년도 정시모집 합격자 발표 안내[2026. 2. 2.(월) 15:00 업데이트]|www.pcu.ac.kr/enter/article/ATCL92e9c09d0/958072697?"
    ],
-   "fails": 71,
+   "fails": 72,
    "warned": "2026-12-31",
    "count": 10,
    "rows": null,
@@ -591,7 +591,7 @@
   },
   "배재대 정시 경쟁률 2": {
    "seen": [],
-   "fails": 99,
+   "fails": 100,
    "warned": "2026-12-31",
    "count": null,
    "rows": null,
