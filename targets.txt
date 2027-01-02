@@ -1,24 +1,24 @@
-# 이름|주소|종류(notice 또는 ratio)|kr(해외 접속 막힘 → 집 PC가 감시)|제목에 이 단어가 있을 때만 알림(쉼표로 구분, 없으면 전부)
+# 이름|주소|종류(early 전용 게시판 / notice 입학처 게시판 / page 참여기업 쪽 / find 경쟁률 링크 찾기 / ratio / wait)|kr(해외 접속 막힘 → 집 PC가 감시)
 ERICA 정시 공지|https://goerica.hanyang.ac.kr/admission/html/regular/notice.asp|notice
-ERICA 수시 공지|https://goerica.hanyang.ac.kr/admission/html/rolling/notice.asp|notice
-폴리텍 대전 학위과정|https://www.kopo.ac.kr/daejeon/board.do?menu=5427|notice
-우송정보대|https://ent.wsi.ac.kr/board/index.jsp?code=ent0501|notice
-대전과기대|https://ipsi.dst.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN028|notice|kr
-대전대|https://ipsi.dju.ac.kr/enter/html/counsel/notice.asp|notice
-배재대 수시|https://www.pcu.ac.kr/enter/article/ATCL13b663a5b|notice
-배재대 정시|https://www.pcu.ac.kr/enter/article/ATCL92e9c09d0|notice
-목원대|https://enter.mokwon.ac.kr/enter/html/sub06/0601.html|notice|kr
-우송대|https://ent.wsu.ac.kr/board/index.jsp?code=einfo0101|notice
-한남대|https://ibsi.hannam.ac.kr/adms5/intoschool/5_1.asp|notice
-건양대|https://ipsi.konyang.ac.kr/cop/bbs/BBSMSTR_000000000615/selectBoardList.do|notice|kr
-한국교통대|https://www.ut.ac.kr/cop/bbs/BBSMSTR_000000000661/selectBoardList.do|notice|kr
-한밭대|https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/list.do?mno=sub05_02|notice
-공주대 수시|https://ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f|notice
+# [조취계만 01-03] ERICA 수시 공지|https://goerica.hanyang.ac.kr/admission/html/rolling/notice.asp|notice
+# [조취계만 01-03] 폴리텍 대전 학위과정|https://www.kopo.ac.kr/daejeon/board.do?menu=5427|notice
+# [조취계만 01-03] 우송정보대|https://ent.wsi.ac.kr/board/index.jsp?code=ent0501|notice
+# [조취계만 01-03] 대전과기대|https://ipsi.dst.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN028|notice|kr
+# [조취계만 01-03] 대전대|https://ipsi.dju.ac.kr/enter/html/counsel/notice.asp|notice
+# [조취계만 01-03] 배재대 수시|https://www.pcu.ac.kr/enter/article/ATCL13b663a5b|notice
+# [조취계만 01-03] 배재대 정시|https://www.pcu.ac.kr/enter/article/ATCL92e9c09d0|notice
+# [조취계만 01-03] 목원대|https://enter.mokwon.ac.kr/enter/html/sub06/0601.html|notice|kr
+# [조취계만 01-03] 우송대|https://ent.wsu.ac.kr/board/index.jsp?code=einfo0101|notice
+# [조취계만 01-03] 한남대|https://ibsi.hannam.ac.kr/adms5/intoschool/5_1.asp|notice
+# [조취계만 01-03] 건양대|https://ipsi.konyang.ac.kr/cop/bbs/BBSMSTR_000000000615/selectBoardList.do|notice|kr
+# [조취계만 01-03] 한국교통대|https://www.ut.ac.kr/cop/bbs/BBSMSTR_000000000661/selectBoardList.do|notice|kr
+# [조취계만 01-03] 한밭대|https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000138/list.do?mno=sub05_02|notice
+# [조취계만 01-03] 공주대 수시|https://ipsi.kongju.ac.kr/kor/article/ATCLc741e0a3f|notice
 공주대 정시|https://ipsi.kongju.ac.kr/kor/article/ATCL23610cb7d|notice
 # [수시 끝남 12-19] ERICA 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650732.html|ratio|kr
 한서대 입학 공지|https://helper.hanseo.ac.kr/_prog/_board/?code=notice&site_dvs_cd=kr&menu_dvs_cd=0602|notice
 한서대 정시·추가모집|https://helper.hanseo.ac.kr/_prog/_board/?code=notice&site_dvs_cd=kr&menu_dvs_cd=0202&gubun01=jungsi|notice
-한서대 조기취업형 계약학과|https://early.hanseo.ac.kr/bbs/board.php?bo_table=notice|notice|kr
+한서대 조기취업형 계약학과|https://early.hanseo.ac.kr/bbs/board.php?bo_table=notice|early|kr
 # [수시 끝남 12-19] 한서대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600881.html|ratio|kr
 # [수시 끝남 12-19] 전남대여수 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOlcvSmYlJjomSjdmVGY=|ratio
 # [수시 끝남 12-19] 선문대 계약학과 경쟁률|https://ratio.uwayapply.com/Sl5KV2FhTVc6JkpmJSY6Jko3ZlRm|ratio
@@ -28,9 +28,9 @@ ERICA 수시 공지|https://goerica.hanyang.ac.kr/admission/html/rolling/notice.
 # [수시 끝남 12-19] 나사렛대 조기취업형 경쟁률|https://ratio.uwayapply.com/Sl5KOld9YTlKZiUmOiZKN2ZUZg==|ratio
 # [수시 끝남 12-19] 한국공학대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio30170742.html|ratio|kr
 # [수시 끝남 12-19] 가천대 조기취업형 경쟁률|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10190712.html|ratio|kr
-전남대여수 조기취업형 공지|https://smartplant.jnu.ac.kr/bbs/smartplant/735/artclList.do|notice|kr
+전남대여수 조기취업형 공지|https://smartplant.jnu.ac.kr/bbs/smartplant/735/artclList.do|early|kr
 전남대 입학처 공지|https://admission.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=393|notice|kr
-가천대 조기취업형 공지|https://www.gachon.ac.kr/earlyuniv/8529/subview.do|notice|kr
+가천대 조기취업형 공지|https://www.gachon.ac.kr/earlyuniv/8529/subview.do|early|kr
 경일대 입학 공지|https://ibsi.kiu.ac.kr/admission/index.htm|notice|kr
 # 2027 정시 경쟁률: 주소를 미리 짐작해 둠(wait) — 열리면 📢 알림
 ERICA 2027 정시 경쟁률 후보 11650771|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650771.html|wait|kr
@@ -43,6 +43,53 @@ ERICA 2027 정시 경쟁률 후보 11650772|https://addon.jinhakapply.com/RatioV
 한서대 2027 정시 경쟁률 후보 11600891|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600891.html|wait|kr
 한서대 2027 정시 경쟁률 후보 11600892|https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11600892.html|wait|kr
 한국공학대 입학 공지|https://iphak.tukorea.ac.kr/guide/notice.htm|notice|kr
-한국공학대 조기취업형 공지|https://early.tukorea.ac.kr/post/notice|notice|kr
+한국공학대 조기취업형 공지|https://early.tukorea.ac.kr/post/notice|early|kr
 가천대 입학 공지|https://admission.gachon.ac.kr/admission/html/counsel/notice.asp|notice|kr
 순천향대 입학 공지|https://ipsi.sch.ac.kr/main.do|notice
+# ---- 조기취업형 계약학과 전용(01-03 추가)
+한국공학대 조기취업형 자료실|https://early.tukorea.ac.kr/post/archive|early|kr
+가천대 조기취업형 자료실|https://www.gachon.ac.kr/earlyuniv/8530/subview.do|early|kr
+경일대 조기취업형 알림|https://early.kiu.ac.kr/HOME/early2/sub.htm?nav_code=ear1566462507|early
+순천향대 조기취업형 공지|https://home.sch.ac.kr/early/06/0101.jsp|early
+순천향대 조기취업형 뉴스|https://home.sch.ac.kr/early/06/0301.jsp|early
+선문대 조기취업형 공지|https://early.sunmoon.ac.kr/education/na/ntt/selectNttList.do?mi=47114&bbsId=5306|early
+선문대 조기취업형 자료실|https://early.sunmoon.ac.kr/education/na/ntt/selectNttList.do?mi=47267&bbsId=5313|early
+호서대 조기취업형 공지|https://riseearly.hoseo.ac.kr/community/notice.php|early
+호서대 조기취업형 자료실|https://riseearly.hoseo.ac.kr/community/reference.php|early
+상명대 조기취업형 공지|https://early.smu.ac.kr/early/community/notice.do|early
+상명대 조기취업형 소식|https://early.smu.ac.kr/early/community/news.do|early
+명지전문대 조기취업형 공지|https://early.mjc.ac.kr/community/notice.html|early
+명지전문대 조기취업형 자료실|https://early.mjc.ac.kr/community/archive.html|early
+# ---- 조기취업형이 있는 대학 입학처(제목·본문·첨부에 조기취업형이 있을 때만)
+상명대 천안 정시 공지|https://admission.smu.ac.kr/_cheonan/board/bbs.html?bbsid=chunan_notice&ctg_cd=jungsi|notice
+호서대 입학 공지|https://ipsi.hoseo.ac.kr/submenu.do?menuurl=DnP7U09acR3d3pi41w63Zw%3d%3d&|notice
+청운대 입학 공지|https://enter.chungwoon.ac.kr/enter/selectBbsNttList.do?bbsNo=4&key=128|notice
+나사렛대 입학 공지|https://ipsi.kornu.ac.kr/ipsi/3158/subview.do|notice
+목포대 정시·추가모집 공지|https://ipsi.mokpo.ac.kr/ipsi/796/subview.do|notice
+동의대 입학 공지|https://ipsi.deu.ac.kr/submenu.do?menuUrl=JETkhzlXXhAnzp6D4CXG7g%3d%3d&|notice
+동의과학대 입학 공지|https://ipsi.dit.ac.kr/ipsi/index.php?pCode=ipsinotice|notice
+한국기술교육대 입학 공지|https://ipsi.koreatech.ac.kr/board/list.es?mid=a10401000000&bid=0011|notice
+남서울대 입학 공지|https://www.namseoul.net/submenu.do?menuurl=RnNfVbLHUGrJz9kJgEyRDQ%3d%3d&categoryid=0|notice
+백석문화대 입학 공지|https://ipsi.bscu.ac.kr/ipsi/2997/subview.do|notice
+백석대 입학 공지|https://ipsi.bu.ac.kr/10000046|notice
+혜전대 입학 공지|https://ipsi.hj.ac.kr/admission/na/ntt/selectNttList.do?mi=13301&bbsId=49|notice
+충남도립대 입학 공지|https://www.cnsu.ac.kr/entra/entrance-guide/notice.do|notice
+# ---- 참여기업·모집인원 쪽(새 줄이 생기면 알림)
+한국공학대 정시 참여기업|https://early.tukorea.ac.kr/agency?participation=current|page|kr
+전남대 참여기업|https://smartplant.jnu.ac.kr/smartplant/3269/subview.do|page|kr
+경일대 채용기업|https://early.kiu.ac.kr/HOME/early2/sub.htm?nav_code=ear1567042883|page
+순천향대 참여기업|https://home.sch.ac.kr/early/03/020301.jsp|page
+호서대 참여기업|https://riseearly.hoseo.ac.kr/partners/status.php?cate=&year=2027|page
+호서대 조기취업형 모집공고|https://riseearly.hoseo.ac.kr/admission/recruitment.php|page
+선문대 참여기업|https://early.sunmoon.ac.kr/education/na/ntt/selectNttList.do?mi=47320&bbsId=5314|page
+상명대 참여기업|https://early.smu.ac.kr/early/business/present.do|page
+명지전문대 참여기업|https://early.mjc.ac.kr/corporation/currentsituation.html|page
+# ---- 정시 경쟁률 링크가 걸리는지 보는 첫 화면
+호서대 첫 화면|https://ipsi.hoseo.ac.kr/main.do|find
+청운대 첫 화면|https://enter.chungwoon.ac.kr/enter/index.do|find
+동의대 첫 화면|https://ipsi.deu.ac.kr/main.do|find
+목포대 첫 화면|https://ipsi.mokpo.ac.kr/ipsi/index.do|find
+순천향대 첫 화면|https://ipsi.sch.ac.kr/main.do|find
+선문대 첫 화면|https://ilove.sunmoon.ac.kr/main.do|find
+남서울대 첫 화면|https://www.namseoul.net/main.do|find
+명지전문대 첫 화면|https://early.mjc.ac.kr/main/main.html|find

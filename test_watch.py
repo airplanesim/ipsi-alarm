@@ -53,30 +53,76 @@ def passes():
 
 def notices():
     u = "https://x.kr/list"
-    s = {"targets": {"한밭대 충원 조회": {"round": 1, "fails": 0}}, "digest": [], "auto_ratio": []}
     html = lambda ts: "<ul>" + "".join(f'<li><a href="/view?no={i}">{t}</a></li>' for i, t in ts) + "</ul>"
     old = [(i, f"2027학년도 예전 공지 번호 {i}번 안내") for i in range(5)]
-    tg = {"name": "한밭대", "url": u}
-    w.open_post = lambda p, b: {"body": "가짜공학과 | 교과 | 예비 자료" if "예비" in p["title"] else "", "files": [("a.pdf", b"1", "pdf")], "ratio": [], "lines": []}
-    w.file_lines = lambda k, d: []
+    opened = []
+    def fake_open(p, b):
+        opened.append(p["title"])
+        return {"body": "조기취업형 계약학과 3명" if "모집인원" in p["title"] else "일반학과", "files": [], "ratio": [], "lines": []}
+    w.open_post = fake_open
+    s = {"targets": {}, "digest": [], "auto_ratio": []}
 
-    def run(ts):
+    def run(kind, ts):
+        tg = {"name": "선문대 " + kind, "url": u, "kind": kind}
         page[u] = html(ts + old)
-        w.check_notice(tg, w.tstate(s, "한밭대"), s, False)
-        w.check_mine(tg, s, False)
-    run([])
-    run([(10, "2027학년도 신입생 수시모집 2차 충원 합격자 발표")])
-    assert not sent, "조회 페이지 알림과 겹치면 안 됨"
-    s["targets"]["한밭대 충원 조회"]["fails"] = 1
-    run([(11, "2027학년도 신입생 수시모집 3차 충원 합격자 발표"), (12, "2027학년도 편입학 모집요강 공고")])
-    assert len(sent) == 1 and "수험번호 찾기" in sent[0][0] and "참고(내신" not in sent[0][0] and not sent[0][1], sent
+        w.check_notice(tg, w.tstate(s, tg["name"]), s, False)
+    # 입학처 게시판: 조기취업형이 제목이나 본문에 있을 때만
+    run("notice", [])
+    run("notice", [(10, "2027학년도 정시모집 기숙사 신청 방법"), (11, "2027학년도 편입학 모집요강 공고"), (12, "2027학년도 수시 충원 합격자 발표")])
+    assert not sent, sent
+    assert w.early_grade("2027학년도 수시모집 면접 예상문항") == "day" and w.early_grade("2027학년도 수시 이월 정시 인원") == "now"
+    assert not w.has_early({"body": "공지\n조기취업계약학과사업단\n끝", "files": []}) and w.has_early({"body": "조기취업형 계약학과 3명 모집", "files": []})
+    assert opened == ["2027학년도 정시모집 기숙사 신청 방법"], opened
+    run("notice", [(13, "2027학년도 정시 모집인원 확정"), (14, "2027학년도 충남형계약학과 참여기업 현황")])
+    assert len(sent) == 2, sent
     sent.clear()
-    run([(13, "최근 3년 수시모집 예비후보 순위 안내")])
-    assert len(sent) == 1 and sent[0][0].startswith("🎯"), sent
+    # 전용 게시판: 모집 소식은 바로, 재학생 안내는 요약, 지난 학년도는 버림
+    run("early", [])
+    run("early", [(20, "2027학년도 추가모집 안내"), (23, "[공지] 2027학년도 추가모집 안내"), (21, "2학기 기말고사 일정 안내"), (22, "2026학년도 정시모집 안내")])
+    assert len(sent) == 1 and "추가모집" in sent[0][0], sent
+    assert [d["t"] for d in s["digest"]] == ["2학기 기말고사 일정 안내"], s["digest"]
     sent.clear()
-    assert w.grade_of("선문대", "2027학년도 정시 모집요강 안내") == "day"
-    assert w.grade_of("선문대", "2027학년도 추가모집 안내") == "now"
-    assert w.grade_of("ERICA 정시 공지", "2027학년도 정시 모집요강 안내") == "now"
+    # 새로 넣은 게시판에 이미 있던 정시 글은 모아 둠
+    page[u] = html([(30, "2027학년도 정시모집 참여기업 현황")] + old)
+    w.check_notice({"name": "호서대 x", "url": u, "kind": "early"}, w.tstate(s, "호서대 x"), s, True)
+    assert len(s["kick"]) == 1 and not sent
+
+
+def pages():
+    tg, st = {"name": "호서대 참여기업", "url": "G"}, {"seen": []}
+    mk = lambda n: "<table>" + "".join(f"<tr><td>가짜기업{i}</td><td>모집 {i}명</td></tr>" for i in range(n)) + "</table><p>오늘 방문자 %d</p>" % n
+    page["G"] = mk(6)
+    w.check_page(tg, st, {}, True)
+    w.check_page(tg, st, {}, False)
+    assert not sent
+    page["G"] = mk(7)
+    w.check_page(tg, st, {}, False)
+    w.check_page(tg, st, {}, False)
+    assert len(sent) == 1 and "가짜기업6 · 모집 6명" in sent[0][0] and "새 줄 1개" in sent[0][0], sent
+    sent.clear()
+    page["G"] = "<p>점검 중</p>"
+    try:
+        w.check_page(tg, st, {}, False)
+        assert 0
+    except RuntimeError:
+        pass
+
+
+def search():
+    e = w.early_search
+    it = lambda t, src="뉴스", date="2027-01-02", link=None, desc="": {"src": src, "who": "가", "title": t, "link": link or "https://a.kr/" + t, "date": date, "desc": desc}
+    g = lambda *a, **k: e.grade(it(*a, **k), "2027-01-03")
+    assert g("가짜대 조기취업형 계약학과 정시 모집") == "now"
+    assert g("조기취업수당 신청 방법 총정리") == "no"
+    assert g("가짜대 조기취업형 계약학과 업무협약") == "day"
+    assert g("가짜대 조기취업형 계약학과", date="2026-10-01") == "no"
+    assert g("가짜대 조기취업형 계약학과", link="https://earlyuniv.kr/x") == "no"
+    assert g("정책 생중계", src="디시", desc="조기취업형 계약학과") == "no"
+    assert g("[2027정시] 상명대(천안) 수시이월 68명") == "day"
+    st = {}
+    r = e.fresh([it("가짜대 조기취업형 계약학과 정시 20명 모집 시작"), it("가짜대, 조기취업형 계약학과 정시 20명 모집 시작!", link="https://b.kr/1")], st, "2027-01-03")
+    assert len(r) == 1, r
+    assert not e.fresh([it("가짜대 조기취업형 계약학과 정시 20명 모집 시작")], st, "2027-01-03")
 
 
 def ratio():
@@ -116,6 +162,6 @@ def digest():
     assert w.dday_msg() is None
 
 
-for f in (rounds, passes, notices, ratio, digest):
+for f in (rounds, passes, notices, pages, search, ratio, digest):
     f()
     print("통과:", f.__name__)
