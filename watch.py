@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """입시 공지·경쟁률 감시 (GitHub Actions에서 10분마다 실행).
 
-targets.txt 한 줄: 이름|주소|종류(notice 또는 ratio)[|kr]
+2027-01-03부터 조기취업형 계약학과만 알림(다른 전형·학교는 targets.txt에서 주석 처리, state의 기록은 그대로 둠).
+targets.txt 한 줄: 이름|주소|종류[|kr]
+  early = 조기취업형 전용 게시판 / notice = 입학처 게시판(제목·본문·첨부에 조기취업형이 있는 글만)
+  page = 참여기업 현황 같은 한 쪽짜리(새로 생긴 줄을 알림) / find = 경쟁률 주소가 걸리는지 보는 첫 화면 / ratio, wait = 경쟁률
   kr = 해외(GitHub) 접속이 막힌 곳 → 집 PC(RUNNER=pc)가 맡음. 진학어플라이 경쟁률도 PC.
 웹후크: 환경 변수 DISCORD_WEBHOOK (없으면 메시지를 화면에만 찍고 state.json을 저장하지 않음)
-MODE=test 이면 샘플 알림 1개만 보내고 끝.
+MODE=test 이면 샘플 알림 1개만 보내고 끝. MODE=probe 이면 모든 곳이 읽히는지 화면에만 찍고 끝(알림·저장 없음).
 """
 import datetime as dt
 import io
@@ -20,6 +23,8 @@ from urllib.parse import urljoin, urlparse, unquote
 
 import requests
 from bs4 import BeautifulSoup
+
+import early_search
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TARGETS = os.path.join(ROOT, "targets.txt")
@@ -40,15 +45,19 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
 
-PICK = ["기회균형", "기초생활", "차상위", "조기취업형", "스마트건축", "건축IT"]
-RATIO_KEYS = ["기회균형", "기초", "차상위", "조기취업형"]
+PICK = ["조기취업", "계약학과", "참여기업", "스마트건축", "건축IT"]
+RATIO_KEYS = ["조기취업", "계약학과"]
 FILE_EXT = ("pdf", "xlsx", "xls", "hwp", "hwpx")
 RATIO_LINK = re.compile(r"https?://[^\s\"'<>]*(?:jinhakapply\.com/RatioV1|uwayapply\.com)[^\s\"'<>]*", re.I)
 VIEW_HINT = re.compile(r"view|read|detail|show|seq|idx|nttid|articleno|bbsno|boardno|[?&](no|num|uid|id)=", re.I)
 # ---- 알림 등급(2026-12-18 개편): 바로 알림 / 하루 요약(저녁 8시) / 안 보냄
-TIER1 = ("ERICA", "전남대", "대전대", "배재대", "목원대", "한남대", "건양대")   # 정시 지원할 곳(12-21: 가 대전권·나 전남대·다 ERICA): 자세히, 바로
-WAITLIST = ("한밭대", "공주대", "우송대")             # 내 예비번호가 있는 곳: 충원 소식도 바로
-TIER2 = ("경기과기대", "대전과기대", "가천대", "한국공학대", "한국교통대", "우송정보대", "폴리텍", "한서대", "선문대", "순천향대", "호서대", "청운대", "상명대", "동의대", "나사렛대", "목포대", "경일대")
+TIER1 = ("ERICA", "전남대", "한국공학대")   # 정시 지원할 곳: 자세히
+WAITLIST = ()   # 수시 예비번호 학교(12-29 충원 끝)
+TIER2 = ("가천대", "경일대", "순천향대", "선문대", "호서대", "한서대", "상명대", "청운대", "나사렛대", "명지전문대", "목포대", "동의대", "동의과학대", "한국기술교육대", "공주대", "남서울대", "백석", "혜전대", "충남도립대")
+EARLY = re.compile(r"조기\s?취업|충남형\s?계약\s?학과|계약\s?학과")
+# 전용 게시판에서 바로 알릴 글. 나머지(재학생 안내 등)는 저녁 요약
+EARLY_HOT = re.compile(r"정시|모집|추가|이월|(참여|채용|협약)\s?기업|면접|합격|경쟁률|등록|설명회|입학|예비|요강|병역|서류|충원")
+EARLY_IN = re.compile(r"재학생|기말|중간고사|수강|셔틀|통학|장학|자격증|학술제|수업|성적|여권|직무훈련|현장지도|휴학|복학|등록금")
 NOT_MINE = re.compile(r"편입|대학원|전공\s?심화|교직원|입찰|위탁교육|시간제|유학생|고교\s?교사|교사\s?대상"
                       r"|복학|휴학|수강|기말|중간고사|재학생|자격증|셔틀|생활기록부|동의서|여권|역량강화|입학식|선행학습|입시비리")
 FOREIGN = re.compile(r"재외국민|외국인")           # 신입학 일정과 같이 적힌 글(수시/재외국민 충원 일정)은 살림
@@ -64,7 +73,9 @@ STEP_UNIV = ("ERICA", "전남대")
 STEP_NEWS = re.compile(r"면접|1\s?단계|합격자\s?발표|(최종|추가|충원)\s?합격|서류\s?제출|등록\s?안내")
 STEP_SKIP = re.compile(r"수시|편입|대학원|외국인|재외국민")
 # 경쟁률 표에서 이 전공만 회사별로 보여 줌(적은 순서대로)
-RATIO_DEPT = {"ERICA": ("건축IT융합전공", "스마트건축구조시공융합전공"), "전남대": ("스마트전기제어공학과",)}
+RATIO_DEPT = {"ERICA": ("건축IT융합전공", "스마트건축구조시공융합전공", "스마트ICT융합전공", "소재·부품융합전공", "로봇융합전공"),
+              "전남대": ("스마트전기제어공학과", "스마트응용설계공학과", "스마트ICT융합공학과", "디지털융합정보학과"),
+              "한국공학대": ("AI소프트웨어학과", "IT융합디자인공학과", "스마트전자공학과", "스마트그린소재공학과")}
 # 수시 충원 합격자 조회(학교 공지 12-24 기준). 공주대·우송대는 게시판에 글을 안 올리고 조회 페이지만 바뀜 → 페이지의 'N차'를 봄
 PASS_NEWS = re.compile(r"충원.*합격자?\s?발표|추가\s?합격자?\s?발표")
 PASS_ROUND = re.compile(r"(\d+)\s*차\s*(?:충원|추가)|(?:충원|추가)\s*(?:합격자?)?\s*(\d+)\s*차|현재\s*차수\s*:?\s*(\d+)")
@@ -279,6 +290,14 @@ RULES = [
     (r"ibsi\.hannam\.ac\.kr/adms5/intoschool/5_1\.asp", r"viewBoardProcess\('(\d+)'\)",
      "https://ibsi.hannam.ac.kr/adms5/intoschool/5_1_view.asp?p_board_idx={id}", None),
     (r"(https?://[^/]+/\w+/article/ATCL\w+)", r"article\.view\('(\d+)'\)", "{g1}/{id}", None),
+    (r"ipsi\.deu\.ac\.kr/submenu\.do\?menuUrl=([^&]+)", r"pop_pass_open\('(\d+)'", "https://ipsi.deu.ac.kr/detail.do?menuUrl={g1}&board_seq={id}&pageNo=1", None),
+    (r"(ipsi\.hoseo\.ac\.kr|www\.namseoul\.net)/submenu\.do\?menuurl=([^&]+)", r"pop_pass_open\('(\d+)'",
+     "https://{g1}/detail.do?menuurl={g2}&board_seq={id}&pageNo=1", None),
+    (r"(https://admission\.smu\.ac\.kr/_cheonan/board/bbs\.html)\?bbsid=(\w+)", r"mode=view&(?:amp;)?bltn_seq=(\d+)",
+     "{g1}?bbsid={g2}&mode=view&bltn_seq={id}", None),
+    (r"(https://www\.cnsu\.ac\.kr/entra/entrance-guide/notice)\.do", r"notice/(\d{4}-\d+)\.do", "{g1}/{id}.do", None),
+    (r"(https?://[^/]+/\w+/na/ntt)/selectNttList\.do\?mi=(\d+)&bbsId=(\d+)", r"nttSn=(\d+)",
+     "{g1}/selectNttInfo.do?nttSn={id}&bbsId={g3}&mi={g2}", None),
     (r"(https?://www\.hanbat\.ac\.kr/bbs/BBSMSTR_\d+)/list\.do", r"fn_search_detail\('([A-Za-z0-9]+)'\)",
      "{g1}/view.do?nttId={id}", None),
 ]
@@ -295,6 +314,8 @@ def rule_posts(html, base):
         found = {}
         for el in soup.find_all(True):
             js = (el.get("onclick") or "") + " " + (el.get("href") or "")
+            if "nttInfoBtn" in (el.get("class") or []):   # 선문대·혜전대: 번호가 data-id에 있음
+                js += f" nttSn={el.get('data-id')}"
             mm = re.search(idre, js)
             if not mm:
                 continue
@@ -479,18 +500,35 @@ def file_kind(name):
     return m.group(1) if m else ""
 
 
+_FL = {}
+
+
 def file_lines(kind, data):
+    """첨부 글자 줄. 같은 파일을 두 번 읽지 않게 기억함."""
+    k = (kind, hash(data))
+    if k not in _FL:
+        _FL[k] = file_lines0(kind, data)
+    return _FL[k]
+
+
+def file_lines0(kind, data):
     text = ""
     try:
         if kind == "pdf":
             import pdfplumber
-            with pdfplumber.open(io.BytesIO(data)) as pdf:
-                out = []
-                for pg in pdf.pages[:80]:
+            import pypdfium2
+            doc = pypdfium2.PdfDocument(data)   # 글자는 빠른 방식으로, 표는 필요한 쪽만(느림)
+            texts = []
+            for i in range(min(len(doc), 120)):
+                texts.append(doc[i].get_textpage().get_text_range())
+            doc.close()
+            want = [i for i, t in enumerate(texts) if len(texts) <= 3 or any(k in t for k in PICK)][:6]
+            out = [l for t in texts for l in t.splitlines()]
+            with pdfplumber.open(io.BytesIO(data), pages=[i + 1 for i in want] or [1]) as pdf:
+                for pg in pdf.pages if want else []:
                     for tb in pg.extract_tables() or []:
                         for row in tb:
                             out.append(" | ".join(clean(c) for c in row if c))
-                    out.append(pg.extract_text() or "")
                 text = "\n".join(out)
         elif kind == "xlsx":
             import openpyxl
@@ -746,6 +784,41 @@ def grade_of(name, title):
     return "day" if EXAM.search(title) or NEED.search(title) or (rx and rx.search(title)) else "no"
 
 
+def early_grade(title):
+    """조기취업형 전용 게시판 글: now = 바로, day = 저녁 요약, no = 지난 학년도."""
+    if is_old(title) or re.search(r"2028\s?학년도", title):
+        return "no"
+    if (EARLY_IN.search(title) or PROMO.search(title)) and not re.search(r"정시|추가\s?모집|이월|경쟁률", title):
+        return "day"
+    if "수시" in title and not re.search(r"정시|이월|추가\s?모집", title):
+        return "day"   # 수시는 끝남
+    return "now" if EARLY_HOT.search(title) else "day"
+
+
+def has_early(info):
+    """본문·첨부에 조기취업형 이야기가 있는지. 메뉴에 걸린 '사업단' 링크 글자는 셈하지 않음."""
+    rx = re.compile(r"조기\s?취업|충남형\s?계약|충남\s?RISE")
+    lines = [clean(l) for l in info["body"].split("\n")]
+    for n, d, k in info["files"]:
+        lines += [n] + file_lines(k, d)
+    return any(rx.search(l) and not re.search(r"^.{0,30}(사업단|홈페이지|바로가기|계약학과)$", l) for l in lines)
+
+
+def unread(title, info):
+    """정시 인원·요강·추가모집 글인데 첨부를 하나도 못 읽었으면 놓치지 않게 알림."""
+    return bool(re.search(r"정시.*(인원|요강|이월)|추가\s?모집", title)) and not any(len(file_lines(k, d)) > 5 for _, d, k in info["files"])
+
+
+def mixed_skip(title):
+    """입학처 게시판 글 가운데 열어 볼 필요도 없는 것."""
+    if is_old(title) or re.search(r"2028\s?학년도", title):
+        return True
+    if EARLY.search(title) or re.search(r"참여\s?기업", title):
+        return False
+    t = re.sub(r"신[·,/\s]*편입", "", title)
+    return bool(NOT_MINE.search(t) or FOREIGN.search(t) or PROMO.search(t) or ("수시" in t and "정시" not in t and "이월" not in t))
+
+
 def judge(cut_grade):
     """내 내신과 작년 합격 내신 비교(낮을수록 좋은 등급). 내 정보가 없으면 빈칸."""
     return _verdict(me_data().get("naesin"), cut_grade)
@@ -922,29 +995,24 @@ def check_mine(tg, s, first):
 
 
 # 학교가 발표한 공개 일정(12-21 기준). 내 예비번호는 me_data()에서 붙임
-DDAY = [("2026-12-24", "우송대 2차 충원 18시 → 합격이면 12/25 13시까지 등록"),
-        ("2026-12-24", "공주대 2차 충원 21시 → 합격이면 12/27 15시까지 등록"),
-        ("2026-12-25", "우송대 3차 충원 15시 → 합격이면 12/26 11시까지 등록"),
-        ("2026-12-26", "한밭대 2차 충원 10시 → 합격이면 오늘 16시까지 등록"),
-        ("2026-12-26", "우송대 4차 충원 18시(전화 또는 홈페이지) → 12/27 11시까지 등록"),
-        ("2026-12-27", "한밭대 3차부터 전화 합격 · 우송대 5차 18시(전화) → 모르는 번호도 꼭 받기"),
-        ("2026-12-28", "공주대 3차 10~19시 · 우송대 6차 13시, 7차 20시(전화) → 모르는 번호도 꼭 받기"),
-        ("2026-12-29", "수시 충원 마지막 날(전화 합격) → 모르는 번호도 꼭 받기"),
-        ("2027-01-03", "기초·차상위 정시(정원외) 이월 인원 공지 확인: 목원·배재(교과 100%, 수능 안 봄)·한밭·한남·건양·우송·충남대"),
-        ("2027-01-04", "정시 원서 접수 시작(1/7까지)"),
-        ("2027-01-04", "ERICA 원서 접수 시작 10시"),
-        ("2027-01-04", "전남대 원서 접수 시작 9시"),
-        ("2027-01-07", "정시 원서 접수 마지막 날"),
-        ("2027-01-07", "ERICA·전남대 원서 접수 18시 마감 → 결제하면 취소 불가"),
-        ("2027-01-08", "ERICA·전남대 서류 제출 마감 18시(해당자만)"),
+DDAY = [("2027-01-04", "전남대·한국공학대 정시 원서 접수 시작(전남대 9시)"),
+        ("2027-01-04", "명지전문대 조취계 원서 접수 시작(1/20 21시까지)"),
+        ("2027-01-05", "ERICA 원서 접수 시작 10시"),
+        ("2027-01-07", "ERICA·전남대·한국공학대 원서 접수 마지막 날(18시) → 결제하면 취소 불가"),
+        ("2027-01-08", "ERICA·전남대·한국공학대 서류 제출 마감(해당자만)"),
+        ("2027-01-13", "한국공학대 면접 시간·장소 공고"),
+        ("2027-01-15", "한국공학대 면접"),
         ("2027-01-15", "전남대 면접 시간·장소 안내 15시"),
         ("2027-01-20", "전남대 면접(여수캠퍼스)"),
+        ("2027-01-20", "명지전문대 조취계 원서 마감 21시"),
         ("2027-01-22", "ERICA 1단계 합격자 발표 18시"),
         ("2027-01-28", "전남대 합격자 발표 15시"),
-        ("2027-01-28", "ERICA 면접(1/28~29)", "2027-01-29"),
+        ("2027-01-29", "ERICA 조취계 면접(하루만)"),
         ("2027-02-04", "ERICA 최종 합격자 발표 18시"),
-        ("2027-02-10", "전남대 합격자 등록(2/10~12)", "2027-02-12"),
-        ("2027-02-19", "추가모집(2/19~26)", "2027-02-26")]   # (시작일, 내용[, 끝나는 날])
+        ("2027-02-05", "한국공학대 합격자 발표(이날 이전)"),
+        ("2027-02-10", "합격자 등록(2/10~12)", "2027-02-12"),
+        ("2027-02-13", "충원 합격 발표 시작 → 모르는 번호도 꼭 받기", "2027-02-18"),
+        ("2027-02-19", "조취계 추가모집(2/19~26)", "2027-02-26")]   # (시작일, 내용[, 끝나는 날])
 
 
 def dday_msg():
@@ -957,7 +1025,7 @@ def dday_msg():
     nxt = [x[:2] for x in DDAY if x[0] in days]
     if not today and (not days or (dt.date.fromisoformat(days[0]) - d0).days > 1):
         return None   # 오늘·내일 일정이 없으면 안 보냄
-    out = [f"🗓️ 입시 할 일 {d0.month}/{d0.day}"]
+    out = [f"🗓️ 조취계 할 일 {d0.month}/{d0.day}"]
     out += [f"📌 오늘: {t}" for t in today] or ["📌 오늘은 발표 일정 없음"]
     out += [f"⏳ D-{(dt.date.fromisoformat(d) - d0).days} {int(d[5:7])}/{int(d[8:])}: {t}" for d, t in nxt]
     w = my_waits()
@@ -1153,6 +1221,9 @@ def check_notice(tg, st, s, first):
     keys = [post_key(p) for p in posts]
     if not st["seen"] or first:
         st["seen"] = keys[:MAX_SEEN]
+        for p in posts:   # 새로 넣은 게시판: 이미 올라와 있는 이번 정시 글은 모아서 한 번 알려 줌
+            if "2027" in p["title"] and re.search(r"정시|추가\s?모집|이월", p["title"]) and not mixed_skip(p["title"]) and (tg["kind"] == "early" or EARLY.search(p["title"]) or "참여기업" in p["title"]):
+                s.setdefault("kick", []).append(f"- [{tg['name']}] {cut(p['title'], 80)}\n  <{p['link'] if p['link'].startswith('http') else tg['url']}>")
         return
     seen = set(st["seen"])
     new = [p for p, k in zip(posts, keys) if k not in seen]
@@ -1166,8 +1237,28 @@ def check_notice(tg, st, s, first):
         return
     burst = []
     for p in new:
-        g = grade_of(tg["name"], p["title"])
         link = p["link"] if p["link"].startswith("http") else tg["url"]
+        info = None
+        if tg["kind"] == "early":
+            g = early_grade(p["title"])
+        elif mixed_skip(p["title"]):
+            g = "no"
+        else:   # 입학처 글: 제목에 없으면 본문·첨부까지 열어서 조기취업형이 있는지 봄
+            hit = bool(EARLY.search(p["title"]) or re.search(r"참여\s?기업", p["title"]))
+            if not hit and len(new) <= MAX_NEW_DETAIL:
+                try:
+                    info = open_post(p, tg["url"])
+                    hit = has_early(info) or unread(p["title"], info)
+                except Exception as e:
+                    log("  본문 열기 실패:", p["link"], e)
+                    hit = "정시" in p["title"] or "추가모집" in p["title"]   # 못 열었으면 놓치지 않게 알림
+            g = "now" if hit else "no"
+        if g == "now":   # 같은 학교가 같은 글을 게시판 두 곳(또는 위쪽 고정)에 올린 것은 한 번만
+            told, k = s.setdefault("told", []), tg["name"].split()[0] + "|" + re.sub(r"^\[공지\]|\s|새글$", "", p["title"])[:80]
+            if k in told:
+                g = "no"
+            else:
+                s["told"] = (told + [k])[-300:]
         log("  새 글:", {"now": "바로", "day": "요약", "no": "안 보냄"}[g], cut(p["title"], 60))
         if g == "no":
             continue
@@ -1179,15 +1270,16 @@ def check_notice(tg, st, s, first):
             if g == "now":
                 burst.append(f"- {cut(p['title'], 70)}\n  <{link}>")
             continue
-        info = {"body": "", "files": [], "ratio": [], "lines": []}
-        try:
-            info = open_post(p, tg["url"])
-        except Exception as e:
-            log("  본문 열기 실패:", p["link"], e)
+        if info is None:
+            info = {"body": "", "files": [], "ratio": [], "lines": []}
+            try:
+                info = open_post(p, tg["url"])
+            except Exception as e:
+                log("  본문 열기 실패:", p["link"], e)
         if g == "now":
             msg = f"🔴 [{tg['name']}] {cut(p['title'], 120)}"
-            for l in [x for x in info["lines"] if " | " not in x][:5]:
-                if cut(l, 60) not in msg:
+            for l in [x for x in info["lines"] if " | " not in x and not re.search(r"ⓒ|Copyright|개인정보|담당자|사업단$|바로가기|\.(pdf|hwpx?|xlsx?)$", x, re.I)][:5]:
+                if cut(l, 60) not in msg and p["title"][:25] not in l and len(l) > 9:
                     msg += f"\n- {cut(l, 60)}"
             past = past_lines(tg["name"], p["title"] + " " + info["body"]) if tier(tg["name"]) == 1 and re.search(r"모집|경쟁률", p["title"]) else []
             if past:
@@ -1220,8 +1312,6 @@ def check_ratio(tg, st, s, first):
     mine = dept_rows(tg["name"], rows)
     changed = [k for k in (mine or rows) if st["sent"].get(k) != rows[k]]
     gap = apply_gap()
-    if tier(tg["name"]) != 1:  # 다른 학교는 기회균형(저소득) 전형이 미달에 가까울 때만
-        changed = [k for k in changed if NEED.search(k) and rows[k][2] < 1.5]
     if not changed or gap is None:
         return  # 평소엔 저녁 요약에서 한 번에
     if not gap_passed(st["sent_at"], gap):
@@ -1232,9 +1322,106 @@ def check_ratio(tg, st, s, first):
     st["sent"], st["sent_at"] = rows, NOW.isoformat()
 
 
+def page_lines(html):
+    """참여기업 현황 같은 페이지의 글자 줄. 조회수·날짜·숫자만 있는 줄은 뺌."""
+    soup = BeautifulSoup(html, "lxml")
+    for t in soup(["script", "style", "noscript", "header", "footer", "nav", "aside"]):
+        t.decompose()
+    rows = [" · ".join(filter(None, (clean(c.get_text(" ")) for c in tr.find_all(["td", "th"])))) for tr in soup.find_all("tr")]
+    for t in soup.find_all("table"):
+        t.decompose()
+    rows += [clean(x) for x in soup.get_text("\n").split("\n")]
+    out = []
+    for l in rows:
+        if len(l) >= 4 and re.search(r"[가-힣]", l) and not re.search(r"조회|오늘|방문자|Copyright|접속", l) and l[:160] not in out:
+            out.append(l[:160])
+    return out[:1500]
+
+
+def check_page(tg, st, s, first):
+    """새로 생긴 줄만 알림. 같은 줄이 사라졌다 다시 나와도 또 알리지 않게 본 줄을 기억함."""
+    import hashlib
+    h = lambda l: hashlib.md5(re.sub(r"\s", "", l).encode()).hexdigest()[:10]
+    lines = page_lines(decode(fetch(tg["url"])))
+    st["count"] = len(lines)
+    log(f"  {tg['name']}: 줄 {len(lines)}개")
+    if len(lines) < 5:
+        raise RuntimeError("페이지 내용이 너무 적음")
+    seen = set(st["seen"])
+    new = [l for l in lines if h(l) not in seen]
+    st["seen"] = (st["seen"] + [h(l) for l in new])[-3000:]
+    if first or not seen or not new:
+        return
+    send(f"🏢 [{tg['name']}] 내용이 바뀜 (새 줄 {len(new)}개)\n" + "\n".join(f"- {cut(l, 90)}" for l in new[:12]) + f"\n{tg['url']}")
+
+
+def check_find(tg, st, s, first):
+    """입학처 첫 화면에 '경쟁률·지원 현황' 링크가 걸리면 감시에 넣음."""
+    html = decode(fetch(tg["url"]))
+    soup = BeautifulSoup(html, "lxml")
+    found = {}
+    for a in soup.find_all("a"):
+        m = RATIO_LINK.search((a.get("href") or "") + " " + (a.get("onclick") or ""))
+        if m and re.search(r"경쟁률|지원\s?현황|Ratio", clean(a.get_text(" ")) + m.group(0)):
+            found[m.group(0).replace("&amp;", "&")] = 1
+    st["count"] = len(soup.find_all("a"))
+    have = {x["url"] for x in s["auto_ratio"]} | {t["url"] for t in read_targets()}
+    for u in [u for u in found if u not in have][:5]:
+        try:
+            if "jinhakapply" in u:
+                time.sleep(5)
+            html = decode(fetch(u))
+            rows = ratio_rows(html, tg["name"])
+        except Exception as e:
+            log("  경쟁률 후보 못 읽음:", u, e)
+            continue
+        if not rows or "정시" not in html[:20000]:
+            log("  경쟁률 후보지만 조기취업형 정시 줄 없음:", u)
+            continue
+        nm = f"{tg['name'].split()[0]} 정시 경쟁률 {len(s['auto_ratio']) + 1}"
+        s["auto_ratio"].append({"name": nm, "url": u, "kind": "ratio", **({"kr": True} if RUNNER == "pc" else {})})
+        send(f"📢 [{nm}] 조기취업형 경쟁률이 열렸습니다\n" + ratio_msg(tg["name"], rows, rows) + f"\n{u}")
+
+
+def wide_search(s):
+    """뉴스·커뮤니티 넓게 찾기(GitHub만, 새벽 1~6시는 쉼)."""
+    if RUNNER == "pc" or 1 <= NOW.hour < 7:
+        return
+    st = s.setdefault("search", {})
+    first = not st.get("seen")
+    items, ok, bad = early_search.collect(S, NOW, log)
+    st["bad"] = bad
+    got = early_search.fresh(items, st, TODAY, 30 if first else 14)
+    now_ = [early_search.line(i, cut) for g, i in got if g == "now"]
+    for g, i in got:
+        if g == "day":
+            add_digest(s, i["who"], cut(i["title"], 70), i["link"])
+    for l in now_[15:]:
+        log("  많아서 뺌:", cut(l, 80))
+    if now_:
+        send(f"🔎 조취계 {'최근 글 모음' if first else '새 글'} {min(len(now_), 15)}개\n" + "\n".join(now_[:15]))
+
+
+def probe():
+    """모든 곳이 이 컴퓨터(GitHub 또는 PC)에서 읽히는지 화면에만 찍음."""
+    def one(tg):
+        t0 = time.time()
+        try:
+            html = decode(fetch(tg["url"], 15))
+            n = len(page_lines(html)) if tg["kind"] == "page" else len(BeautifulSoup(html, "lxml").find_all("a")) if tg["kind"] == "find" else len(extract_posts(html, tg["url"]))
+            return f"PROBE {'OK ' if n else 'ZERO'} {n:4d} {time.time() - t0:4.1f}s {tg['kind']} {tg['name']}"
+        except Exception as e:
+            return f"PROBE FAIL {time.time() - t0:4.1f}s {tg['kind']} {tg['name']} {type(e).__name__}"
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as ex:
+        for l in ex.map(one, [t for t in read_targets() if t["kind"] not in ("wait", "ratio")]):
+            print(l, flush=True)
+    early_search.collect(S, NOW, log)
+
+
 def send_digest(s, targets):
     where = "PC 담당" if RUNNER == "pc" else "GitHub 담당"
-    out = [f"📋 **오늘의 입시 요약** ({NOW.month}/{NOW.day}, {where})"]
+    out = [f"📋 **오늘의 조취계 요약** ({NOW.month}/{NOW.day}, {where})"]
     order = {1: 0, "wl": 1, 2: 2, 3: 3}
     for d in sorted(s["digest"], key=lambda d: order[tier(d["n"])])[:25]:
         out.append(f"- [{d['n']}] {d['t']}\n  <{d['l']}>")
@@ -1266,11 +1453,17 @@ def main():
     if MODE == "test":
         sample()
         return
+    if MODE == "probe":
+        probe()
+        return
     s = load_state()
     first = not s["init"]
     all_t = read_targets()
     auto = merge_auto(remote_auto_ratio(), s["auto_ratio"]) if RUNNER == "pc" else s["auto_ratio"]
+    univs = {t["name"].split()[0] for t in all_t}
     for a in auto:
+        if a["name"].split()[0] not in univs:
+            continue      # 감시에서 뺀 학교(기록은 state에 그대로 둠)
         if a["url"] not in [t["url"] for t in all_t]:
             all_t.append(a)
     if TODAY <= PASS_UNTIL:
@@ -1304,6 +1497,10 @@ def main():
                     time.sleep(5)
             elif tg["kind"] == "pass":
                 check_pass(tg, st, first)
+            elif tg["kind"] == "page":
+                check_page(tg, st, s, first or fresh_target)
+            elif tg["kind"] == "find":
+                check_find(tg, st, s, first or fresh_target)
             elif tg["kind"] == "ratio":
                 check_ratio(tg, st, s, first or fresh_target)
             else:
@@ -1320,10 +1517,17 @@ def main():
         ok = st["fails"] == 0 and (st["count"] or 0) > 0
         report.append(f"{'✅' if ok else '⚠️'} {tg['name']}: " +
                       (f"{st['count']}{'행' if tg['kind'] == 'ratio' else '개'}" if ok else f"0개 ({st['err'] or '못 읽음'})"))
-        bad = st["fails"] >= 6 or (tg["kind"] == "notice" and st["count"] == 0)
+        bad = st["fails"] >= 6 or (tg["kind"] in ("notice", "early") and st["count"] == 0)
         if bad and not first and st["warned"] != TODAY and tier(tg["name"]) in (1, "wl"):  # 나머지는 저녁 요약에 표시
             st["warned"] = TODAY
             send(f"⚠️ [{tg['name']}] 못 읽는 중 (연속 실패 {st['fails']}회{' · ' + st['err'] if st['err'] else ''})\n{tg['url']}")
+    try:
+        wide_search(s)
+    except Exception as e:
+        log("넓게 찾기 실패:", e)
+    if s.get("kick"):
+        send(f"🆕 새로 지켜보는 곳에 이미 올라온 정시 글 {len(s['kick'])}개\n" + "\n".join(s["kick"][:30]))
+        s["kick"] = []
     if WEBHOOK and my_waits() and MODE != "test":   # 웹후크 없으면 메시지가 로그(공개)에 찍히므로 안 함
         for tg in [t for t in (all_t if RUNNER == "pc" and not gh_does_mine() else targets) if t["kind"] == "notice" and tier(t["name"]) == "wl"
                    and any(t["name"].startswith(m["univ"]) for m in my_waits())]:
@@ -1337,8 +1541,6 @@ def main():
         if msg:
             send(msg)
         s["dday"] = TODAY
-    names = {t["name"] for t in targets}
-    s["targets"] = {k: v for k, v in s["targets"].items() if k in names}
 
     if first:
         where = "PC" if RUNNER == "pc" else "GitHub"

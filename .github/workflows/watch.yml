@@ -8,7 +8,7 @@ on:
       mode:
         description: "normal = 평소 감시 / test = 샘플 알림 1개"
         type: choice
-        options: [normal, test]
+        options: [normal, test, probe]
         default: normal
 
 permissions:
@@ -37,11 +37,13 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           MINE_JSON: ${{ secrets.MINE_JSON }}
+          NAVER_ID: ${{ secrets.NAVER_ID }}
+          NAVER_SECRET: ${{ secrets.NAVER_SECRET }}
           MODE: ${{ github.event.inputs.mode || 'normal' }}
         run: python watch.py
 
       - name: state.json 저장
-        if: ${{ github.event.inputs.mode != 'test' }}
+        if: ${{ github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' }}
         run: |
           git config user.name "ipsi-alarm-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
