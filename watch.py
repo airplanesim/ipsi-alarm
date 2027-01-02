@@ -1384,12 +1384,17 @@ def check_find(tg, st, s, first):
 
 
 def wide_search(s):
-    """뉴스·커뮤니티 넓게 찾기(GitHub만, 새벽 1~6시는 쉼)."""
-    if RUNNER == "pc" or 1 <= NOW.hour < 7:
+    """뉴스·커뮤니티 넓게 찾기(새벽 1~6시는 쉼). GitHub과 PC가 서로 다른 곳을 봄."""
+    if 1 <= NOW.hour < 7:
         return
     st = s.setdefault("search", {})
     first = not st.get("seen")
-    items, ok, bad = early_search.collect(S, NOW, log)
+    items, ok, bad = early_search.collect(S, NOW, log, RUNNER)
+    if RUNNER == "pc":   # GitHub이 이미 알린 기사는 빼고
+        try:
+            st["titles"] = st.get("titles", []) + [x for x in requests.get(REMOTE_STATE, timeout=20).json().get("search", {}).get("titles", []) if x not in st.get("titles", [])]
+        except Exception as e:
+            log("  GitHub 기사 목록 못 받음:", e)
     st["bad"] = bad
     got = early_search.fresh(items, st, TODAY, 30 if first else 14)
     now_ = [early_search.line(i, cut) for g, i in got if g == "now"]
@@ -1416,7 +1421,7 @@ def probe():
     with ThreadPoolExecutor(6) as ex:
         for l in ex.map(one, [t for t in read_targets() if t["kind"] not in ("wait", "ratio")]):
             print(l, flush=True)
-    early_search.collect(S, NOW, log)
+    early_search.collect(S, NOW, log, RUNNER)
 
 
 def send_digest(s, targets):
