@@ -699,11 +699,11 @@
     "[안내] 유웨이어플라이 계약학과 원서 접수 절차 안내|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5306&mi=47114&nttSn=1325506",
     "■2027학년도 선문대학교 계약학과 수시모집 참여기업별 모집인원 공지|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5306&mi=47114&nttSn=1325209"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
    "count": 10,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='early.sunmoon.ac.kr', port=443): Max retries exceeded with url: /education/na/ntt/selectNttLi…"
   },
   "선문대 조기취업형 자료실": {
    "seen": [
@@ -713,11 +713,11 @@
     "2026년 선문대학교 계약학과 홍보 전단지 자료|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5313&mi=47267&nttSn=1322887",
     "[모빌리티시스템공학과] Volvo Truck Fordonsutbildning Program 프로동스우트빌트닝 프로그램 지원 안내|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5313&mi=47267&nttSn=1317092"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
    "count": 5,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='early.sunmoon.ac.kr', port=443): Max retries exceeded with url: /education/na/ntt/selectNttLi…"
   },
   "상명대 조기취업형 공지": {
    "seen": [
@@ -919,7 +919,7 @@
     "공통 2027학년도 수시모집 합격자 발표 및 예치금 등록 안내 관리자 6066 26. 10. 23.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00697.do?",
     "107 공통 2027학년도 등록포기 및 등록(예치)금 환불 안내 관리자 1133 26. 12. 23.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00859.do?",
     "106 정시 2027학년도 학사학위 전공심화과정 모집 안내(모집기간: 2027. 1. 4.~1. 20.) 관리자 1149 26. 12. 4.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00826.do?",
-    "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5418 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
+    "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5419 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
     "104 공통 2028학년도 입학전형 시행계획 안내 관리자 4244 26. 4. 28.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00187.do?",
     "103 공통 2026학년도 대학 입학전형 선행학습 영향평가 결과 공개 관리자 3685 26. 3. 24.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00111.do?",
     "102 정시 2026학년도 정시 자율모집 안내 관리자 5088 26. 2. 5.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00057.do?",
@@ -927,6 +927,7 @@
     "100 공통 2026학년도 수시 및 정시합격자 최종 등록 안내 관리자 5086 26. 1. 30.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00043.do?",
     "99 공통 2026학년도 신입생 생활관 신청 안내 관리자 5431 25. 12. 30.|www.cnsu.ac.kr/entra/entrance-guide/notice/2025-00729.do?",
     "98 공통 2026학년도 학사학위 전공심화과정 모집 안내(모집기간: 12. 29. ~ 01. 14.) 관리자 3818 25. 12. 12.|www.cnsu.ac.kr/entra/entrance-guide/notice/2025-00703.do?",
+    "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5418 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
     "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5416 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
     "104 공통 2028학년도 입학전형 시행계획 안내 관리자 4243 26. 4. 28.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00187.do?",
     "103 공통 2026학년도 대학 입학전형 선행학습 영향평가 결과 공개 관리자 3684 26. 3. 24.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00111.do?",
@@ -1166,11 +1167,11 @@
     "229280eb00",
     "4ceb6bb2cb"
    ],
-   "fails": 0,
+   "fails": 1,
    "warned": "",
    "count": 18,
    "rows": null,
-   "err": ""
+   "err": "HTTPSConnectionPool(host='early.sunmoon.ac.kr', port=443): Max retries exceeded with url: /education/na/ntt/selectNttLi…"
   },
   "상명대 참여기업": {
    "seen": [
@@ -1701,7 +1702,9 @@
    "metroseoul.co.kr/article/20261228500421": "2027-01-02",
    "koreaissuejournal.co.kr/news/newsview.php?ncode=1065568805494136": "2027-01-02",
    "hanibnews.com/news/articleView.html?idxno=2040": "2027-01-03",
-   "msn.com/ko-kr/news/other/2027-%EC%A0%95%EC%8B%9C%ED%8A%B9%EC%A7%91-%EC%83%81%EB%AA%85%EB%8C%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EA%B3%BC%ED%95%99-ai%EB%B0%98%EB%8F%84%EC%B2%B4%EA%B3%B5%": "2027-01-03"
+   "msn.com/ko-kr/news/other/2027-%EC%A0%95%EC%8B%9C%ED%8A%B9%EC%A7%91-%EC%83%81%EB%AA%85%EB%8C%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EA%B3%BC%ED%95%99-ai%EB%B0%98%EB%8F%84%EC%B2%B4%EA%B3%B5%": "2027-01-03",
+   "fnnews.com/news/202612281106373279": "2027-01-03",
+   "veritas-a.com/news/articleView.html?idxno=644281": "2027-01-03"
   },
   "titles": [
    [
@@ -1815,6 +1818,10 @@
    [
     "2027-01-03",
     "[2027정시] 단국대 수시이월 58명.. 치의예 일반 7명 늘고 의예 6명은 지역의료인재로"
+   ],
+   [
+    "2027-01-03",
+    "경상국립대 미래차 앵커사업 단 조기 취업 학생 2명에 채용연계 장학금 수여.. 지역기업 발전기금 활용"
    ]
   ]
  }
