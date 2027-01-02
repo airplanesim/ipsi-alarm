@@ -88,16 +88,17 @@ def naver(js, name):
             for i in js.get("items", [])]
 
 
-def jobs(now):
-    """이번에 물어볼 곳들. 대학별 검색은 여섯 묶음으로 나눠 한 시간에 한 번씩만."""
+def jobs(now, runner="gh"):
+    """이번에 물어볼 곳들. 대학별 검색은 여섯 묶음으로 나눠 한 시간에 한 번씩만.
+    구글 뉴스·오르비는 GitHub 접속을 막아서 집 PC가, 나머지는 GitHub이 맡음."""
     slot = now.minute // 10 % 6
     q = list(MAIN_Q) + [x for k, x in enumerate(SUB_Q) if k % 6 == slot]
-    out = [("뉴스", f"https://news.google.com/rss/search?q={quote(x + ' when:30d')}&hl=ko&gl=KR&ceid=KR:ko", rss) for x in q]
-    out += [("뉴스", f"https://www.bing.com/news/search?q={quote(x)}&format=rss&setlang=ko&cc=KR&qft=sortbydate%3d%221%22", rss) for x in q[:2] + q[4:7]]
+    if runner == "pc":
+        out = [("뉴스", f"https://news.google.com/rss/search?q={quote(x + ' when:30d')}&hl=ko&gl=KR&ceid=KR:ko", rss) for x in q]
+        return out + ([("오르비", f"https://orbi.kr/search?q={quote(KW)}", lambda t, s: orbi(t))] if slot == 0 else [])
+    out = [("뉴스", f"https://www.bing.com/news/search?q={quote(x)}&format=rss&setlang=ko&cc=KR&qft=sortbydate%3d%221%22", rss) for x in q]
     out += [(n, u, rss) for n, u in FEEDS]
     out += [("디시", "https://search.dcinside.com/post/q/" + quote(x).replace("%", "."), lambda t, s: dc(t)) for x in DC_Q[slot % 3::3]]
-    if slot == 0:
-        out.append(("오르비", f"https://orbi.kr/search?q={quote(KW)}", lambda t, s: orbi(t)))
     if os.environ.get("NAVER_ID") and os.environ.get("NAVER_SECRET"):
         for k, n in (("blog", "블로그"), ("cafearticle", "카페"), ("kin", "지식인"), ("news", "뉴스")):
             for x in (KW, SUB_Q[now.hour * 6 % len(SUB_Q) + slot - len(SUB_Q)]):
@@ -105,7 +106,7 @@ def jobs(now):
     return out
 
 
-def collect(session, now, log=print):
+def collect(session, now, log=print, runner="gh"):
     """모두 물어보고 (글 목록, 성공한 곳, 실패한 곳)을 돌려줌."""
     def one(j):
         src, url, parse = j
@@ -117,7 +118,7 @@ def collect(session, now, log=print):
         except Exception as e:
             return f"{src} {urlparse(url).netloc}: {type(e).__name__}"
     items, bad = [], []
-    js = jobs(now)
+    js = jobs(now, runner)
     with cf.ThreadPoolExecutor(6) as ex:
         for r in ex.map(one, js):
             bad.append(r) if isinstance(r, str) else items.extend(r)
