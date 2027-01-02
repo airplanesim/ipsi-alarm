@@ -699,11 +699,11 @@
     "[안내] 유웨이어플라이 계약학과 원서 접수 절차 안내|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5306&mi=47114&nttSn=1325506",
     "■2027학년도 선문대학교 계약학과 수시모집 참여기업별 모집인원 공지|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5306&mi=47114&nttSn=1325209"
    ],
-   "fails": 1,
+   "fails": 0,
    "warned": "",
    "count": 10,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='early.sunmoon.ac.kr', port=443): Max retries exceeded with url: /education/na/ntt/selectNttLi…"
+   "err": ""
   },
   "선문대 조기취업형 자료실": {
    "seen": [
@@ -713,11 +713,11 @@
     "2026년 선문대학교 계약학과 홍보 전단지 자료|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5313&mi=47267&nttSn=1322887",
     "[모빌리티시스템공학과] Volvo Truck Fordonsutbildning Program 프로동스우트빌트닝 프로그램 지원 안내|early.sunmoon.ac.kr/education/na/ntt/selectNttInfo.do?bbsId=5313&mi=47267&nttSn=1317092"
    ],
-   "fails": 1,
+   "fails": 0,
    "warned": "",
    "count": 5,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='early.sunmoon.ac.kr', port=443): Max retries exceeded with url: /education/na/ntt/selectNttLi…"
+   "err": ""
   },
   "상명대 조기취업형 공지": {
    "seen": [
@@ -916,17 +916,21 @@
   },
   "충남도립대 입학 공지": {
    "seen": [
-    "공통 2027학년도 수시모집 합격자 발표 및 예치금 등록 안내 관리자 6066 26. 10. 23.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00697.do?",
+    "공통 2027학년도 수시모집 합격자 발표 및 예치금 등록 안내 관리자 6067 26. 10. 23.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00697.do?",
     "107 공통 2027학년도 등록포기 및 등록(예치)금 환불 안내 관리자 1133 26. 12. 23.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00859.do?",
-    "106 정시 2027학년도 학사학위 전공심화과정 모집 안내(모집기간: 2027. 1. 4.~1. 20.) 관리자 1149 26. 12. 4.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00826.do?",
-    "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5419 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
+    "106 정시 2027학년도 학사학위 전공심화과정 모집 안내(모집기간: 2027. 1. 4.~1. 20.) 관리자 1150 26. 12. 4.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00826.do?",
+    "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5421 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
     "104 공통 2028학년도 입학전형 시행계획 안내 관리자 4244 26. 4. 28.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00187.do?",
     "103 공통 2026학년도 대학 입학전형 선행학습 영향평가 결과 공개 관리자 3685 26. 3. 24.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00111.do?",
-    "102 정시 2026학년도 정시 자율모집 안내 관리자 5088 26. 2. 5.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00057.do?",
+    "102 정시 2026학년도 정시 자율모집 안내 관리자 5089 26. 2. 5.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00057.do?",
     "101 공통 2026학년도 등록포기시 제출 서류 및 방법 안내 관리자 4043 26. 2. 4.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00053.do?",
     "100 공통 2026학년도 수시 및 정시합격자 최종 등록 안내 관리자 5086 26. 1. 30.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00043.do?",
     "99 공통 2026학년도 신입생 생활관 신청 안내 관리자 5431 25. 12. 30.|www.cnsu.ac.kr/entra/entrance-guide/notice/2025-00729.do?",
     "98 공통 2026학년도 학사학위 전공심화과정 모집 안내(모집기간: 12. 29. ~ 01. 14.) 관리자 3818 25. 12. 12.|www.cnsu.ac.kr/entra/entrance-guide/notice/2025-00703.do?",
+    "공통 2027학년도 수시모집 합격자 발표 및 예치금 등록 안내 관리자 6066 26. 10. 23.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00697.do?",
+    "106 정시 2027학년도 학사학위 전공심화과정 모집 안내(모집기간: 2027. 1. 4.~1. 20.) 관리자 1149 26. 12. 4.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00826.do?",
+    "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5419 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
+    "102 정시 2026학년도 정시 자율모집 안내 관리자 5088 26. 2. 5.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00057.do?",
     "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5418 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
     "105 공통 2027학년도 입학전형 시행계획 안내 관리자 5416 26. 6. 8.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00282.do?",
     "104 공통 2028학년도 입학전형 시행계획 안내 관리자 4243 26. 4. 28.|www.cnsu.ac.kr/entra/entrance-guide/notice/2026-00187.do?",
@@ -1167,11 +1171,11 @@
     "229280eb00",
     "4ceb6bb2cb"
    ],
-   "fails": 1,
+   "fails": 0,
    "warned": "",
    "count": 18,
    "rows": null,
-   "err": "HTTPSConnectionPool(host='early.sunmoon.ac.kr', port=443): Max retries exceeded with url: /education/na/ntt/selectNttLi…"
+   "err": ""
   },
   "상명대 참여기업": {
    "seen": [
